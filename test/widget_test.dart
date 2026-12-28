@@ -108,6 +108,26 @@ void main() {
     expect(find.text('Avanzar vela'), findsOneWidget);
   });
 
+  testWidgets('guided lab practice checks chart interpretation and explains feedback', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('PRÁCTICA GUIADA'), findsOneWidget);
+    expect(find.textContaining('¿qué datos permiten conocer el recorrido completo'), findsOneWidget);
+    await tester.ensureVisible(find.text('Máximo y mínimo'));
+    await tester.tap(find.text('Máximo y mínimo'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('INTERPRETACIÓN CORRECTA'), findsOneWidget);
+    expect(find.textContaining('El máximo y el mínimo delimitan'), findsOneWidget);
+    await tester.ensureVisible(find.text('Siguiente caso'));
+    await tester.tap(find.text('Siguiente caso'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('los máximos y mínimos se desplazan gradualmente hacia arriba'), findsOneWidget);
+  });
+
   testWidgets('lesson progress persists and can be reset', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
