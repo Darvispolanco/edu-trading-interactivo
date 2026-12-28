@@ -112,7 +112,7 @@ const modules = <Module>[
     Lesson('Caso: comparar dos informes', 'Compara metodología, fecha, evidencia y limitaciones sin asumir conclusiones.'),
     Lesson('Caso: investigar una afirmación viral', 'Rastrea el origen, verifica pruebas y separa hechos de interpretaciones.'),
     Lesson('Caso: detectar un conflicto de interés', 'Examina incentivos, transparencia y evidencia en una recomendación ficticia.'),
-    Lesson('Caso: verificar la identidad de una entidad', 'Comprueba la identidad legal y evita confiar en perfiles o contactos suplantados.')
+    Lesson('Caso: verificar la identidad de una entidad', 'Comprueba la identidad legal y evita confiar en perfiles o contactos suplantados.'),
     Lesson('Caso: evaluar una noticia de ciberincidente', 'Separa hechos confirmados, declaraciones y aspectos aún no verificados en una noticia ficticia.'),
     Lesson('Caso: distinguir gastos previstos e imprevistos', 'Clasifica gastos de un presupuesto ficticio y explica la diferencia.'),
   ]),
