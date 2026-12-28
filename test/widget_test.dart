@@ -585,4 +585,29 @@ void main() {
     expect(find.textContaining('EJERCICIO 1'), findsOneWidget);
   });
 
+  testWidgets('lab includes five new multi-variable interpretation cases', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Comparación normalizada',
+      'Correlación y variables externas',
+      'Muestreo y sesgo de selección',
+      'Cobertura y profundidad de datos',
+      'Discrepancias entre proveedores',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+    for (final title in [
+      'Compara series con bases distintas',
+      'Distingue correlación de causalidad',
+      'Detecta una muestra sesgada',
+      'Evalúa profundidad y cobertura',
+      'Resuelve evidencia contradictoria',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
