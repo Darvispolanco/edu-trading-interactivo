@@ -104,7 +104,14 @@ void main() {
       250,
       scrollable: find.byType(Scrollable).last,
     );
-    await tester.tap(find.byTooltip('Leer explicación completa').first);
+    final budgetRow = find.ancestor(
+      of: find.text('Presupuesto y ahorro'),
+      matching: find.byType(CheckboxListTile),
+    );
+    await tester.tap(find.descendant(
+      of: budgetRow,
+      matching: find.byTooltip('Leer explicación completa'),
+    ));
     await tester.pumpAndSettle();
     expect(find.text('Presupuesto y ahorro'), findsOneWidget);
     expect(find.textContaining('Un presupuesto registra ingresos y gastos'), findsOneWidget);
