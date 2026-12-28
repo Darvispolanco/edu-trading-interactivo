@@ -490,4 +490,17 @@ void main() {
       await tester.pumpAndSettle();
     }
   });
+
+  testWidgets('dictionary includes additional distinct foundational concepts', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Seguridad').last);
+    await tester.pumpAndSettle();
+    final scroll = find.byType(Scrollable).last;
+    for (final term in ['Hash criptográfico', 'Árbol de Merkle', 'Prueba de reservas', 'Patrimonio neto', 'Riesgo sistémico', 'Diversificación']) {
+      await tester.scrollUntilVisible(find.text(term), 350, scrollable: scroll);
+      expect(find.text(term), findsOneWidget);
+    }
+  });
+
 }
