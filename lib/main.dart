@@ -1137,6 +1137,47 @@ class _ConceptsPageState extends State<ConceptsPage> {
       correct: 1,
       topicIndex: 26,
       explanation: 'El valor p no mide la magnitud del efecto ni la probabilidad de que una hipótesis sea verdadera. La interpretación requiere supuestos, diseño y contexto sustantivo.',
+    ),
+
+    _PracticeScenario(
+      title: 'Interpreta un percentil',
+      prompt: 'Un dato está en el percentil 80 de una muestra ordenada. ¿Qué descripción es la más adecuada?',
+      options: ['Es un 80 % de probabilidad de ganar', 'Aproximadamente el 80 % de las observaciones queda en ese valor o por debajo, según el método usado', 'El dato es un 80 % mayor que la media', 'El dato garantiza un resultado futuro'],
+      correct: 1,
+      topicIndex: 27,
+      explanation: 'El percentil describe la posición relativa dentro de una distribución observada. No expresa una probabilidad personal de éxito ni una predicción del siguiente dato.',
+    ),
+    _PracticeScenario(
+      title: 'Compara medidas de dispersión',
+      prompt: 'Dos conjuntos tienen la misma media, pero uno presenta una desviación estándar mayor. ¿Qué indica esa diferencia?',
+      options: ['El segundo conjunto tiene mayor dispersión respecto de su media', 'El segundo conjunto tiene necesariamente una media mayor', 'Ambos conjuntos son idénticos', 'La desviación estándar demuestra causalidad'],
+      correct: 0,
+      topicIndex: 28,
+      explanation: 'Una desviación estándar mayor indica mayor dispersión bajo la misma definición y unidades. No explica por sí sola la forma de la distribución ni el origen de las diferencias.',
+    ),
+    _PracticeScenario(
+      title: 'Revisa un modelo probabilístico',
+      prompt: 'Un informe aplica una distribución teórica sin explicar por qué sus supuestos describen los datos observados. ¿Qué revisión corresponde?',
+      options: ['Aceptar el modelo por ser conocido', 'Comprobar supuestos y ajuste frente a las observaciones', 'Tratar todas las probabilidades como certezas', 'Eliminar los datos que no encajan'],
+      correct: 1,
+      topicIndex: 29,
+      explanation: 'Un modelo probabilístico es una representación condicionada por supuestos. Debe contrastarse con los datos y documentar sus limitaciones, sin forzar observaciones para que encajen.',
+    ),
+    _PracticeScenario(
+      title: 'Lee un intervalo de confianza',
+      prompt: 'Un estudio informa un intervalo de confianza del 95 %. ¿Cuál es la interpretación estadística más rigurosa?',
+      options: ['Hay un 95 % de probabilidad de que el parámetro fijo cambie dentro de este intervalo', 'El procedimiento usado cubriría el parámetro en aproximadamente el 95 % de repeticiones bajo sus supuestos', 'El resultado tiene un 95 % de importancia práctica', 'La estimación está libre de sesgo por definición'],
+      correct: 1,
+      topicIndex: 30,
+      explanation: 'La cobertura del 95 % describe el comportamiento a largo plazo del procedimiento, si se cumplen sus supuestos. No elimina sesgos ni garantiza relevancia práctica.',
+    ),
+    _PracticeScenario(
+      title: 'Detecta comparaciones múltiples',
+      prompt: 'Un análisis realiza 40 pruebas y solo comunica la que obtuvo un valor p pequeño, sin mencionar las otras. ¿Qué problema debe investigarse?',
+      options: ['La cantidad de pruebas no importa', 'Puede existir selección de resultados y aumento de falsos positivos', 'El resultado elegido demuestra causalidad', 'Las demás pruebas deben descartarse automáticamente'],
+      correct: 1,
+      topicIndex: 31,
+      explanation: 'Cuando se realizan muchas pruebas, aumenta la posibilidad de encontrar resultados llamativos por azar. Hay que informar el conjunto de análisis y los ajustes aplicados.',
     )
   ];
 
@@ -1169,7 +1210,13 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Valores atípicos y robustez', 'Un valor atípico se aleja notablemente del patrón general. Puede surgir por error de registro, un evento poco frecuente o una característica real de la población. Detectarlo no justifica eliminarlo automáticamente.', 'Comprueba el dato original, la unidad, el contexto y el método de detección. Presenta cómo cambia el resumen con y sin ese valor, sin ocultar ninguna versión.'),
     _MarketTopic('Suavizado y medias móviles descriptivas', 'Una media móvil resume una ventana de observaciones y reduce parte de las fluctuaciones visibles. El resultado depende de la longitud de la ventana y puede ocultar cambios breves o reaccionar con retraso.', 'Identifica la ventana y la regla de cálculo. Compara la serie original con la suavizada y explica qué detalle se pierde; úsala como resumen descriptivo, no como señal.'),
     _MarketTopic('Variabilidad muestral e incertidumbre', 'Una estadística calculada con una muestra puede cambiar si se seleccionan otras observaciones. El tamaño, la dispersión y el método de muestreo influyen en la incertidumbre de una estimación.', 'Distingue el valor estimado de su incertidumbre. Revisa cómo se obtuvo la muestra y evita presentar una cifra puntual como si fuera exacta para toda la población.'),
-    _MarketTopic('Pruebas de hipótesis y valor p', 'Una prueba de hipótesis evalúa qué tan compatibles son los datos con un modelo nulo bajo supuestos definidos. El valor p no es la probabilidad de que la hipótesis sea verdadera ni mide por sí solo la importancia práctica.', 'Lee la hipótesis, los supuestos, el diseño y el tamaño del efecto. No confundas significación estadística con causalidad, relevancia práctica o certeza.')
+    _MarketTopic('Pruebas de hipótesis y valor p', 'Una prueba de hipótesis evalúa qué tan compatibles son los datos con un modelo nulo bajo supuestos definidos. El valor p no es la probabilidad de que la hipótesis sea verdadera ni mide por sí solo la importancia práctica.', 'Lee la hipótesis, los supuestos, el diseño y el tamaño del efecto. No confundas significación estadística con causalidad, relevancia práctica o certeza.'),
+
+    _MarketTopic('Percentiles y rango intercuartílico', 'Los percentiles sitúan una observación dentro de una distribución ordenada. Los cuartiles dividen los datos en cuatro partes y el rango intercuartílico resume la amplitud de la mitad central, con menor sensibilidad a extremos que el rango total.', 'Indica el percentil y el método de cálculo utilizado. Compara mediana y rango intercuartílico cuando existan valores extremos; no interpretes un percentil como una probabilidad individual de resultado futuro.'),
+    _MarketTopic('Varianza y desviación estándar', 'La varianza resume la dispersión cuadrática respecto de la media y la desviación estándar expresa esa dispersión en las unidades originales. Ambas dependen de la muestra, la unidad y el periodo analizado.', 'Comprueba si se usa fórmula poblacional o muestral y conserva las unidades. Una desviación estándar no describe por sí sola la forma completa ni garantiza que los datos sigan una distribución específica.'),
+    _MarketTopic('Distribuciones de probabilidad', 'Una distribución de probabilidad representa los resultados posibles de una variable y sus probabilidades bajo un modelo. El modelo elegido debe justificarse; una distribución teórica no convierte un fenómeno incierto en predecible.', 'Identifica la variable, los supuestos y el dominio del modelo. Compara el ajuste con observaciones y explica dónde el modelo puede fallar; no trates probabilidades estimadas como certezas.'),
+    _MarketTopic('Intervalos de confianza', 'Un intervalo de confianza se construye mediante un procedimiento que, bajo sus supuestos, alcanza una cobertura definida a largo plazo. No significa que exista esa probabilidad de que un parámetro fijo esté dentro de un intervalo ya calculado.', 'Explica el nivel de confianza, el método y los supuestos. Distingue precisión estadística de importancia práctica y evita interpretar el intervalo fuera de la población o diseño que lo sustenta.'),
+    _MarketTopic('Comparaciones múltiples y falsos positivos', 'Al realizar muchas pruebas, aumenta la posibilidad de obtener resultados aparentemente significativos por azar. Los procedimientos de ajuste controlan determinados errores, pero también pueden cambiar la sensibilidad del análisis.', 'Cuenta cuántas hipótesis se evaluaron y si se aplicó un ajuste. Informa el análisis completo, no solo el resultado más llamativo, y evita seleccionar pruebas después de ver los datos.')
   ];
 
   @override
