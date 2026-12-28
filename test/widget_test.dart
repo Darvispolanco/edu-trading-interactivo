@@ -77,18 +77,18 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 36 lecciones'), findsOneWidget);
+    expect(find.text('1 / 42 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 36 lecciones'), findsOneWidget);
+    expect(find.text('1 / 42 lecciones'), findsOneWidget);
 
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 36 lecciones'), findsOneWidget);
+    expect(find.text('0 / 42 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -127,7 +127,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 15'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 18'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
@@ -158,5 +158,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Conflictos de interés'), findsOneWidget);
     expect(find.textContaining('Existe un conflicto de interés'), findsOneWidget);
+  });
+
+  testWidgets('new blockchain lesson opens with full explanation', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Blockchain'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Prueba de trabajo y participación'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    final lessonRow = find.ancestor(
+      of: find.text('Prueba de trabajo y participación'),
+      matching: find.byType(CheckboxListTile),
+    );
+    await tester.tap(find.descendant(
+      of: lessonRow,
+      matching: find.byTooltip('Leer explicación completa'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Prueba de trabajo y participación'), findsOneWidget);
+    expect(find.textContaining('La prueba de trabajo y la prueba de participación'), findsOneWidget);
   });
 }
