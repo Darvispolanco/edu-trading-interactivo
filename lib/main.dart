@@ -40,6 +40,7 @@ const modules = <Module>[
     Lesson('Inflación: nominal y real', 'Distingue el cambio nominal del poder adquisitivo real.'),
     Lesson('Presupuesto anual y gastos irregulares', 'Distribuye gastos anuales previsibles en un presupuesto mensual.'),
     Lesson('Depreciación de bienes duraderos', 'Comprende cómo el desgaste afecta al valor contable de un bien.'),
+    Lesson('Balance personal: activos y pasivos', 'Organiza una fotografía de lo que se posee y lo que se debe.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -60,6 +61,7 @@ const modules = <Module>[
     Lesson('Inmutabilidad y correcciones', 'Comprende cómo se corrigen registros sin borrar su historial.'),
     Lesson('Identificadores de transacciones', 'Comprende qué representa un identificador de registro.'),
     Lesson('Marcas de tiempo en registros', 'Distingue la hora registrada de la hora de un hecho externo.'),
+    Lesson('Bifurcaciones de protocolo', 'Distingue cambios compatibles de divisiones de reglas en una red.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -80,6 +82,7 @@ const modules = <Module>[
     Lesson('Datos ajustados por estacionalidad', 'Reconoce por qué ciertos informes separan patrones de calendario.'),
     Lesson('Revisiones de datos publicados', 'Reconoce por qué una cifra histórica puede cambiar tras su publicación.'),
     Lesson('Índices con base 100', 'Interpreta un índice estadístico respecto a su periodo base.'),
+    Lesson('Datos de cierre y zonas horarias', 'Reconoce cómo el horario de corte afecta la comparación de series.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -101,6 +104,7 @@ const modules = <Module>[
     Lesson('Plazos de cancelación y renovación', 'Identifica fechas y condiciones de renovación en contratos de servicios.'),
     Lesson('Reembolsos y condiciones de devolución', 'Distingue el reembolso de la cancelación de un servicio.'),
     Lesson('Conservación de comprobantes', 'Reconoce la utilidad de conservar recibos y documentos de servicios.'),
+    Lesson('Interrupciones y continuidad del servicio', 'Comprende que la disponibilidad de un servicio puede verse afectada por incidentes.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -120,6 +124,7 @@ const modules = <Module>[
     Lesson('Diferencia entre error y precisión', 'Distingue la cercanía al valor real de la consistencia de las mediciones.'),
     Lesson('Tamaño del intervalo de confianza', 'Interpreta la amplitud de un intervalo estadístico.'),
     Lesson('Definiciones operativas', 'Examina cómo una definición determina lo que mide un estudio.'),
+    Lesson('Jerarquía y trazabilidad de la evidencia', 'Evalúa si una afirmación puede rastrearse hasta sus pruebas originales.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -139,10 +144,17 @@ const modules = <Module>[
     Lesson('Caso: comparar ingresos y precios', 'Compara cambios nominales con cambios en poder adquisitivo.'),
     Lesson('Caso: revisar un informe provisional', 'Identifica cambios entre versiones de un informe ficticio.'),
     Lesson('Caso: comparar definiciones de un indicador', 'Detecta diferencias de definición antes de comparar dos informes.'),
+    Lesson('Caso: elaborar un balance personal ficticio', 'Calcula patrimonio neto y distingue valor registrado de liquidez.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: elaborar un balance personal ficticio': 'Caso ficticio: una persona registra ahorros de 700 unidades, un equipo valorado en 300 y una deuda de 250. Sus activos suman 1,000 y su patrimonio neto es 750. Sin embargo, solo 700 están registrados como ahorro disponible; el equipo no es efectivo inmediato.',
+  'Jerarquía y trazabilidad de la evidencia': 'Una afirmación es más verificable cuando identifica documentos, datos, método y fecha. Una publicación que repite otra fuente sin enlazar evidencia dificulta la comprobación. Registra qué dato respalda cada conclusión y qué aspectos siguen sin resolverse.',
+  'Interrupciones y continuidad del servicio': 'Una plataforma puede experimentar mantenimiento, fallos técnicos o interrupciones externas. Un plan de continuidad describe cómo comunica incidentes, conserva registros y restablece servicios. La existencia de un plan no garantiza que nunca haya interrupciones.',
+  'Datos de cierre y zonas horarias': 'Dos proveedores pueden publicar cierres distintos porque utilizan zonas horarias o ventanas de cálculo diferentes. Para compararlos, identifica la hora de corte, el calendario, la fuente y si los datos están expresados en la misma unidad.',
+  'Bifurcaciones de protocolo': 'Una bifurcación ocurre cuando cambian las reglas de un protocolo. Algunas actualizaciones mantienen compatibilidad; otras pueden crear comunidades que siguen reglas distintas. Antes de interpretar un anuncio, revisa la documentación oficial, el alcance y el consenso de participantes.',
+  'Balance personal: activos y pasivos': 'Un balance personal resume activos y pasivos en una fecha concreta. Si una persona registra activos por 4,000 unidades y obligaciones por 1,500, su patrimonio neto contable es 2,500. La cifra depende de valoraciones y puede cambiar; no equivale necesariamente a dinero disponible.',
   'Caso: comparar definiciones de un indicador': 'Un informe cuenta visitas y otro personas únicas. Aunque ambos publiquen cifras correctas, no miden lo mismo. Identifica la unidad de análisis y solicita datos comparables antes de concluir que existe una contradicción.',
   'Definiciones operativas': 'Si dos informes definen de manera distinta un usuario activo, sus cifras pueden diferir sin que uno sea falso. Antes de compararlos, revisa la definición, el periodo y la población.',
   'Conservación de comprobantes': 'Un recibo con fecha, concepto y monto ayuda a documentar una reclamación. Conserva copias de forma privada y consulta los canales oficiales del consumidor si existe una discrepancia.',
@@ -346,6 +358,25 @@ class QuizQuestion {
 }
 
 const quizQuestions = <QuizQuestion>[
+  QuizQuestion('¿Qué representa el patrimonio neto personal?', [
+    'La suma de ingresos de un mes',
+    'Activos menos pasivos en una fecha',
+    'Solo el efectivo disponible',
+    'El valor futuro garantizado de los bienes',
+  ], 1, 'El patrimonio neto es la diferencia entre activos y pasivos; no equivale necesariamente a liquidez.'),
+  QuizQuestion('¿Por qué dos datos de cierre pueden diferir?', [
+    'Porque uno siempre es falso',
+    'Porque el precio debe ser idéntico en todo momento',
+    'Porque pueden usar zonas horarias o ventanas distintas',
+    'Porque las fechas no importan',
+  ], 2, 'La hora de corte y la metodología deben coincidir para comparar series.'),
+  QuizQuestion('¿Qué mejora la trazabilidad de una afirmación?', [
+    'Un gran número de seguidores',
+    'Una frase repetida muchas veces',
+    'Un diseño llamativo',
+    'Enlaces a datos originales, método y fecha',
+  ], 3, 'La evidencia rastreable permite comprobar el origen y el contexto de una afirmación.'),
+
   QuizQuestion('¿Qué indica un índice de 120 con base 100?', [
     'Un nivel 20 % superior a la base',
     'Una garantía de crecimiento futuro',
