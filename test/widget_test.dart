@@ -108,6 +108,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 / 72 lecciones'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Reiniciar progreso'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
     expect(find.text('0 / 72 lecciones'), findsOneWidget);
@@ -158,6 +160,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Pensamiento crítico'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pensamiento crítico'));
     await tester.pumpAndSettle();
@@ -305,6 +309,30 @@ void main() {
       ('Riesgos y protección', 'Fraudes de soporte técnico y suplantación', 'Un estafador puede hacerse pasar'),
       ('Pensamiento crítico', 'Incertidumbre, intervalos y límites de las estimaciones', 'Una estimación resume lo que sugieren'),
       ('Evaluación integradora', 'Caso: verificar la identidad de una entidad', 'Imagina que recibes un mensaje'),
+    ];
+
+    for (final item in cases) {
+      await _openLessonInModule(tester, item.$1, item.$2);
+      expect(find.text(item.$2), findsOneWidget);
+      expect(find.textContaining(item.$3), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('six additional unique lessons open with full explanations', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+
+    final cases = [
+      ('Fundamentos financieros', 'Impuestos y registros financieros personales', 'Los ingresos, gastos y operaciones pueden tener implicaciones tributarias'),
+      ('Blockchain', 'Privacidad y transparencia en cadenas públicas', 'Muchas cadenas públicas permiten que cualquier persona consulte'),
+      ('Información de mercado', 'Promedios, medianas y valores atípicos', 'La media se calcula sumando los valores'),
+      ('Riesgos y protección', 'Dispositivos compartidos y redes públicas', 'En un equipo compartido'),
+      ('Pensamiento crítico', 'Muestras autoseleccionadas y encuestas en línea', 'Una encuesta abierta en internet'),
+      ('Evaluación integradora', 'Caso: evaluar una noticia de ciberincidente', 'Lee una noticia ficticia'),
     ];
 
     for (final item in cases) {
