@@ -58,6 +58,33 @@ const modules = <Module>[
   ]),
 ];
 
+const lessonDetails = <String, String>{
+  'Qué es el dinero': 'El dinero es una herramienta social que facilita el intercambio. Suele cumplir tres funciones: medio de pago, unidad para expresar precios y reserva de valor. Su utilidad depende de la confianza, la aceptación y la estabilidad de las instituciones que lo respaldan. No todo objeto valioso funciona bien como dinero.',
+  'Activos digitales': 'Un activo digital es un recurso que existe en formato electrónico y puede tener valor económico o derechos asociados. Las criptomonedas son una categoría, pero no todos los activos digitales son criptomonedas. Antes de valorar uno, conviene comprender qué representa, quién lo emite, qué derechos ofrece y qué riesgos técnicos o legales existen.',
+  'Bitcoin': 'Bitcoin es un sistema de transferencia de valor entre pares que utiliza una red distribuida y reglas públicas. Su emisión está definida por el protocolo, pero eso no hace que su precio sea estable ni que esté garantizado. La red, el activo y las empresas que ofrecen servicios relacionados son cosas distintas.',
+  'Ethereum': 'Ethereum es una red blockchain que permite ejecutar programas llamados contratos inteligentes. Su ecosistema admite aplicaciones y tokens, pero los programas pueden contener errores y las operaciones pueden ser irreversibles. La existencia de una aplicación en una red pública no significa que haya sido auditada o que sea confiable.',
+  'Riesgo y volatilidad': 'El riesgo es la posibilidad de que ocurra un resultado desfavorable. La volatilidad describe la variación de un precio durante un periodo, pero no resume todos los riesgos. También existen riesgos de liquidez, tecnología, custodia, fraude, regulación y errores humanos. Un gráfico histórico no permite conocer con certeza el futuro.',
+  'Bloques y transacciones': 'Una transacción es un registro de una operación dentro de una red. En muchas blockchains, varias transacciones se agrupan en bloques y cada bloque incluye una referencia criptográfica al anterior. Esta estructura ayuda a detectar modificaciones, aunque no elimina todos los riesgos de software, gobernanza o seguridad.',
+  'Nodos y consenso': 'Los nodos son equipos que mantienen o verifican información de la red. El mecanismo de consenso permite que participantes distribuidos acuerden qué registros aceptar. Los diseños varían entre redes y tienen distintas implicaciones de rendimiento, seguridad, consumo de recursos y descentralización.',
+  'Claves criptográficas': 'La criptografía de clave pública utiliza pares de claves relacionadas. Una clave pública puede compartirse para recibir o verificar información; una clave privada debe permanecer secreta. Perder el control de una clave privada puede significar perder el acceso asociado. Nunca se debe entregar a desconocidos ni introducirla en sitios recibidos por mensajes.',
+  'Contratos inteligentes': 'Un contrato inteligente es un programa que se ejecuta en una blockchain cuando se cumplen determinadas condiciones. No es necesariamente un contrato legal ni garantiza que el código haga lo que promete la publicidad. Un error puede tener consecuencias difíciles de revertir, por eso importan las auditorías y la transparencia.',
+  'Precio y capitalización': 'El precio suele representar el valor de una unidad en un mercado concreto. La capitalización se calcula multiplicando un precio por una cantidad de unidades definida por la fuente. Las metodologías pueden diferir y la cifra no equivale al dinero disponible para retirar ni demuestra que un proyecto sea sólido.',
+  'Velas y temporalidades': 'Una vela resume cuatro datos de un intervalo: apertura, máximo, mínimo y cierre. Cambiar la duración del intervalo cambia la perspectiva del gráfico. Las velas son una forma de visualizar datos pasados, no una predicción ni una instrucción para realizar operaciones.',
+  'Volumen y liquidez': 'El volumen mide cuánto se negoció durante un periodo según una fuente. La liquidez se refiere a la facilidad de intercambiar un activo sin provocar grandes variaciones de precio. Un volumen publicado puede ser incompleto o poco fiable; conviene conocer la fuente y sus limitaciones.',
+  'Tendencias y rangos': 'Una tendencia es una descripción de la dirección observada en una serie de datos; un rango describe fluctuaciones entre niveles durante un periodo. Son conceptos retrospectivos y dependen del intervalo elegido. Dos personas pueden describir el mismo gráfico de forma distinta sin que eso permita anticipar el siguiente movimiento.',
+  'Volatilidad extrema': 'En mercados volátiles, los precios pueden cambiar con rapidez y las cotizaciones de distintas plataformas pueden diferir. También puede resultar difícil encontrar contrapartes para intercambiar un activo. La volatilidad puede aumentar por noticias, baja liquidez, cambios regulatorios o eventos inesperados.',
+  'Estafas y falsas promesas': 'Las estafas suelen usar urgencia, testimonios imposibles de verificar, celebridades falsas o promesas de beneficios garantizados. Desconfía de quien pide pagos para liberar supuestas ganancias o exige reclutar personas. Verifica la identidad de la entidad por canales oficiales independientes y no entregues dinero ni datos por presión.',
+  'Phishing': 'El phishing intenta engañar a una persona para que revele contraseñas, códigos o datos privados. Los mensajes pueden imitar empresas conocidas y usar direcciones parecidas a las reales. No abras enlaces inesperados; escribe la dirección oficial por tu cuenta y confirma cualquier aviso desde la aplicación o canal auténtico.',
+  'Custodia y seguridad': 'La custodia describe quién controla y protege los activos o las claves. En un servicio centralizado, la empresa puede controlar parte de ese proceso; en otros sistemas, el usuario conserva el control. Cada modelo tiene riesgos. Revisa responsabilidades, recuperación de acceso, autenticación adicional y procedimientos ante incidentes.',
+  'Regulación y edad': 'Los servicios financieros y de activos virtuales pueden estar sujetos a leyes, autorizaciones y límites de edad que cambian según el país. Una autorización extranjera no equivale automáticamente a autorización local. Consulta organismos oficiales y respeta los requisitos legales; una aplicación disponible en una tienda no demuestra que todos puedan usarla.',
+  'Probabilidad e incertidumbre': 'La probabilidad expresa qué tan posible es un resultado bajo ciertos supuestos. En sistemas complejos, los supuestos pueden ser incompletos y los resultados cambiar. Una estimación no es una certeza y una secuencia corta de resultados no demuestra una regla general.',
+  'Sesgos cognitivos': 'El FOMO es el temor a quedarse fuera de una oportunidad. El exceso de confianza lleva a sobrevalorar la propia capacidad, y el sesgo de confirmación hace que busquemos solo datos que apoyen una idea previa. Reconocer estos sesgos ayuda a detenerse y evaluar evidencias contrarias.',
+  'Verificar fuentes': 'Comprueba quién publica la información, cuándo se actualizó, qué evidencia aporta y si tiene intereses comerciales. Contrasta afirmaciones importantes con varias fuentes independientes y prioriza documentos oficiales para cuestiones regulatorias. Una captura de pantalla, un influencer o una reseña aislada no son pruebas suficientes.',
+  'Caso: volatilidad': 'Imagina una serie ficticia de valores que sube y baja. Puedes describir el máximo, el mínimo y la variación observada, pero no debes afirmar que el siguiente dato repetirá el patrón. La tarea consiste en distinguir observación, interpretación e incertidumbre.',
+  'Caso: fraude': 'Una oferta ficticia promete beneficios seguros, exige pagar hoy y solicita códigos privados. Identifica cada señal de alerta, explica qué información faltaría para verificar la entidad y señala por qué no se debe compartir información confidencial ni actuar bajo presión.',
+  'Evaluación final': 'Repasa las diferencias entre precio y capitalización, volumen y liquidez, clave pública y privada, así como los riesgos tecnológicos, regulatorios y de fraude. La comprensión se demuestra explicando límites y fuentes, no memorizando promesas ni buscando resultados garantizados.',
+};
+
 const glossary = <String, String>{
   'Blockchain': 'Registro digital distribuido donde los bloques se enlazan criptográficamente.',
   'Bitcoin': 'Sistema de dinero digital entre pares descrito en un protocolo público.',
@@ -276,12 +303,48 @@ class AcademyPage extends StatelessWidget {
             activeColor: teal,
             title: Text(item.value.title),
             subtitle: Text(item.value.description),
+            secondary: IconButton(
+              tooltip: 'Leer explicación completa',
+              icon: const Icon(Icons.menu_book_outlined, color: teal),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => LessonDetailPage(
+                  title: item.value.title,
+                  description: item.value.description,
+                  content: lessonDetails[item.value.title] ?? item.value.description,
+                ),
+              )),
+            ),
             controlAffinity: ListTileControlAffinity.leading,
           );
         }).toList(),
       ),
     )),
   ]);
+}
+
+class LessonDetailPage extends StatelessWidget {
+  const LessonDetailPage({super.key, required this.title, required this.description, required this.content});
+  final String title;
+  final String description;
+  final String content;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Lección')),
+    body: ListView(padding: const EdgeInsets.all(20), children: [
+      const Text('ACADEMIA · EXPLICACIÓN', style: TextStyle(color: teal, letterSpacing: 1.5, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 10),
+      Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      Text(description, style: const TextStyle(color: muted, fontSize: 15)),
+      const SizedBox(height: 20),
+      Card(color: panel, child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Text(content, style: const TextStyle(fontSize: 16, height: 1.55)),
+      )),
+      const _Notice(text: 'Contenido educativo. Los ejemplos explican conceptos y riesgos; no son señales ni instrucciones para comprar o vender activos.'),
+    ]),
+  );
 }
 
 class ConceptsPage extends StatefulWidget {
