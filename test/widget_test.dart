@@ -88,45 +88,23 @@ void main() {
     expect(find.text('1 de 6 criterios revisados'), findsOneWidget);
   });
 
-  testWidgets('practice lab explains answers and records passed exercises', (tester) async {
+  testWidgets('simulated trading lab opens an interactive educational chart', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Conceptos').last);
+    await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
-    expect(find.text('Interpretar una variación'), findsOneWidget);
-    expect(find.text('Ejercicio 1 de 6'), findsNothing);
-    await tester.tap(find.text('Primero subió y después bajó'));
+    expect(find.text('Terminal de práctica'), findsOneWidget);
+    expect(find.text('PAR DE DIVISAS DE EJEMPLO'), findsOneWidget);
+    expect(find.text('PROFESOR EN EL GRÁFICO'), findsOneWidget);
+    expect(find.text('Velas japonesas'), findsWidgets);
+    expect(find.textContaining('Una vela resume cuatro datos'), findsOneWidget);
+    await tester.tap(find.text('Soporte: zona de observación').last);
     await tester.pumpAndSettle();
-    expect(find.textContaining('¡Correcto!'), findsOneWidget);
-    expect(find.textContaining('no permite anticipar'), findsOneWidget);
-    await tester.tap(find.text('Siguiente ejercicio'));
-    await tester.pumpAndSettle();
-    expect(find.text('Reconocer una conclusión apresurada'), findsOneWidget);
-  });
-
-  testWidgets('practice lab continues into six additional unique exercises', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Conceptos').last);
-    await tester.pumpAndSettle();
-
-    final correctAnswers = [
-      'Primero subió y después bajó',
-      'Solo se observa un aumento en ese tramo',
-      '25 %',
-      'Buscar fecha, definición y metodología',
-      '150 unidades',
-      'Pedir evidencia verificable y contrastar fuentes',
-    ];
-    for (final answer in correctAnswers) {
-      await tester.tap(find.text(answer));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Siguiente ejercicio'));
-      await tester.pumpAndSettle();
-    }
-    expect(find.text('Distinguir inflación y poder adquisitivo'), findsOneWidget);
-    expect(find.textContaining('12 ejercicios'), findsOneWidget);
+    expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
+    expect(find.textContaining('no una instrucción de compra'), findsOneWidget);
+    expect(find.text('DEMO'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
+    expect(find.text('Avanzar vela'), findsOneWidget);
   });
 
   testWidgets('lesson progress persists and can be reset', (tester) async {
