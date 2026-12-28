@@ -279,6 +279,20 @@ const lessonDetails = <String, String>{
 };
 
 const glossary = <String, String>{
+  'Hash criptográfico': 'Función matemática que transforma datos en una huella de longitud definida; pequeños cambios en la entrada suelen producir resultados muy distintos.',
+  'Nodo': 'Equipo o programa que participa en una red y cumple funciones definidas por el protocolo.',
+  'Bloque': 'Conjunto de registros agrupados y enlazados con información del bloque anterior, según el diseño de la cadena.',
+  'Árbol de Merkle': 'Estructura que resume muchos datos mediante hashes y permite verificar pertenencia con pruebas compactas.',
+  'Dirección pública': 'Identificador que puede compartirse para localizar una cuenta o destino en una red; no demuestra por sí solo la identidad civil.',
+  'Custodia': 'Responsabilidad de conservar y controlar activos o credenciales; importa quién tiene control efectivo y bajo qué condiciones.',
+  'Prueba de reservas': 'Informe o procedimiento que busca aportar evidencia sobre determinados activos; su alcance puede no incluir todas las obligaciones.',
+  'Pasivo': 'Obligación económica pendiente que una persona u organización debe atender.',
+  'Patrimonio neto': 'Diferencia entre activos y pasivos en una fecha determinada; no equivale necesariamente a efectivo disponible.',
+  'Valor nominal': 'Cantidad expresada en unidades monetarias sin ajustar por cambios de precios.',
+  'Valor real': 'Valor interpretado considerando el poder adquisitivo o un ajuste de precios definido.',
+  'Tipo de cambio': 'Relación de valor entre dos monedas en una fecha y fuente determinadas.',
+  'Riesgo sistémico': 'Posibilidad de que problemas interconectados afecten a un sistema o a varias entidades.',
+  'Diversificación': 'Distribución de exposiciones entre elementos distintos; puede reducir ciertas concentraciones, pero no elimina el riesgo.',
   'Reembolso': 'Devolución de un pago según las condiciones aplicables.',
   'Dato provisional': 'Cifra publicada que puede revisarse con información adicional.',
   'Identificador de transacción': 'Referencia que permite localizar una transacción en una red.',
