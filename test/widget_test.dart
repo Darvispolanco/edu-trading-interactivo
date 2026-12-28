@@ -544,6 +544,28 @@ void main() {
   });
 
 
+
+  testWidgets('six additional curriculum lessons open with complete explanations', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    final cases = [
+      ('Fundamentos financieros', 'Riesgo de concentración en las finanzas personales', 'La concentración aparece'),
+      ('Blockchain', 'Stablecoins: respaldo y riesgo de paridad', 'Una stablecoin intenta'),
+      ('Información de mercado', 'Brechas y discontinuidades en series de datos', 'Una brecha es'),
+      ('Riesgos y protección', 'Riesgo de concentración y dependencia', 'La concentración puede'),
+      ('Pensamiento crítico', 'Sesgo retrospectivo', 'El sesgo retrospectivo aparece'),
+      ('Evaluación integradora', 'Caso: límites de una simulación histórica', 'Un simulador histórico puede'),
+    ];
+    for (final item in cases) {
+      await _openLessonInModule(tester, item.$1, item.$2);
+      expect(find.textContaining(item.$3), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('lab contains five new non-duplicated advanced interpretation scenarios', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
@@ -560,7 +582,7 @@ void main() {
     }
     expect(find.text('PRÁCTICA GUIADA'), findsOneWidget);
     expect(find.text('Compara cuerpo y mechas'), findsOneWidget);
-    expect(find.text('5/10'), findsNothing);
+    expect(find.textContaining('EJERCICIO 1'), findsOneWidget);
   });
 
 }
