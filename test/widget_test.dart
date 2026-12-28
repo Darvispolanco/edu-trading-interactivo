@@ -16,6 +16,8 @@ Future<void> _tapLessonDetail(WidgetTester tester, Finder row) async {
 }
 
 Future<void> _openLessonInModule(WidgetTester tester, String module, String lesson) async {
+  await tester.ensureVisible(find.text(module));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(module));
   await tester.pumpAndSettle();
   final title = find.text(lesson);
