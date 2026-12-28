@@ -973,6 +973,46 @@ class _ConceptsPageState extends State<ConceptsPage> {
       topicIndex: 6,
       explanation: 'Los intervalos ausentes pueden ocultar parte del movimiento y distorsionar medidas de variación. Antes de interpretar, hay que identificar la ausencia y su posible efecto.',
     ),
+    _PracticeScenario(
+      title: 'Compara cuerpo y mechas',
+      prompt: 'Dos velas tienen cuerpos pequeños, pero una presenta mechas mucho más largas. ¿Qué describe mejor esa diferencia?',
+      options: ['La segunda tuvo un rango observado más amplio', 'Ambas tuvieron exactamente el mismo recorrido', 'La primera tuvo más volumen necesariamente', 'La segunda garantiza un cambio de tendencia'],
+      correct: 0,
+      topicIndex: 8,
+      explanation: 'Las mechas muestran extremos alcanzados fuera del cuerpo. Mechas más largas pueden reflejar mayor recorrido dentro del intervalo, pero no permiten deducir por sí solas volumen, causa ni dirección futura.',
+    ),
+    _PracticeScenario(
+      title: 'Detecta una escala temporal distinta',
+      prompt: 'Un gráfico de una hora parece lateral, mientras que uno diario muestra una secuencia de máximos y mínimos crecientes. ¿Qué conclusión es más rigurosa?',
+      options: ['Uno de los gráficos tiene que estar manipulado', 'Las dos lecturas pueden describir escalas distintas', 'El gráfico corto siempre tiene prioridad', 'La tendencia diaria garantiza el siguiente intervalo'],
+      correct: 1,
+      topicIndex: 9,
+      explanation: 'Cada intervalo resume distinta cantidad de información. Dos escalas pueden mostrar estructuras diferentes sin contradecirse; hay que indicar el marco temporal al describirlas.',
+    ),
+    _PracticeScenario(
+      title: 'Interpreta el volumen con cautela',
+      prompt: 'Una gráfica muestra una columna de volumen alta, pero no identifica proveedor ni unidad. ¿Qué falta antes de interpretarla?',
+      options: ['Nada; una columna alta siempre confirma una causa', 'La fuente, unidad y metodología del volumen', 'Solo cambiar el color de la columna', 'Suponer que representa todas las plataformas'],
+      correct: 1,
+      topicIndex: 10,
+      explanation: 'El volumen puede representar unidades, contratos o actividad de una fuente concreta. Sin procedencia y metodología no es correcto asumir que cubre todo el mercado ni atribuirle una causa.',
+    ),
+    _PracticeScenario(
+      title: 'Compara precios cotizados',
+      prompt: 'Una pantalla presenta un precio de referencia y otro ligeramente distinto para la operación hipotética. ¿Qué concepto puede explicar parte de la diferencia?',
+      options: ['Diferencial entre cotizaciones y costes asociados', 'Una garantía de rentabilidad', 'Una tendencia confirmada', 'La eliminación del riesgo'],
+      correct: 0,
+      topicIndex: 11,
+      explanation: 'El diferencial es la distancia entre cotizaciones de compra y venta publicadas. También pueden existir comisiones y otros costes. Las condiciones dependen del proveedor y del momento; el ejemplo solo ilustra el concepto.',
+    ),
+    _PracticeScenario(
+      title: 'Separa noticia y causalidad',
+      prompt: 'Una variación aparece poco después de una noticia económica. ¿Qué permite afirmar esa coincidencia por sí sola?',
+      options: ['Que la noticia causó todo el movimiento', 'Que no hubo otros factores', 'Que existe coincidencia temporal, no causalidad demostrada', 'Que el dato es necesariamente falso'],
+      correct: 2,
+      topicIndex: 12,
+      explanation: 'La cercanía temporal no demuestra causalidad. Se necesitan fuentes, contexto, comparación con otros factores y una metodología adecuada para sostener una explicación.',
+    ),
   ];
 
   static const topics = <_MarketTopic>[
@@ -983,7 +1023,12 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Rupturas y falsas rupturas', 'Una ruptura ocurre cuando el precio se desplaza más allá de un rango observado. Un movimiento breve fuera del rango puede revertirse; también puede faltar información para clasificarlo. No hay confirmación infalible.', 'Compara el cierre, las observaciones posteriores, el volumen disponible y la fuente. Una sola marca fuera de una zona no demuestra un cambio estable.'),
     _MarketTopic('Consolidación o movimiento lateral', 'En una consolidación, las observaciones permanecen dentro de un rango relativamente acotado durante el periodo elegido. La amplitud depende de la escala y del intervalo utilizado.', 'Reduce o amplía la ventana para comprobar si el rango sigue siendo visible. No confundas poco movimiento con ausencia de riesgo.'),
     _MarketTopic('Volatilidad', 'La volatilidad describe cuánto varían los valores durante un periodo. Velas más amplias y cambios rápidos pueden reflejar mayor variabilidad, pero una muestra corta no resume todo el riesgo.', 'Compara amplitudes en periodos equivalentes y revisa si existen datos faltantes. No interpretes una subida o bajada rápida como una señal.'),
-    _MarketTopic('Temporalidades y noticias', 'Cada temporalidad agrupa observaciones de manera distinta. Una noticia también puede coincidir con cambios bruscos, pero la coincidencia temporal no demuestra por sí sola causalidad.', 'Compara intervalos sin mezclar unidades y verifica fecha, hora, zona horaria y fuente de la noticia antes de formular una explicación.')
+    _MarketTopic('Temporalidades y noticias', 'Cada temporalidad agrupa observaciones de manera distinta. Una noticia también puede coincidir con cambios bruscos, pero la coincidencia temporal no demuestra por sí sola causalidad.', 'Compara intervalos sin mezclar unidades y verifica fecha, hora, zona horaria y fuente de la noticia antes de formular una explicación.'),
+    _MarketTopic('Cuerpo y mechas de las velas', 'El cuerpo representa la distancia entre apertura y cierre; las mechas reflejan extremos observados durante el intervalo. Una mecha larga no revela por sí sola quién provocó el movimiento ni qué ocurrirá después.', 'Compara el tamaño del cuerpo con las mechas y consulta los valores OHLC. No deduzcas volumen, intención o dirección futura a partir de la forma aislada.'),
+    _MarketTopic('Marcos temporales', 'Un gráfico agrupa datos en intervalos determinados. Una estructura visible en una escala puede no aparecer igual en otra porque cada una resume distinta cantidad de observaciones.', 'Anota siempre el intervalo que estás describiendo. Compara periodos equivalentes y evita mezclar una vela diaria con una vela de minutos como si representaran lo mismo.'),
+    _MarketTopic('Volumen y procedencia', 'El volumen intenta cuantificar actividad, pero su significado depende del mercado, proveedor, unidad y cobertura. En algunos mercados fragmentados, una fuente no representa toda la actividad.', 'Antes de comparar columnas, identifica qué mide el proveedor, qué periodo cubre y si la unidad se mantiene. Una cifra alta no prueba por sí sola una causa ni una dirección.'),
+    _MarketTopic('Diferencial y costes', 'El diferencial es la distancia entre cotizaciones de compra y venta. Pueden añadirse comisiones y otros cargos; su existencia y cálculo dependen del instrumento y del proveedor.', 'Distingue precio de referencia, cotizaciones publicadas y costes declarados. Un ejemplo didáctico no representa tarifas universales ni una condición vigente.'),
+    _MarketTopic('Noticias y atribución causal', 'Los movimientos cercanos a una noticia pueden coincidir en el tiempo, pero la coincidencia no demuestra que esa noticia explique por completo el cambio observado.', 'Registra hora, zona horaria, fuente y otros acontecimientos simultáneos. Separa hechos confirmados, hipótesis y datos que todavía faltan.')
   ];
 
   @override
