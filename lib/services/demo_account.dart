@@ -73,6 +73,7 @@ class DemoAccount {
   final double realizedPnl;
   final List<DemoTrade> trades;
 
+  double get currentPrice => trades.isEmpty ? 50000 : trades.first.price;
   double equity(double marketPrice) => cash + btc * marketPrice;
   double unrealizedPnl(double marketPrice) => btc * (marketPrice - averageEntry);
 
