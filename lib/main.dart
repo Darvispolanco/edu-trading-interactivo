@@ -1178,7 +1178,48 @@ class _ConceptsPageState extends State<ConceptsPage> {
       correct: 1,
       topicIndex: 31,
       explanation: 'Cuando se realizan muchas pruebas, aumenta la posibilidad de encontrar resultados llamativos por azar. Hay que informar el conjunto de análisis y los ajustes aplicados.',
-    )
+
+    ),
+    _PracticeScenario(
+      title: 'Detecta dependencia temporal',
+      prompt: 'Una serie presenta valores consecutivos parecidos y su autocorrelación es positiva. ¿Qué indica esa observación?',
+      options: ['Que los datos consecutivos pueden estar relacionados', 'Que cada observación es independiente', 'Que existe causalidad demostrada', 'Que el siguiente valor queda garantizado'],
+      correct: 0,
+      topicIndex: 32,
+      explanation: 'La autocorrelación describe asociación entre observaciones de una misma serie separadas por ciertos intervalos. Puede afectar los análisis estadísticos, pero no demuestra por sí sola una causa ni permite asegurar el siguiente dato.',
+    ),
+    _PracticeScenario(
+      title: 'Reconoce un patrón estacional',
+      prompt: 'Una serie ficticia repite aumentos en determinados meses durante varios años. ¿Qué revisión ayuda a evaluar si existe estacionalidad?',
+      options: ['Revisar varios ciclos completos y la metodología de calendario', 'Tomar únicamente el último dato', 'Afirmar que el patrón se repetirá siempre', 'Eliminar los años que no encajan'],
+      correct: 0,
+      topicIndex: 33,
+      explanation: 'La estacionalidad requiere observar patrones que se repiten en ciclos comparables. Hay que revisar suficientes periodos, cambios estructurales y efectos de calendario; una repetición pasada no garantiza continuidad.',
+    ),
+    _PracticeScenario(
+      title: 'Limita una extrapolación',
+      prompt: 'Una línea resume una tendencia histórica y alguien la prolonga varios años fuera del rango observado. ¿Qué advertencia corresponde?',
+      options: ['La extrapolación es una certeza matemática', 'La relación puede dejar de mantenerse fuera de los datos observados', 'La línea demuestra qué causó los cambios', 'No hace falta conocer el tamaño de la muestra'],
+      correct: 1,
+      topicIndex: 34,
+      explanation: 'Una tendencia descriptiva resume el periodo observado. Fuera de ese rango pueden cambiar las condiciones, la estructura o la relación entre variables; toda extrapolación exige supuestos explícitos y cautela.',
+    ),
+    _PracticeScenario(
+      title: 'Examina variables omitidas',
+      prompt: 'Una regresión relaciona dos variables, pero el informe no explica qué otros factores relevantes quedaron fuera. ¿Qué limitación debe señalarse?',
+      options: ['La asociación ya prueba causalidad', 'Las variables omitidas podrían influir en la relación estimada', 'Agregar variables siempre mejora el modelo', 'El coeficiente no depende de los datos'],
+      correct: 1,
+      topicIndex: 35,
+      explanation: 'Una variable omitida relacionada con las variables analizadas puede sesgar la estimación. La regresión describe una relación bajo un modelo; por sí sola no establece causalidad ni corrige un diseño deficiente.',
+    ),
+    _PracticeScenario(
+      title: 'Lee los residuos de un modelo',
+      prompt: 'Los residuos de un modelo muestran un patrón curvo y una dispersión que aumenta con los valores ajustados. ¿Qué indica?',
+      options: ['El modelo describe perfectamente los datos', 'Puede haber estructura no capturada y varianza no constante', 'Los residuos deben eliminarse', 'El patrón confirma una predicción futura'],
+      correct: 1,
+      topicIndex: 36,
+      explanation: 'Los residuos deberían examinarse para detectar patrones, valores extremos y cambios de dispersión. Una estructura visible puede indicar que los supuestos o la forma del modelo no representan adecuadamente los datos.',
+    ),
   ];
 
   static const topics = <_MarketTopic>[
@@ -1217,6 +1258,12 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Distribuciones de probabilidad', 'Una distribución de probabilidad representa los resultados posibles de una variable y sus probabilidades bajo un modelo. El modelo elegido debe justificarse; una distribución teórica no convierte un fenómeno incierto en predecible.', 'Identifica la variable, los supuestos y el dominio del modelo. Compara el ajuste con observaciones y explica dónde el modelo puede fallar; no trates probabilidades estimadas como certezas.'),
     _MarketTopic('Intervalos de confianza', 'Un intervalo de confianza se construye mediante un procedimiento que, bajo sus supuestos, alcanza una cobertura definida a largo plazo. No significa que exista esa probabilidad de que un parámetro fijo esté dentro de un intervalo ya calculado.', 'Explica el nivel de confianza, el método y los supuestos. Distingue precisión estadística de importancia práctica y evita interpretar el intervalo fuera de la población o diseño que lo sustenta.'),
     _MarketTopic('Comparaciones múltiples y falsos positivos', 'Al realizar muchas pruebas, aumenta la posibilidad de obtener resultados aparentemente significativos por azar. Los procedimientos de ajuste controlan determinados errores, pero también pueden cambiar la sensibilidad del análisis.', 'Cuenta cuántas hipótesis se evaluaron y si se aplicó un ajuste. Informa el análisis completo, no solo el resultado más llamativo, y evita seleccionar pruebas después de ver los datos.')
+
+    _MarketTopic('Autocorrelación y dependencia temporal', 'La autocorrelación mide la relación entre observaciones de una misma serie separadas por uno o más intervalos. Una dependencia temporal puede hacer que los métodos que suponen observaciones independientes produzcan conclusiones engañosas.', 'Identifica el intervalo o rezago analizado, la longitud de la serie y posibles tendencias o estacionalidad. Una correlación temporal no demuestra causalidad ni permite asegurar el siguiente valor.'),
+    _MarketTopic('Estacionalidad y patrones recurrentes', 'La estacionalidad es un patrón que tiende a repetirse en periodos conocidos, como meses, trimestres o días de la semana. Puede confundirse con tendencias, cambios estructurales o efectos de calendario.', 'Compara varios ciclos completos, documenta el calendario y distingue patrones regulares de acontecimientos excepcionales. No supongas que un patrón histórico permanecerá estable.'),
+    _MarketTopic('Tendencia lineal y límites de extrapolación', 'Una tendencia lineal resume una relación promedio entre el tiempo y una variable dentro de un periodo observado. La línea es una simplificación: puede ocultar curvaturas, cambios de régimen y variabilidad.', 'Revisa el periodo, los residuos y la estabilidad de la relación. No prolongues una línea fuera de la muestra como si fuera una predicción segura; declara los supuestos y la incertidumbre.'),
+    _MarketTopic('Regresión descriptiva y variables omitidas', 'La regresión cuantifica una relación estadística entre una variable de respuesta y una o más variables explicativas bajo una especificación concreta. Variables relevantes omitidas, mediciones deficientes o selección de muestra pueden distorsionar los coeficientes.', 'Identifica la variable respuesta, los predictores, la muestra y la especificación. Considera factores omitidos y confusión; una asociación estimada no demuestra causalidad por sí sola.'),
+    _MarketTopic('Residuos y diagnóstico de ajuste', 'Los residuos son diferencias entre valores observados y valores ajustados por un modelo. Su análisis ayuda a detectar patrones no explicados, valores influyentes, cambios de dispersión y posibles incumplimientos de supuestos.', 'Examina gráficos de residuos frente a valores ajustados y orden temporal. Busca patrones, asimetría y varianza no constante; no evalúes un modelo solo por una métrica resumida.'),
   ];
 
   @override
