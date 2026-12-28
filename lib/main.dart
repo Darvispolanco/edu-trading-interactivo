@@ -29,6 +29,7 @@ const modules = <Module>[
     Lesson('Presupuesto y ahorro', 'Cómo organizar ingresos, gastos, ahorro y prioridades financieras.'),
     Lesson('Inflación y poder adquisitivo', 'Cómo cambia la capacidad de compra del dinero con el tiempo.'),
     Lesson('Flujo de caja personal', 'Diferencia entre ingresos, gastos y disponibilidad de dinero.'),
+    Lesson('Costo de oportunidad', 'Comprende qué se deja de lado al elegir entre alternativas.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -38,6 +39,7 @@ const modules = <Module>[
     Lesson('Escalabilidad y comisiones', 'Por qué las redes tienen límites de capacidad y costes variables.'),
     Lesson('Gobernanza y actualizaciones', 'Cómo se proponen, revisan y adoptan cambios en un protocolo.'),
     Lesson('Prueba de trabajo y participación', 'Dos familias de mecanismos de consenso y sus compromisos.'),
+    Lesson('Contratos inteligentes y auditorías', 'Qué revisa una auditoría de código y cuáles son sus límites.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -47,6 +49,7 @@ const modules = <Module>[
     Lesson('Fuentes y calidad de datos', 'Cómo detectar datos incompletos, retrasados o poco fiables.'),
     Lesson('Diferencial entre precios', 'Qué significa que existan cotizaciones distintas y cuáles son sus límites.'),
     Lesson('Datos manipulados o incompletos', 'Cómo detectar anomalías y límites en conjuntos de datos.'),
+    Lesson('Liquidez y profundidad', 'Diferencia entre facilidad de intercambio y volumen disponible en un registro.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -57,6 +60,7 @@ const modules = <Module>[
     Lesson('Riesgo de contraparte', 'Qué puede ocurrir cuando dependes de una empresa o intermediario.'),
     Lesson('Ingeniería social', 'Cómo los engaños manipulan la confianza y la urgencia.'),
     Lesson('Privacidad y huella digital', 'Qué información puede quedar expuesta en servicios y redes públicas.'),
+    Lesson('Autenticación multifactor', 'Capas adicionales de protección y sus limitaciones.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -65,6 +69,7 @@ const modules = <Module>[
     Lesson('Desinformación y manipulación', 'Cómo reconocer afirmaciones engañosas y contenido fuera de contexto.'),
     Lesson('Conflictos de interés', 'Cómo identificar incentivos que pueden sesgar una recomendación.'),
     Lesson('Pensamiento probabilístico', 'Cómo interpretar tasas, muestras pequeñas y márgenes de error.'),
+    Lesson('Sesgo de confirmación y supervivencia', 'Cómo las muestras visibles pueden distorsionar una conclusión.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -73,6 +78,7 @@ const modules = <Module>[
     Lesson('Caso: evaluar una afirmación', 'Aplica criterios de evidencia, contexto, riesgo y verificación.'),
     Lesson('Caso: verificar una fuente', 'Distingue una fuente primaria de una publicación que solo la repite.'),
     Lesson('Caso: analizar una interrupción', 'Evalúa causas, impacto, evidencia y límites de un informe técnico.'),
+    Lesson('Caso: evaluar una auditoría', 'Distingue el alcance de una revisión técnica de una garantía absoluta.'),
   ]),
 ];
 
@@ -119,7 +125,14 @@ const lessonDetails = <String, String>{
   'Datos manipulados o incompletos': 'Un conjunto de datos puede estar sesgado, incompleto, duplicado o contener registros artificiales. Antes de interpretarlo, pregunta quién lo recopiló, qué elementos excluye, cómo se detectaron anomalías y si existe una metodología pública. Una gráfica bien presentada no corrige datos defectuosos. Si la calidad no puede establecerse, limita las conclusiones y explica la incertidumbre.',
   'Privacidad y huella digital': 'Las interacciones digitales pueden dejar rastros como direcciones públicas, identificadores, horarios y metadatos. En algunas redes, las transacciones son visibles de forma permanente y pueden analizarse junto con información externa. No publiques datos personales ni supongas que un seudónimo garantiza anonimato. Comprende qué información recopila cada servicio y limita los permisos que no sean necesarios.',
   'Pensamiento probabilístico': 'Pensar probabilísticamente significa expresar incertidumbre y considerar la calidad de la evidencia. Una muestra pequeña puede producir resultados extremos por azar y no representar a una población. Las tasas dependen de cómo se define el grupo observado y el periodo. Una probabilidad no es una promesa individual; explica supuestos, tamaño de muestra y posibles fuentes de error.',
-  'Caso: analizar una interrupción': 'Un informe ficticio indica que un servicio digital dejó de responder durante un periodo. Separa los hechos confirmados de las hipótesis: busca comunicados originales, registros técnicos publicados, alcance geográfico, servicios afectados y hora de actualización. No atribuyas una causa si la evidencia no la confirma. Concluye qué se sabe, qué falta y qué medidas de transparencia serían útiles.';
+  'Caso: analizar una interrupción': 'Un informe ficticio indica que un servicio digital dejó de responder durante un periodo. Separa los hechos confirmados de las hipótesis: busca comunicados originales, registros técnicos publicados, alcance geográfico, servicios afectados y hora de actualización. No atribuyas una causa si la evidencia no la confirma. Concluye qué se sabe, qué falta y qué medidas de transparencia serían útiles.',
+  'Costo de oportunidad': 'El costo de oportunidad es el valor de la mejor alternativa que se deja de elegir cuando se toma una decisión. No siempre se expresa en dinero: también puede implicar tiempo, esfuerzo o renunciar a otra posibilidad. Para analizar una elección, identifica las opciones reales, sus consecuencias y las prioridades involucradas. El concepto ayuda a pensar con claridad, pero no convierte una decisión incierta en una garantía.',
+  'Contratos inteligentes y auditorías': 'Una auditoría de contratos inteligentes es una revisión técnica del código para buscar errores, vulnerabilidades y supuestos inseguros. Su alcance depende de la versión examinada, las herramientas, el equipo y el tiempo disponible. Una auditoría no garantiza que el programa esté libre de fallos, que el proyecto sea honesto ni que futuras modificaciones sean seguras. Comprueba qué código se revisó, cuándo, por quién y qué problemas quedaron pendientes.',
+  'Liquidez y profundidad': 'La liquidez describe la facilidad con la que puede realizarse un intercambio sin alterar mucho el precio; la profundidad describe las cantidades disponibles a distintos niveles de cotización en un mercado concreto. Son conceptos relacionados, pero no idénticos. Las cifras pueden cambiar rápidamente y variar entre plataformas. Una captura aislada no demuestra que exista liquidez estable ni que un servicio sea confiable.',
+  'Autenticación multifactor': 'La autenticación multifactor combina dos o más factores de verificación, por ejemplo algo que sabes, algo que tienes o una característica biométrica. Añade una capa de protección frente al robo de contraseñas, pero no elimina el phishing, la suplantación ni el riesgo de perder acceso al dispositivo. Activa métodos ofrecidos por servicios legítimos, protege los códigos de recuperación y nunca los compartas con terceros.',
+  'Sesgo de confirmación y supervivencia': 'El sesgo de confirmación aparece cuando damos más atención a la información que respalda una creencia y descartamos la que la contradice. El sesgo de supervivencia ocurre cuando analizamos solo los casos visibles que tuvieron éxito y olvidamos los que desaparecieron o fracasaron. Para reducirlos, busca evidencia contraria, define qué casos faltan y pregunta si la muestra representa el conjunto completo.',
+  'Caso: evaluar una auditoría': 'Un informe ficticio afirma que un programa fue auditado. Revisa la identidad del auditor, la fecha, la versión exacta del código, el alcance, los hallazgos y si fueron corregidos. Distingue entre una revisión limitada y una evaluación integral. Si el código cambió después, el informe puede no cubrir la versión actual. La conclusión correcta debe ajustarse a lo que el documento demuestra, no a lo que su título sugiere.'
+};
 };
 
 const glossary = <String, String>{
@@ -149,7 +162,13 @@ const glossary = <String, String>{
   'Prueba de participación': 'Mecanismo de consenso que vincula la validación a recursos comprometidos según reglas.',
   'Huella digital': 'Rastro de información que dejan las actividades en servicios digitales.',
   'Muestra': 'Subconjunto de datos usado para estudiar una población.',
-  'Metadatos': 'Información que describe otros datos, como fecha, origen o formato.',
+  'Metadatos': 'Información que describe otros datos, como fecha, origen o formato.',,
+  'Costo de oportunidad': 'Valor de la mejor alternativa a la que se renuncia al elegir.',
+  'Auditoría de código': 'Revisión técnica de un programa para identificar errores y vulnerabilidades.',
+  'Profundidad de mercado': 'Cantidad disponible en diferentes niveles de cotización según una fuente.',
+  'Autenticación multifactor': 'Verificación de identidad mediante dos o más factores distintos.',
+  'Sesgo de confirmación': 'Tendencia a favorecer información que respalda una creencia previa.',
+  'Sesgo de supervivencia': 'Error de analizar solo los casos visibles e ignorar los que no aparecen.'
 };
 
 class QuizQuestion {
@@ -270,6 +289,24 @@ const quizQuestions = <QuizQuestion>[
     'Asumir que la gráfica es correcta',
     'Completar los datos inventando valores',
   ], 1, 'La calidad y procedencia determinan qué conclusiones pueden sostenerse.'),
+  QuizQuestion('¿Qué significa costo de oportunidad?', [
+    'El precio más alto de un producto',
+    'La mejor alternativa a la que se renuncia al elegir',
+    'Una ganancia garantizada',
+    'Un impuesto obligatorio',
+  ], 1, 'Toda elección implica alternativas; el costo de oportunidad considera la mejor opción descartada.'),
+  QuizQuestion('¿Qué demuestra una auditoría de código?', [
+    'Que un proyecto nunca tendrá errores',
+    'Que toda inversión está protegida',
+    'Que se revisó cierto alcance y versión del código',
+    'Que el equipo no puede cambiar el programa',
+  ], 2, 'Una auditoría tiene alcance y fecha concretos; no garantiza ausencia total de fallos ni cubre cambios posteriores.'),
+  QuizQuestion('¿Qué ayuda a reducir el sesgo de confirmación?', [
+    'Leer solo opiniones similares',
+    'Buscar evidencia que pueda contradecir la hipótesis',
+    'Ignorar las fuentes originales',
+    'Elegir la publicación más popular',
+  ], 1, 'Contrastar evidencia contraria ayuda a evitar que una creencia previa determine la conclusión.')
 ];
 
 class EduTradingApp extends StatelessWidget {
