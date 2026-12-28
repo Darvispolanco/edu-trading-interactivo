@@ -61,3 +61,7 @@ Contenido completado: 120 lecciones únicas en seis módulos y 70 preguntas de e
 
 ## Laboratorio de mercado simulado
 El antiguo laboratorio de doce preguntas fue sustituido por una terminal didáctica interactiva. Incluye velas japonesas generadas localmente, reproducción y avance manual de una serie ficticia, zonas históricas ilustrativas y ocho explicaciones contextuales: velas, tendencia, soporte, resistencia, rupturas falsas, consolidación, volatilidad y temporalidades/noticias. El profesor explica qué muestra cada patrón, qué información falta y por qué una observación no constituye una certeza. No hay órdenes, señales de compra/venta, activos reales ni conexión con proveedores de mercado.
+
+
+## Práctica guiada del laboratorio
+Se añadió una secuencia interactiva de cinco casos de interpretación visual: rango de una vela, tendencia histórica, consolidación, posible ruptura falsa y datos incompletos. Cada caso vincula la pregunta con el tema correspondiente del gráfico, ofrece cuatro interpretaciones, corrige la respuesta con una explicación contextual y permite reintentar o avanzar. El marcador de sesión distingue aciertos y ejercicios respondidos; no registra operaciones, no crea órdenes ni representa resultados de inversión. Se agregó una prueba de widget para verificar la respuesta, la explicación y el avance al siguiente caso.
