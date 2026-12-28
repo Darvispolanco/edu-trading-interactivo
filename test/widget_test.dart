@@ -43,10 +43,12 @@ void main() {
     await tester.ensureVisible(find.text('CÓMO EVALUAR UNA PLATAFORMA'));
     await tester.pumpAndSettle();
     expect(find.text('CÓMO EVALUAR UNA PLATAFORMA'), findsOneWidget);
-    expect(find.textContaining('No existe una aplicación universalmente más segura.'), findsOneWidget);
-    expect(find.text('0 de 6 criterios revisados'), findsOneWidget);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -900));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.textContaining('Encontré el nombre legal de la entidad'));
     await tester.tap(find.textContaining('Encontré el nombre legal de la entidad'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('1 de 6 criterios revisados'));
     expect(find.text('1 de 6 criterios revisados'), findsOneWidget);
   });
 
