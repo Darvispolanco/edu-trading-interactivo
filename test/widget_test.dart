@@ -77,18 +77,37 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 24 lecciones'), findsOneWidget);
+    expect(find.text('1 / 30 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 24 lecciones'), findsOneWidget);
+    expect(find.text('1 / 30 lecciones'), findsOneWidget);
 
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 24 lecciones'), findsOneWidget);
+    expect(find.text('0 / 30 lecciones'), findsOneWidget);
+  });
+
+  testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fundamentos financieros'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Presupuesto y ahorro'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.byTooltip('Leer explicación completa').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Presupuesto y ahorro'), findsOneWidget);
+    expect(find.textContaining('Un presupuesto registra ingresos y gastos'), findsOneWidget);
   });
 
   testWidgets('knowledge quiz explains answers', (tester) async {
@@ -101,6 +120,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 10'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
