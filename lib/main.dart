@@ -997,7 +997,7 @@ class _ConceptsPageState extends State<ConceptsPage> {
             ]),
             const SizedBox(height: 15),
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              const Text('1.0845', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()])),
+              Text((1.080 + (candleOffset == 0 ? 0 : ((candleOffset % 7) - 3) * .00018) + ((candleOffset % 3) - 1) * .00008).toStringAsFixed(4), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()])),
               const SizedBox(width: 9),
               const Padding(padding: EdgeInsets.only(bottom: 5), child: Text('valor ilustrativo', style: TextStyle(color: muted, fontSize: 11))),
               const Spacer(),
