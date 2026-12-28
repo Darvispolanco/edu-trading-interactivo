@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'screens/demo_account_page.dart';
+
 void main() => runApp(const EduTradingApp());
 
 const navy = Color(0xFF0B1220);
@@ -42,7 +44,7 @@ class _MainShellState extends State<MainShell> {
     HomePage(),
     SimplePage(title: 'Academia', subtitle: 'Tu ruta de aprendizaje en seis niveles.'),
     SimplePage(title: 'Laboratorio', subtitle: 'Practica leyendo escenarios simulados.'),
-    DemoPage(),
+    DemoAccountPage(),
     SimplePage(title: 'Mi progreso', subtitle: 'Tus avances y evaluaciones aparecerán aquí.'),
   ];
 
@@ -154,8 +156,8 @@ class SimplePage extends StatelessWidget {
       );
 }
 
-class DemoPage extends StatelessWidget {
-  const DemoPage({super.key});
+class DemoPlaceholder extends StatelessWidget {
+  const DemoPlaceholder({super.key});
 
   @override
   Widget build(BuildContext context) => ListView(
