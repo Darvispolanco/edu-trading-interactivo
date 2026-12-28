@@ -1096,7 +1096,49 @@ class _ConceptsPageState extends State<ConceptsPage> {
       correct: 1,
       topicIndex: 21,
       explanation: 'Los parámetros afectan la transformación de los datos históricos. Para comparar resultados hay que documentar fórmula, ventana y fuente; ningún indicador garantiza resultados futuros.',
-    )  ];
+    ),
+
+    _PracticeScenario(
+      title: 'Compara formas de distribución',
+      prompt: 'Dos muestras tienen el mismo promedio, pero una concentra casi todos sus valores cerca del centro y la otra presenta dos grupos separados. ¿Qué conclusión es más precisa?',
+      options: ['Las distribuciones son idénticas', 'El promedio no describe por sí solo la forma de ambas muestras', 'La muestra con dos grupos está necesariamente mal', 'El promedio demuestra causalidad'],
+      correct: 1,
+      topicIndex: 22,
+      explanation: 'El mismo promedio puede coexistir con distribuciones muy distintas. Conviene revisar forma, dispersión, asimetría y posibles grupos antes de resumir los datos.',
+    ),
+    _PracticeScenario(
+      title: 'Investiga un valor atípico',
+      prompt: 'Un registro es diez veces mayor que los demás. No hay documentación que explique la diferencia. ¿Qué procedimiento es más riguroso?',
+      options: ['Eliminarlo sin dejar registro', 'Cambiarlo por el promedio', 'Verificar la fuente, unidad y contexto antes de decidir cómo tratarlo', 'Afirmar que toda la muestra es falsa'],
+      correct: 2,
+      topicIndex: 23,
+      explanation: 'Un valor extremo puede ser un error o una observación legítima. Debe investigarse y documentarse; cualquier análisis con exclusión debe mostrar el criterio y su efecto.',
+    ),
+    _PracticeScenario(
+      title: 'Evalúa un suavizado',
+      prompt: 'Una media móvil de ventana amplia parece más estable que la serie original. ¿Qué limitación debe señalarse?',
+      options: ['El suavizado elimina todo error', 'La ventana puede ocultar variaciones breves y retrasar cambios visibles', 'La curva suavizada contiene más observaciones reales', 'La estabilidad visual garantiza continuidad'],
+      correct: 1,
+      topicIndex: 24,
+      explanation: 'El suavizado transforma la serie y depende de la ventana elegida. La serie original debe conservarse para que el resumen no oculte fluctuaciones ni detalles temporales.',
+    ),
+    _PracticeScenario(
+      title: 'Interpreta incertidumbre muestral',
+      prompt: 'Dos muestras independientes de la misma población producen promedios algo distintos. ¿Qué explicación es compatible con este resultado?',
+      options: ['La variación muestral puede producir diferencias', 'Una de las muestras es necesariamente fraudulenta', 'El promedio de una muestra es siempre exacto', 'Las poblaciones cambiaron obligatoriamente'],
+      correct: 0,
+      topicIndex: 25,
+      explanation: 'Las muestras distintas pueden producir estimaciones diferentes por variabilidad muestral. Para interpretar la diferencia hay que revisar diseño, tamaño, dispersión e incertidumbre.',
+    ),
+    _PracticeScenario(
+      title: 'Lee un valor p con cautela',
+      prompt: 'Un informe presenta un valor p pequeño, pero no informa el tamaño del efecto ni describe sus supuestos. ¿Qué falta para interpretar el resultado?',
+      options: ['Declarar probada la causalidad', 'Conocer diseño, supuestos, tamaño del efecto y relevancia práctica', 'Suponer que la hipótesis tiene esa misma probabilidad de ser verdadera', 'Ignorar el método porque el valor p es pequeño'],
+      correct: 1,
+      topicIndex: 26,
+      explanation: 'El valor p no mide la magnitud del efecto ni la probabilidad de que una hipótesis sea verdadera. La interpretación requiere supuestos, diseño y contexto sustantivo.',
+    )
+  ];
 
   static const topics = <_MarketTopic>[
     _MarketTopic('Velas japonesas', 'Una vela resume cuatro datos de un intervalo: apertura, máximo, mínimo y cierre. El cuerpo muestra la diferencia entre apertura y cierre; las mechas muestran extremos observados. Una vela aislada no explica todo el contexto.', 'Lee primero la escala, el intervalo y los cuatro valores. No confundas una vela grande con una garantía de continuidad.'),
@@ -1121,7 +1163,13 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Series ajustadas y eventos corporativos', 'Algunas series históricas se ajustan para reflejar eventos como divisiones de acciones o distribuciones. El valor ajustado puede diferir del precio histórico observado; ambos responden a definiciones distintas.', 'Comprueba si la serie es ajustada o no ajustada, qué eventos incorpora y qué metodología declara el proveedor. No mezcles ambas versiones en una misma comparación sin explicarlo.'),
     _MarketTopic('Escalas lineales y logarítmicas', 'Una escala lineal asigna la misma distancia visual a cambios absolutos iguales. Una escala logarítmica representa proporciones iguales con distancias parecidas, por lo que puede cambiar la impresión visual de una tendencia.', 'Lee las etiquetas y unidades de ambos ejes antes de comparar pendientes. La apariencia de una línea depende de la escala; describe siempre qué transformación utiliza el gráfico.'),
     _MarketTopic('Sesiones, cierres y discontinuidades', 'En series asociadas a horarios de actividad, pueden existir pausas por cierres programados, fines de semana o calendarios específicos. Un salto entre sesiones no equivale necesariamente a un dato perdido.', 'Consulta el calendario y el horario de la fuente. Distingue una pausa esperada de una interrupción técnica y evita conectar segmentos como si hubiera observaciones continuas.'),
-    _MarketTopic('Indicadores derivados y sensibilidad', 'Un indicador técnico transforma datos anteriores mediante una fórmula y parámetros elegidos. Distintos periodos, fuentes o métodos pueden producir resultados diferentes; el indicador no añade certeza ni demuestra por sí mismo una explicación.', 'Identifica la fórmula, ventana, parámetros y datos de entrada. Compara cómo cambia el resultado al modificar un parámetro y recuerda que sigue siendo una transformación de datos históricos.')
+    _MarketTopic('Indicadores derivados y sensibilidad', 'Un indicador técnico transforma datos anteriores mediante una fórmula y parámetros elegidos. Distintos periodos, fuentes o métodos pueden producir resultados diferentes; el indicador no añade certeza ni demuestra por sí mismo una explicación.', 'Identifica la fórmula, ventana, parámetros y datos de entrada. Compara cómo cambia el resultado al modificar un parámetro y recuerda que sigue siendo una transformación de datos históricos.'),
+
+    _MarketTopic('Distribuciones y forma de los datos', 'Una distribución describe cómo se reparten las observaciones: dónde se concentran, cuánto se dispersan y si existe asimetría o más de un grupo. Dos conjuntos pueden compartir promedio y, aun así, tener formas muy distintas.', 'Observa la distribución completa, compara centro y dispersión y busca asimetrías o agrupaciones. No resumas toda la muestra con una sola cifra.'),
+    _MarketTopic('Valores atípicos y robustez', 'Un valor atípico se aleja notablemente del patrón general. Puede surgir por error de registro, un evento poco frecuente o una característica real de la población. Detectarlo no justifica eliminarlo automáticamente.', 'Comprueba el dato original, la unidad, el contexto y el método de detección. Presenta cómo cambia el resumen con y sin ese valor, sin ocultar ninguna versión.'),
+    _MarketTopic('Suavizado y medias móviles descriptivas', 'Una media móvil resume una ventana de observaciones y reduce parte de las fluctuaciones visibles. El resultado depende de la longitud de la ventana y puede ocultar cambios breves o reaccionar con retraso.', 'Identifica la ventana y la regla de cálculo. Compara la serie original con la suavizada y explica qué detalle se pierde; úsala como resumen descriptivo, no como señal.'),
+    _MarketTopic('Variabilidad muestral e incertidumbre', 'Una estadística calculada con una muestra puede cambiar si se seleccionan otras observaciones. El tamaño, la dispersión y el método de muestreo influyen en la incertidumbre de una estimación.', 'Distingue el valor estimado de su incertidumbre. Revisa cómo se obtuvo la muestra y evita presentar una cifra puntual como si fuera exacta para toda la población.'),
+    _MarketTopic('Pruebas de hipótesis y valor p', 'Una prueba de hipótesis evalúa qué tan compatibles son los datos con un modelo nulo bajo supuestos definidos. El valor p no es la probabilidad de que la hipótesis sea verdadera ni mide por sí solo la importancia práctica.', 'Lee la hipótesis, los supuestos, el diseño y el tamaño del efecto. No confundas significación estadística con causalidad, relevancia práctica o certeza.')
   ];
 
   @override
