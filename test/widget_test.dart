@@ -101,20 +101,20 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 90 lecciones'), findsOneWidget);
+    expect(find.text('1 / 96 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 90 lecciones'), findsOneWidget);
+    expect(find.text('1 / 96 lecciones'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 90 lecciones'), findsOneWidget);
+    expect(find.text('0 / 96 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -150,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 42'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 45'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
@@ -379,6 +379,27 @@ void main() {
       ('Riesgos y protección', 'Lectura de comisiones y costos', 'Una tarifa anunciada'),
       ('Pensamiento crítico', 'Gráficos con ejes truncados', 'Un eje vertical'),
       ('Evaluación integradora', 'Caso: comparar porcentajes en un informe', 'Un informe ficticio'),
+    ];
+    for (final item in cases) {
+      await _openLessonInModule(tester, item.$1, item.$2);
+      expect(find.textContaining(item.$3), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('new curriculum topics have explanations', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    final cases = [
+      ('Fundamentos financieros', 'Inflación: nominal y real', 'Si el ingreso sube 5 %'),
+      ('Blockchain', 'Inmutabilidad y correcciones', 'En un registro distribuido'),
+      ('Información de mercado', 'Datos ajustados por estacionalidad', 'Las ventas pueden variar'),
+      ('Riesgos y protección', 'Plazos de cancelación y renovación', 'Un servicio ficticio'),
+      ('Pensamiento crítico', 'Diferencia entre error y precisión', 'Una medición puede repetirse'),
+      ('Evaluación integradora', 'Caso: comparar ingresos y precios', 'En un caso ficticio'),
     ];
     for (final item in cases) {
       await _openLessonInModule(tester, item.$1, item.$2);
