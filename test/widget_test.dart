@@ -692,4 +692,25 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('lab includes five distinct statistical measurement and inference topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Percentiles y rango intercuartílico',
+      'Varianza y desviación estándar',
+      'Distribuciones de probabilidad',
+      'Intervalos de confianza',
+      'Comparaciones múltiples y falsos positivos',
+      'Interpreta un percentil',
+      'Compara medidas de dispersión',
+      'Revisa un modelo probabilístico',
+      'Lee un intervalo de confianza',
+      'Detecta comparaciones múltiples',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
 }
