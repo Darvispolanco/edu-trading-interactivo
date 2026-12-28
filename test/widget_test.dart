@@ -101,20 +101,20 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 78 lecciones'), findsOneWidget);
+    expect(find.text('1 / 84 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 78 lecciones'), findsOneWidget);
+    expect(find.text('1 / 84 lecciones'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 78 lecciones'), findsOneWidget);
+    expect(find.text('0 / 84 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -150,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 36'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 39'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
@@ -340,6 +340,27 @@ void main() {
     for (final item in cases) {
       await _openLessonInModule(tester, item.$1, item.$2);
       expect(find.text(item.$2), findsOneWidget);
+      expect(find.textContaining(item.$3), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('new lessons have explanations', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    final cases = [
+      ('Fundamentos financieros', 'Fondo para imprevistos', 'Un fondo para imprevistos es una reserva'),
+      ('Blockchain', 'Estándares de tokens', 'Un estándar de tokens define'),
+      ('Información de mercado', 'Frecuencia de muestreo', 'La frecuencia de muestreo indica'),
+      ('Riesgos y protección', 'Garantías y reclamaciones del consumidor', 'Una garantía comercial establece'),
+      ('Pensamiento crítico', 'Tasas base y contexto', 'La tasa base es la frecuencia'),
+      ('Evaluación integradora', 'Caso: distinguir gastos previstos e imprevistos', 'En un hogar ficticio'),
+    ];
+    for (final item in cases) {
+      await _openLessonInModule(tester, item.$1, item.$2);
       expect(find.textContaining(item.$3), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
