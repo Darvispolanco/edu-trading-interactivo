@@ -667,4 +667,29 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('lab adds five distinct statistical interpretation topics and scenarios', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Distribuciones y forma de los datos',
+      'Valores atípicos y robustez',
+      'Suavizado y medias móviles descriptivas',
+      'Variabilidad muestral e incertidumbre',
+      'Pruebas de hipótesis y valor p',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+    for (final title in [
+      'Compara formas de distribución',
+      'Investiga un valor atípico',
+      'Evalúa un suavizado',
+      'Interpreta incertidumbre muestral',
+      'Lee un valor p con cautela',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
 }
