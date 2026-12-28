@@ -335,8 +335,15 @@ class _ConceptsPageState extends State<ConceptsPage> {
   }
 }
 
-class SafetyPage extends StatelessWidget {
+class SafetyPage extends StatefulWidget {
   const SafetyPage({super.key});
+
+  @override
+  State<SafetyPage> createState() => _SafetyPageState();
+}
+
+class _SafetyPageState extends State<SafetyPage> {
+  final Set<int> verifiedChecks = {};
   static const warnings = [
     ('Ganancias garantizadas', 'Ninguna inversión legítima puede asegurar ganancias. Las promesas de beneficios fijos o sin riesgo son una alerta.'),
     ('Presión para actuar rápido', 'Los mensajes que exigen actuar inmediatamente buscan impedir que verifiques la información.'),
@@ -385,6 +392,44 @@ class SafetyPage extends StatelessWidget {
         subtitle: Text(item.$2),
       ),
     )),
+    const SizedBox(height: 12),
+    const Text('LISTA DE COMPROBACIÓN EDUCATIVA', style: TextStyle(color: teal, letterSpacing: 1.2, fontWeight: FontWeight.bold)),
+    const Text('Marca un criterio únicamente cuando lo hayas comprobado en una fuente fiable. Si no puedes verificarlo, déjalo sin marcar.', style: TextStyle(color: muted)),
+    Card(
+      color: panel,
+      child: Column(children: [
+        ...[
+          'Encontré el nombre legal de la entidad y verifiqué su autorización en una fuente oficial.',
+          'Confirmé que la autorización cubre el servicio y el país correspondiente.',
+          'Revisé qué empresa custodia los fondos y qué ocurre ante una interrupción.',
+          'Leí las comisiones, límites y condiciones de retiro completas.',
+          'Verifiqué el desarrollador, los permisos y la política de privacidad de la aplicación.',
+          'Contrasté reseñas recientes y busqué quejas repetidas sin basarme solo en la puntuación.',
+        ].asMap().entries.map((item) => CheckboxListTile(
+          value: verifiedChecks.contains(item.key),
+          onChanged: (value) => setState(() {
+            if (value ?? false) {
+              verifiedChecks.add(item.key);
+            } else {
+              verifiedChecks.remove(item.key);
+            }
+          }),
+          activeColor: teal,
+          title: Text(item.value, style: const TextStyle(fontSize: 13)),
+          controlAffinity: ListTileControlAffinity.leading,
+        )),
+        Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('\${verifiedChecks.length} de 6 criterios revisados', style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(value: verifiedChecks.length / 6, color: teal, backgroundColor: navy),
+            const SizedBox(height: 8),
+            const Text('Este avance solo registra lo que has revisado. No es una puntuación de seguridad, no certifica una plataforma y no garantiza que una entidad sea legítima.', style: TextStyle(color: muted, fontSize: 12)),
+          ]),
+        ),
+      ]),
+    ),
     const _Notice(text: 'Esta guía es educativa y no clasifica ni recomienda aplicaciones para operar. No contiene una lista en tiempo real: verifica siempre la información en fuentes oficiales antes de confiar en una entidad.'),
     const SizedBox(height: 12),
     const Text('DICCIONARIO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
