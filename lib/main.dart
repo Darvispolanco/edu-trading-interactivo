@@ -31,6 +31,7 @@ const modules = <Module>[
     Lesson('Flujo de caja personal', 'Diferencia entre ingresos, gastos y disponibilidad de dinero.'),
     Lesson('Costo de oportunidad', 'Comprende qué se deja de lado al elegir entre alternativas.'),
     Lesson('Objetivos financieros y planificación', 'Cómo definir metas realistas, plazos y prioridades.'),
+    Lesson('Deuda, intereses y costo total', 'Comprende cómo se acumulan las obligaciones y cómo leer su costo total.')
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -42,6 +43,7 @@ const modules = <Module>[
     Lesson('Prueba de trabajo y participación', 'Dos familias de mecanismos de consenso y sus compromisos.'),
     Lesson('Contratos inteligentes y auditorías', 'Qué revisa una auditoría de código y cuáles son sus límites.'),
     Lesson('Oráculos y datos externos', 'Cómo una blockchain recibe información que ocurre fuera de la red.'),
+    Lesson('Puentes entre cadenas y riesgos', 'Cómo se comunican redes distintas y por qué esa conexión añade riesgos.')
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -53,6 +55,7 @@ const modules = <Module>[
     Lesson('Datos manipulados o incompletos', 'Cómo detectar anomalías y límites en conjuntos de datos.'),
     Lesson('Liquidez y profundidad', 'Diferencia entre facilidad de intercambio y volumen disponible en un registro.'),
     Lesson('Deslizamiento y calidad de ejecución', 'Por qué una cotización observada puede diferir de un resultado registrado.'),
+    Lesson('Fuentes primarias y datos secundarios', 'Distingue documentos originales de análisis que los interpretan o reproducen.')
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -65,6 +68,7 @@ const modules = <Module>[
     Lesson('Privacidad y huella digital', 'Qué información puede quedar expuesta en servicios y redes públicas.'),
     Lesson('Autenticación multifactor', 'Capas adicionales de protección y sus limitaciones.'),
     Lesson('Seguridad de dispositivos', 'Actualizaciones, permisos y protección de equipos personales.'),
+    Lesson('Copias de seguridad y recuperación de cuentas', 'Aprende principios para recuperar información sin exponer secretos.')
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -75,6 +79,7 @@ const modules = <Module>[
     Lesson('Pensamiento probabilístico', 'Cómo interpretar tasas, muestras pequeñas y márgenes de error.'),
     Lesson('Sesgo de confirmación y supervivencia', 'Cómo las muestras visibles pueden distorsionar una conclusión.'),
     Lesson('Correlación y causalidad', 'Por qué dos variables relacionadas no demuestran una causa.'),
+    Lesson('Tamaño de muestra y representatividad', 'Evalúa si los datos observados reflejan adecuadamente a la población.')
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -85,6 +90,7 @@ const modules = <Module>[
     Lesson('Caso: analizar una interrupción', 'Evalúa causas, impacto, evidencia y límites de un informe técnico.'),
     Lesson('Caso: evaluar una auditoría', 'Distingue el alcance de una revisión técnica de una garantía absoluta.'),
     Lesson('Caso: comparar dos informes', 'Compara metodología, fecha, evidencia y limitaciones sin asumir conclusiones.'),
+    Lesson('Caso: investigar una afirmación viral', 'Rastrea el origen, verifica pruebas y separa hechos de interpretaciones.')
   ]),
 ];
 
@@ -138,6 +144,12 @@ const lessonDetails = <String, String>{
   'Autenticación multifactor': 'La autenticación multifactor combina dos o más factores de verificación, por ejemplo algo que sabes, algo que tienes o una característica biométrica. Añade una capa de protección frente al robo de contraseñas, pero no elimina el phishing, la suplantación ni el riesgo de perder acceso al dispositivo. Activa métodos ofrecidos por servicios legítimos, protege los códigos de recuperación y nunca los compartas con terceros.',
   'Sesgo de confirmación y supervivencia': 'El sesgo de confirmación aparece cuando damos más atención a la información que respalda una creencia y descartamos la que la contradice. El sesgo de supervivencia ocurre cuando analizamos solo los casos visibles que tuvieron éxito y olvidamos los que desaparecieron o fracasaron. Para reducirlos, busca evidencia contraria, define qué casos faltan y pregunta si la muestra representa el conjunto completo.',
   'Caso: evaluar una auditoría': 'Un informe ficticio afirma que un programa fue auditado. Revisa la identidad del auditor, la fecha, la versión exacta del código, el alcance, los hallazgos y si fueron corregidos. Distingue entre una revisión limitada y una evaluación integral. Si el código cambió después, el informe puede no cubrir la versión actual. La conclusión correcta debe ajustarse a lo que el documento demuestra, no a lo que su título sugiere.',
+  'Deuda, intereses y costo total': 'Una deuda es una obligación de devolver recursos bajo condiciones acordadas. El interés es el costo asociado al uso del dinero durante un periodo, y el costo total puede incluir comisiones, cargos y otros conceptos además del importe inicial. Para comprender un documento, identifica el monto, la tasa, el plazo, la frecuencia de cálculo, los cargos y las consecuencias de retrasos. Las tasas pueden ser fijas o variables y las condiciones dependen del contrato y de la legislación aplicable. No firmes ni aceptes obligaciones que no comprendas; pide a una persona adulta de confianza que te ayude a revisar documentos importantes.',
+  'Puentes entre cadenas y riesgos': 'Un puente entre cadenas es un sistema que permite trasladar mensajes o representar activos entre redes blockchain distintas. Como las redes no comparten necesariamente el mismo estado ni las mismas reglas, el puente necesita mecanismos adicionales de verificación y custodia. Entre los riesgos se encuentran errores de contratos inteligentes, validadores comprometidos, fallos de diseño, concentración de control y problemas de comunicación. Que un puente funcione o haya sido auditado no elimina todos los riesgos. La lección es comprender la arquitectura y sus límites, no asumir que la interoperabilidad equivale a seguridad.',
+  'Fuentes primarias y datos secundarios': 'Una fuente primaria presenta evidencia directa u original: por ejemplo, un documento oficial, un conjunto de datos publicado por su responsable o el informe técnico original. Una fuente secundaria resume, interpreta o comenta esa evidencia. Ambas pueden ser útiles, pero cumplen funciones distintas. Comprueba autoría, fecha, versión, metodología y enlaces al material original. Si una noticia cita un informe, intenta localizar el informe y verificar que la interpretación respete su contexto. Cuando el documento original no está disponible, explica esa limitación en vez de tratar la cita como confirmación definitiva.',
+  'Copias de seguridad y recuperación de cuentas': 'Una copia de seguridad conserva una versión de información para recuperarla si el dispositivo falla, se pierde o deja de estar disponible. Debe guardarse en un lugar protegido, mantenerse actualizada y comprobarse periódicamente que realmente puede restaurarse. Para cuentas, utiliza los procedimientos oficiales de recuperación y protege los medios de verificación. Nunca compartas códigos temporales, contraseñas ni claves privadas con quien diga ayudarte. Desconfía de servicios de recuperación no verificados y de mensajes que exijan pagos o datos secretos para devolver el acceso.',
+  'Tamaño de muestra y representatividad': 'Una muestra es una parte de una población que se estudia para aprender sobre el conjunto. Su tamaño importa, pero una muestra grande también puede estar sesgada si selecciona siempre el mismo tipo de casos. La representatividad depende del método de selección, la cobertura, las respuestas ausentes y las características relevantes de la población. Antes de generalizar, pregunta quién quedó incluido, quién quedó fuera y cómo se recogieron los datos. Una encuesta difundida solo entre seguidores de una cuenta no representa automáticamente a toda la población.',
+  'Caso: investigar una afirmación viral': 'Analiza esta afirmación ficticia: “un informe demuestra que una tecnología elimina todos los riesgos”. Primero identifica quién la publicó y localiza la fuente original. Después revisa fecha, versión, metodología, tamaño y procedencia de los datos, alcance de la revisión y limitaciones declaradas. Busca confirmación independiente y evidencia que pueda contradecir la conclusión. Distingue lo que el documento demuestra de lo que la publicación añade. Si no encuentras la fuente o los datos no sostienen el titular, clasifica la afirmación como no verificada y explica qué evidencia falta.';
   'Objetivos financieros y planificación': 'Una meta financiera describe algo que se desea conseguir con recursos y un plazo definidos. Para planificarla, identifica su propósito, estima los recursos necesarios, considera gastos esenciales y revisa el avance periódicamente. Las metas deben adaptarse a circunstancias cambiantes y no justificar endeudarse sin comprender las obligaciones. Planificar ayuda a organizar prioridades; no garantiza que todos los resultados ocurran.',
   'Oráculos y datos externos': 'Un oráculo es un mecanismo que comunica a un contrato inteligente información procedente de fuera de la blockchain, como datos meteorológicos o referencias de eventos. La red puede verificar que recibió un dato, pero no necesariamente que ese dato externo sea verdadero. Importan la fuente, el método de recopilación, la disponibilidad y los incentivos de quienes lo proporcionan. Un oráculo introduce supuestos y riesgos adicionales.',
   'Deslizamiento y calidad de ejecución': 'El deslizamiento describe la diferencia entre una cotización observada y el valor final registrado en una operación, cuando las condiciones cambian durante el proceso. Puede relacionarse con liquidez, tamaño, volatilidad, latencia y reglas del servicio. Es un concepto descriptivo para entender por qué las cifras no siempre coinciden; no constituye una instrucción para realizar operaciones.',
@@ -185,7 +197,13 @@ const glossary = <String, String>{
   'Correlación': 'Medida de asociación entre variables que no demuestra causalidad.',
   'Causalidad': 'Relación en la que un cambio produce un efecto bajo condiciones definidas.',
   'Meta financiera': 'Objetivo relacionado con recursos económicos, prioridades y un plazo.',
-  'Actualización de seguridad': 'Cambio de software que corrige fallos o reduce vulnerabilidades.'
+  'Actualización de seguridad': 'Cambio de software que corrige fallos o reduce vulnerabilidades.',
+  'Deuda': 'Obligación de devolver recursos bajo condiciones acordadas.',
+  'Interés': 'Costo asociado al uso de dinero durante un periodo.',
+  'Puente entre cadenas': 'Sistema que transmite mensajes o representa activos entre blockchains.',
+  'Fuente primaria': 'Documento o conjunto de datos original que aporta evidencia directa.',
+  'Muestra representativa': 'Subconjunto que refleja características relevantes de una población.',
+  'Copia de seguridad': 'Copia protegida que permite recuperar información ante una pérdida.'
 };
 
 class QuizQuestion {
@@ -341,7 +359,25 @@ const quizQuestions = <QuizQuestion>[
     'Cuál tiene más seguidores',
     'Metodología, fecha, evidencia y limitaciones',
     'Cuál presenta la conclusión más segura',
-  ], 2, 'La metodología, la fecha, la evidencia y las limitaciones permiten valorar el alcance real de cada informe.')
+  ], 2, 'La metodología, la fecha, la evidencia y las limitaciones permiten valorar el alcance real de cada informe.'),
+  QuizQuestion('¿Qué permite conocer el costo total de una deuda?', [
+    'Solo el importe que se recibe al inicio',
+    'El importe, los intereses, el plazo y los cargos aplicables',
+    'Una garantía de que siempre se podrá pagar',
+    'Únicamente la cuota del primer periodo',
+  ], 1, 'El costo total puede incluir intereses, comisiones y otros cargos; hay que revisar todas las condiciones.'),
+  QuizQuestion('¿Qué limitación tiene un puente entre blockchains?', [
+    'Elimina todos los riesgos de las redes conectadas',
+    'Hace que todas las redes compartan automáticamente sus reglas',
+    'Añade componentes y supuestos de seguridad propios',
+    'Garantiza que los datos externos sean verdaderos',
+  ], 2, 'Los puentes añaden mecanismos adicionales que pueden tener errores o concentrar controles.'),
+  QuizQuestion('¿Qué indica que una muestra sea representativa?', [
+    'Que contiene solo muchos registros',
+    'Que refleja características relevantes de la población estudiada',
+    'Que todos los datos confirman la hipótesis',
+    'Que fue publicada en redes sociales',
+  ], 1, 'La representatividad depende del método de selección y de quién quedó incluido o excluido.')
 ];
 
 class EduTradingApp extends StatelessWidget {
