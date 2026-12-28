@@ -1118,6 +1118,61 @@ class _ConceptsPageState extends State<ConceptsPage> {
 
   void _advance() => setState(() => candleOffset++);
 
+  void _showTopicHelp(_MarketTopic topic) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Row(children: [
+          const Icon(Icons.lightbulb_outline, color: Color(0xFFE4BD72)),
+          const SizedBox(width: 9),
+          Expanded(child: Text('Ayuda: ${topic.title}')),
+        ]),
+        content: SingleChildScrollView(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('QUÉ ESTÁS OBSERVANDO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 11)),
+            const SizedBox(height: 6),
+            Text(topic.explanation),
+            const SizedBox(height: 14),
+            const Text('CÓMO COMPRENDERLO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 11)),
+            const SizedBox(height: 6),
+            Text(topic.practice),
+          ],
+        )),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Entendido'))],
+      ),
+    );
+  }
+
+  void _showScenarioHelp(_PracticeScenario scenario) {
+    final relatedTopic = topics[scenario.topicIndex];
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Row(children: [
+          Icon(Icons.lightbulb_outline, color: Color(0xFFE4BD72)),
+          SizedBox(width: 9),
+          Expanded(child: Text('Pista para este ejercicio')),
+        ]),
+        content: SingleChildScrollView(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(scenario.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Text('Tema relacionado: ${relatedTopic.title}', style: const TextStyle(color: teal, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            Text(relatedTopic.practice),
+            const SizedBox(height: 10),
+            const Text('Antes de responder, identifica qué información sí aparece, qué dato falta y qué conclusión sería demasiado segura. Esta pista no revela la respuesta.', style: TextStyle(height: 1.4)),
+          ],
+        )),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Volver al ejercicio'))],
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
@@ -1197,6 +1252,12 @@ class _ConceptsPageState extends State<ConceptsPage> {
               const Icon(Icons.school_outlined, color: teal),
               const SizedBox(width: 8),
               const Text('PROFESOR EN EL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: .8)),
+              IconButton(
+                tooltip: 'Ayuda sobre ${topic.title}',
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.lightbulb_outline, color: Color(0xFFE4BD72)),
+                onPressed: () => _showTopicHelp(topic),
+              ),
               const Spacer(),
               Text('\${viewedTopics.length}/\${topics.length}', style: const TextStyle(color: muted, fontSize: 11)),
             ]),
@@ -1233,7 +1294,15 @@ class _ConceptsPageState extends State<ConceptsPage> {
               const SizedBox(height: 12),
               Text('EJERCICIO ${practiceScenarioIndex + 1} · ${scenario.title.toUpperCase()}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
               const SizedBox(height: 8),
-              Text(scenario.prompt, style: const TextStyle(fontSize: 16, height: 1.4)),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(child: Text(scenario.prompt, style: const TextStyle(fontSize: 16, height: 1.4))),
+                IconButton(
+                  tooltip: 'Pista para ${scenario.title}',
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.lightbulb_outline, color: Color(0xFFE4BD72)),
+                  onPressed: () => _showScenarioHelp(scenario),
+                ),
+              ]),
               const SizedBox(height: 10),
               ...scenario.options.asMap().entries.map((entry) {
                 final isSelected = practiceAnswer == entry.key;
