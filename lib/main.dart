@@ -38,6 +38,7 @@ const modules = <Module>[
     Lesson('Fondo para imprevistos', 'Distingue gastos previsibles de emergencias.'),
     Lesson('Interés simple y compuesto', 'Distingue dos formas de calcular intereses.'),
     Lesson('Inflación: nominal y real', 'Distingue el cambio nominal del poder adquisitivo real.'),
+    Lesson('Presupuesto anual y gastos irregulares', 'Distribuye gastos anuales previsibles en un presupuesto mensual.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -56,6 +57,7 @@ const modules = <Module>[
     Lesson('Estándares de tokens', 'Comprende qué reglas comunes describen ciertos tokens.'),
     Lesson('Oferta circulante y oferta total', 'Diferencia dos medidas de cantidad de tokens.'),
     Lesson('Inmutabilidad y correcciones', 'Comprende cómo se corrigen registros sin borrar su historial.'),
+    Lesson('Identificadores de transacciones', 'Comprende qué representa un identificador de registro.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -74,6 +76,7 @@ const modules = <Module>[
     Lesson('Frecuencia de muestreo', 'Examina cómo la frecuencia de observación cambia una serie de datos.'),
     Lesson('Porcentajes y puntos porcentuales', 'Distingue cambios relativos de diferencias entre porcentajes.'),
     Lesson('Datos ajustados por estacionalidad', 'Reconoce por qué ciertos informes separan patrones de calendario.'),
+    Lesson('Revisiones de datos publicados', 'Reconoce por qué una cifra histórica puede cambiar tras su publicación.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -93,6 +96,7 @@ const modules = <Module>[
     Lesson('Garantías y reclamaciones del consumidor', 'Distingue una garantía comercial de una promesa publicitaria.'),
     Lesson('Lectura de comisiones y costos', 'Identifica costos explícitos e implícitos en documentos.'),
     Lesson('Plazos de cancelación y renovación', 'Identifica fechas y condiciones de renovación en contratos de servicios.'),
+    Lesson('Reembolsos y condiciones de devolución', 'Distingue el reembolso de la cancelación de un servicio.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -110,6 +114,7 @@ const modules = <Module>[
     Lesson('Tasas base y contexto', 'Interpreta una afirmación considerando la frecuencia general del fenómeno.'),
     Lesson('Gráficos con ejes truncados', 'Reconoce cómo la escala influye en la interpretación visual.'),
     Lesson('Diferencia entre error y precisión', 'Distingue la cercanía al valor real de la consistencia de las mediciones.'),
+    Lesson('Tamaño del intervalo de confianza', 'Interpreta la amplitud de un intervalo estadístico.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -127,10 +132,17 @@ const modules = <Module>[
     Lesson('Caso: distinguir gastos previstos e imprevistos', 'Clasifica gastos de un presupuesto ficticio y explica la diferencia.'),
     Lesson('Caso: comparar porcentajes en un informe', 'Interpreta un cambio porcentual en un informe ficticio.'),
     Lesson('Caso: comparar ingresos y precios', 'Compara cambios nominales con cambios en poder adquisitivo.'),
+    Lesson('Caso: revisar un informe provisional', 'Identifica cambios entre versiones de un informe ficticio.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: revisar un informe provisional': 'Un informe ficticio estima 100 unidades en marzo y luego revisa la cifra a 108 al recibir registros atrasados. La diferencia entre versiones no significa que el fenómeno haya crecido ocho unidades después de marzo. Comprueba fecha, metodología y motivo de revisión.',
+  'Tamaño del intervalo de confianza': 'Un intervalo más ancho suele expresar menor precisión de una estimación bajo los mismos supuestos. El nivel de confianza describe el procedimiento estadístico, no una garantía de que una cifra individual sea correcta.',
+  'Reembolsos y condiciones de devolución': 'Cancelar puede impedir cobros futuros sin devolver pagos anteriores. Las condiciones de reembolso dependen del contrato y de la legislación aplicable. Conserva los comprobantes y consulta las condiciones oficiales.',
+  'Revisiones de datos publicados': 'Una institución puede publicar cifras provisionales y revisarlas cuando recibe datos adicionales. Conserva la fecha y versión del informe para distinguir una revisión de un cambio real del fenómeno.',
+  'Identificadores de transacciones': 'Un identificador permite localizar un registro concreto en una red. No demuestra por sí solo la identidad de una persona ni la legitimidad de una operación. Su formato depende de la red.',
+  'Presupuesto anual y gastos irregulares': 'Un gasto anual conocido puede dividirse entre los meses para estimar una reserva mensual. Por ejemplo, 120 unidades al año equivalen a 10 al mes. La fecha de pago y los ingresos disponibles también importan.',
   'Caso: comparar ingresos y precios': 'En un caso ficticio, un ingreso aumenta 5 % mientras una cesta de bienes aumenta 8 %. Aunque el ingreso nominal creció, permite comprar menos de esa cesta. La conclusión depende de los periodos y de la cesta comparada.',
   'Diferencia entre error y precisión': 'Una medición puede repetirse con resultados muy similares y aun así estar desviada del valor real. La precisión describe consistencia; la exactitud describe cercanía al valor de referencia.',
   'Plazos de cancelación y renovación': 'Un servicio ficticio se renueva cada mes salvo cancelación previa. El plazo y el procedimiento deben verificarse en el contrato. Una fecha de cobro no siempre coincide con el último día para cancelar.',
@@ -231,6 +243,10 @@ const lessonDetails = <String, String>{
 };
 
 const glossary = <String, String>{
+  'Reembolso': 'Devolución de un pago según las condiciones aplicables.',
+  'Dato provisional': 'Cifra publicada que puede revisarse con información adicional.',
+  'Identificador de transacción': 'Referencia que permite localizar una transacción en una red.',
+  'Intervalo de confianza': 'Rango producido por un procedimiento estadístico bajo ciertos supuestos.',
   'Ajuste estacional': 'Estimación que separa patrones recurrentes del calendario.',
   'Exactitud': 'Cercanía de una medición al valor de referencia.',
   'Precisión': 'Consistencia entre mediciones repetidas.',
@@ -544,6 +560,10 @@ const quizQuestions = <QuizQuestion>[
   QuizQuestion('Si los ingresos suben 5 % y los precios 8 %, ¿qué ocurre con el poder adquisitivo?', ['Aumenta 8 %', 'Disminuye', 'No cambia', 'Se duplica'], 1, 'Los precios crecen más que los ingresos nominales.'),
   QuizQuestion('¿Qué describe la precisión de una medición?', ['Su popularidad', 'Su precio', 'La consistencia de mediciones repetidas', 'Una garantía de exactitud'], 2, 'Mediciones consistentes pueden estar alejadas del valor real.'),
   QuizQuestion('¿Qué intenta separar un ajuste estacional?', ['Patrones recurrentes del calendario', 'Todos los errores posibles', 'La identidad de las personas', 'Las comisiones de un contrato'], 0, 'El ajuste estima patrones recurrentes y puede revisarse.'),
+  QuizQuestion('Un gasto anual de 120 unidades equivale a una reserva mensual de:', ['120', '10', '60', '1'], 1, 'Dividir 120 entre 12 da 10 unidades mensuales.'),
+  QuizQuestion('¿Qué demuestra por sí solo un identificador de transacción?', ['La identidad del propietario', 'Que no existe fraude', 'Permite localizar un registro', 'Que el activo es seguro'], 2, 'Un identificador sirve para localizar un registro, no para certificar su legitimidad.'),
+  QuizQuestion('¿Por qué puede revisarse un dato provisional?', ['Porque llegaron registros adicionales', 'Porque toda cifra es falsa', 'Porque cambia el calendario', 'Porque desaparece la fuente'], 0, 'Los datos provisionales pueden actualizarse al recibirse información adicional.'),
+  QuizQuestion('¿Cancelar un servicio garantiza un reembolso?', ['Siempre', 'Solo si hay publicidad', 'Sí, sin condiciones', 'No, depende de las condiciones aplicables'], 3, 'Cancelar cobros futuros y recibir una devolución son cuestiones distintas.'),
 ];
 
 class EduTradingApp extends StatelessWidget {
