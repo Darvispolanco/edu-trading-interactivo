@@ -32,6 +32,8 @@ void main() {
     await tester.tap(find.text('Seguridad').last);
     await tester.pumpAndSettle();
     expect(find.text('Protege tu información'), findsOneWidget);
+    expect(find.text('CÓMO EVALUAR UNA PLATAFORMA'), findsOneWidget);
+    expect(find.textContaining('No existe una aplicación universalmente más segura.'), findsOneWidget);
   });
 
   testWidgets('knowledge quiz explains answers', (tester) async {
