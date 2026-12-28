@@ -27,6 +27,7 @@ const modules = <Module>[
     Lesson('Ethereum', 'Red programable y contratos inteligentes.'),
     Lesson('Riesgo y volatilidad', 'Por qué el valor puede cambiar rápidamente y no está garantizado.'),
     Lesson('Presupuesto y ahorro', 'Cómo organizar ingresos, gastos, ahorro y prioridades financieras.'),
+    Lesson('Inflación y poder adquisitivo', 'Cómo cambia la capacidad de compra del dinero con el tiempo.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -34,6 +35,7 @@ const modules = <Module>[
     Lesson('Claves criptográficas', 'Qué hacen las claves públicas y privadas y por qué deben protegerse.'),
     Lesson('Contratos inteligentes', 'Programas que ejecutan reglas predefinidas en una red.'),
     Lesson('Escalabilidad y comisiones', 'Por qué las redes tienen límites de capacidad y costes variables.'),
+    Lesson('Gobernanza y actualizaciones', 'Cómo se proponen, revisan y adoptan cambios en un protocolo.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -41,6 +43,7 @@ const modules = <Module>[
     Lesson('Volumen y liquidez', 'Qué miden y cuáles son sus limitaciones.'),
     Lesson('Tendencias y rangos', 'Cómo describir movimientos pasados sin asumir que continuarán.'),
     Lesson('Fuentes y calidad de datos', 'Cómo detectar datos incompletos, retrasados o poco fiables.'),
+    Lesson('Diferencial entre precios', 'Qué significa que existan cotizaciones distintas y cuáles son sus límites.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -49,18 +52,21 @@ const modules = <Module>[
     Lesson('Custodia y seguridad', 'Principios generales para proteger datos y cuentas.'),
     Lesson('Regulación y edad', 'Por qué los servicios financieros pueden tener restricciones legales y de edad.'),
     Lesson('Riesgo de contraparte', 'Qué puede ocurrir cuando dependes de una empresa o intermediario.'),
+    Lesson('Ingeniería social', 'Cómo los engaños manipulan la confianza y la urgencia.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
     Lesson('Sesgos cognitivos', 'Reconoce FOMO, exceso de confianza y sesgo de confirmación.'),
     Lesson('Verificar fuentes', 'Contrasta autoría, fecha, evidencia y conflictos de interés.'),
     Lesson('Desinformación y manipulación', 'Cómo reconocer afirmaciones engañosas y contenido fuera de contexto.'),
+    Lesson('Conflictos de interés', 'Cómo identificar incentivos que pueden sesgar una recomendación.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
     Lesson('Caso: fraude', 'Identifica señales de alerta en una oferta ficticia.'),
     Lesson('Evaluación final', 'Repasa los conceptos esenciales de todos los módulos.'),
     Lesson('Caso: evaluar una afirmación', 'Aplica criterios de evidencia, contexto, riesgo y verificación.'),
+    Lesson('Caso: verificar una fuente', 'Distingue una fuente primaria de una publicación que solo la repite.'),
   ]),
 ];
 
@@ -95,7 +101,13 @@ const lessonDetails = <String, String>{
   'Fuentes y calidad de datos': 'Los datos pueden proceder de mercados, proveedores o metodologías diferentes. Comprueba la fecha y hora, zona horaria, unidad, cobertura, liquidez de la fuente y posibles interrupciones. Dos sitios pueden mostrar cifras distintas sin que uno necesariamente esté mintiendo. Si no se conoce el origen o la metodología, la conclusión debe expresarse con cautela.',
   'Riesgo de contraparte': 'El riesgo de contraparte aparece cuando dependes de que otra persona o entidad cumpla una obligación. Puede incluir insolvencia, suspensión de servicios, fallos operativos, restricciones de retiro o uso indebido de fondos. La publicidad y la disponibilidad de una aplicación no eliminan ese riesgo. Es importante comprender quién presta el servicio, qué responsabilidades asume y qué protecciones legales existen en el país.',
   'Desinformación y manipulación': 'Una afirmación engañosa puede usar cifras reales sin contexto, imágenes antiguas, titulares exagerados o testimonios no verificables. También puede presentar una opinión como si fuera un hecho confirmado. Busca la fuente original, revisa la fecha, compara la afirmación con documentos independientes y distingue evidencia de interpretación. No compartas contenido urgente si todavía no puedes comprobarlo.',
-  'Caso: evaluar una afirmación': 'Lee una afirmación ficticia sobre un proyecto digital y separa sus componentes: qué hechos comprobables presenta, qué opiniones contiene, qué datos faltan y quién podría beneficiarse de difundirla. Después identifica los riesgos técnicos, legales y de contraparte que no se han explicado. Una conclusión responsable puede ser que la evidencia disponible no alcanza para confirmar la afirmación.';
+  'Caso: evaluar una afirmación': 'Lee una afirmación ficticia sobre un proyecto digital y separa sus componentes: qué hechos comprobables presenta, qué opiniones contiene, qué datos faltan y quién podría beneficiarse de difundirla. Después identifica los riesgos técnicos, legales y de contraparte que no se han explicado. Una conclusión responsable puede ser que la evidencia disponible no alcanza para confirmar la afirmación.',
+  'Inflación y poder adquisitivo': 'La inflación describe un aumento generalizado de precios durante un periodo. Cuando los precios suben, una misma cantidad de dinero puede comprar menos bienes y servicios que antes. La inflación se mide mediante indicadores construidos con canastas y metodologías concretas; no todos los hogares experimentan el mismo cambio porque sus gastos son distintos. Distingue inflación de la variación aislada del precio de un producto.',
+  'Gobernanza y actualizaciones': 'La gobernanza de un protocolo comprende los procesos mediante los cuales se proponen, discuten y adoptan cambios. Según el proyecto, pueden intervenir desarrolladores, validadores, usuarios u otras comunidades. Una propuesta no equivale automáticamente a una actualización aprobada. Conviene revisar documentos técnicos, debates públicos y el historial de cambios, recordando que la descentralización y la distribución real de influencia varían entre proyectos.',
+  'Diferencial entre precios': 'El diferencial o spread es la distancia entre dos cotizaciones, como el precio de compra y el de venta publicados en un mercado. Puede variar según la liquidez, la actividad y las condiciones de cada plataforma. Comparar cifras exige observar el mismo momento, unidad y fuente. Un diferencial pequeño no garantiza que una plataforma sea segura, ni permite anticipar cómo cambiarán los precios.',
+  'Ingeniería social': 'La ingeniería social consiste en manipular a las personas para que revelen información o realicen acciones que benefician al atacante. Puede usar suplantación, autoridad falsa, urgencia, miedo o confianza personal. La defensa empieza por detenerse, verificar la identidad por un canal independiente y no compartir contraseñas, códigos ni claves privadas. Ninguna solicitud urgente justifica saltarse una comprobación.',
+  'Conflictos de interés': 'Existe un conflicto de interés cuando los incentivos personales, económicos o profesionales de quien comunica algo pueden influir en su juicio. Por ejemplo, una persona puede recibir pagos por promocionar un servicio sin explicarlo claramente. Revisa si hay patrocinios, comisiones, participaciones o relaciones comerciales. La existencia de un conflicto no demuestra por sí sola que todo sea falso, pero sí exige transparencia y verificación independiente.',
+  'Caso: verificar una fuente': 'Una publicación cita un supuesto comunicado oficial, pero no incluye enlace verificable. Busca el organismo o autor original, localiza el documento en su sitio auténtico, comprueba fecha y contexto y revisa si el texto fue modificado o corregido. Si solo encuentras cuentas que se copian entre sí, todavía no tienes confirmación independiente. Registra qué pudiste comprobar y qué sigue siendo incierto.';
 };
 
 const glossary = <String, String>{
@@ -114,6 +126,12 @@ const glossary = <String, String>{
   'Riesgo de contraparte': 'Posibilidad de que una entidad con la que dependes no cumpla sus obligaciones.',
   'Escalabilidad': 'Capacidad de un sistema para atender mayor actividad bajo determinados límites.',
   'FOMO': 'Temor a quedarse fuera de algo que parece una oportunidad; puede presionar a actuar sin verificar.',
+  'Inflación': 'Aumento generalizado de los precios durante un periodo.',
+  'Poder adquisitivo': 'Cantidad de bienes y servicios que puede comprarse con una cantidad de dinero.',
+  'Gobernanza': 'Procesos mediante los que una comunidad propone y decide cambios en un sistema.',
+  'Spread': 'Diferencia entre dos cotizaciones, como el precio comprador y vendedor.',
+  'Ingeniería social': 'Manipulación de personas para obtener información o inducir acciones.',
+  'Conflicto de interés': 'Situación en la que un incentivo puede afectar la imparcialidad de una recomendación.',
 };
 
 class QuizQuestion {
@@ -186,6 +204,36 @@ const quizQuestions = <QuizQuestion>[
     'Buscar la fuente original y contrastar la evidencia',
     'Aceptar cualquier captura de pantalla como prueba',
   ], 2, 'La popularidad no demuestra veracidad. Hay que revisar el origen, la fecha y fuentes independientes.'),
+  QuizQuestion('¿Qué describe la inflación?', [
+    'La subida de un único producto',
+    'Un aumento generalizado de precios durante un periodo',
+    'Una garantía de ahorro',
+    'Una caída obligatoria de todos los salarios',
+  ], 1, 'La inflación se refiere a un aumento general de precios; su impacto varía según los gastos de cada hogar.'),
+  QuizQuestion('¿Qué es la gobernanza de un protocolo?', [
+    'El precio de su token',
+    'El proceso para proponer y adoptar cambios',
+    'Una garantía de que no habrá errores',
+    'La contraseña de los desarrolladores',
+  ], 1, 'La gobernanza describe cómo se debaten y deciden cambios; los mecanismos varían entre proyectos.'),
+  QuizQuestion('¿Qué puede explicar diferencias entre cotizaciones?', [
+    'La hora, liquidez y fuente de los datos',
+    'Que una cifra sea siempre falsa',
+    'Que el futuro esté asegurado',
+    'El número de seguidores de una cuenta',
+  ], 0, 'Las cotizaciones pueden diferir por momento, mercado, liquidez y metodología de cada proveedor.'),
+  QuizQuestion('¿Cuál es una señal de ingeniería social?', [
+    'Una explicación técnica documentada',
+    'Una petición urgente de códigos bajo presión',
+    'Una política pública de privacidad',
+    'Una actualización publicada oficialmente',
+  ], 1, 'La urgencia y la solicitud de códigos privados son tácticas frecuentes de manipulación.'),
+  QuizQuestion('¿Qué conviene revisar al evaluar una recomendación patrocinada?', [
+    'Solo la cantidad de visualizaciones',
+    'Si existen pagos, comisiones o relaciones comerciales',
+    'Si utiliza muchos emojis',
+    'Si promete resultados seguros',
+  ], 1, 'Los incentivos comerciales pueden influir en una recomendación y deben declararse con transparencia.'),
 ];
 
 class EduTradingApp extends StatelessWidget {
