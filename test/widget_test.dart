@@ -150,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 58'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 70'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
