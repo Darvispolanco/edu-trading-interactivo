@@ -71,6 +71,47 @@ const glossary = <String, String>{
   'Stablecoin': 'Token diseñado para mantener una referencia de valor; puede perderla.',
 };
 
+class QuizQuestion {
+  const QuizQuestion(this.prompt, this.options, this.correct, this.explanation);
+  final String prompt;
+  final List<String> options;
+  final int correct;
+  final String explanation;
+}
+
+const quizQuestions = <QuizQuestion>[
+  QuizQuestion('¿Qué describe mejor una blockchain?', [
+    'Una base de datos distribuida con registros enlazados',
+    'Una garantía de ganancias',
+    'Una cuenta bancaria',
+    'Un tipo de contraseña',
+  ], 0, 'Una blockchain mantiene registros compartidos mediante mecanismos criptográficos y de consenso.'),
+  QuizQuestion('¿Qué significa volatilidad?', [
+    'Que el precio nunca cambia',
+    'La magnitud de las variaciones de un valor',
+    'Una promesa de rentabilidad',
+    'La cantidad de usuarios de una aplicación',
+  ], 1, 'La volatilidad describe cuánto varía un valor durante un periodo; no indica por sí sola qué ocurrirá después.'),
+  QuizQuestion('¿Qué debes hacer si alguien te promete ganancias seguras y rápidas?', [
+    'Enviar dinero antes de que termine la oferta',
+    'Compartir tus claves para verificar tu cuenta',
+    'Desconfiar y verificar la afirmación con fuentes independientes',
+    'Pedir un préstamo para aprovechar la oportunidad',
+  ], 2, 'Las ganancias no están garantizadas. La presión y las promesas extraordinarias son señales de alerta.'),
+  QuizQuestion('¿Qué información nunca debes compartir?', [
+    'Una explicación pública sobre blockchain',
+    'Tu clave privada o códigos de acceso',
+    'El nombre de una criptomoneda',
+    'Una definición de volatilidad',
+  ], 1, 'La clave privada y los códigos de acceso deben permanecer secretos.'),
+  QuizQuestion('¿Un movimiento pasado del precio garantiza el movimiento futuro?', [
+    'Sí, siempre',
+    'Solo si aparece en un gráfico',
+    'No; los datos pasados no garantizan resultados futuros',
+    'Sí, si muchas personas lo publican',
+  ], 2, 'Los datos históricos describen el pasado. No eliminan la incertidumbre ni garantizan resultados.'),
+];
+
 class EduTradingApp extends StatelessWidget {
   const EduTradingApp({super.key});
   @override
@@ -213,6 +254,12 @@ class AcademyPage extends StatelessWidget {
     const SizedBox(height: 8),
     const Text('Aprende paso a paso', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
     const Text('Estudia cada explicación y marca el tema al terminar.', style: TextStyle(color: muted)),
+    const SizedBox(height: 10),
+    FilledButton.icon(
+      onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const QuizPage())),
+      icon: const Icon(Icons.quiz_outlined),
+      label: const Text('Realizar evaluación de conocimientos'),
+    ),
     const SizedBox(height: 12),
     ...modules.asMap().entries.map((entry) => Card(
       color: panel,
@@ -342,6 +389,102 @@ class ProgressPage extends StatelessWidget {
       TextButton.icon(onPressed: onReset, icon: const Icon(Icons.restart_alt), label: const Text('Reiniciar progreso')),
       const _Notice(text: 'Marcar un tema indica que lo estudiaste; no sustituye una evaluación de comprensión.'),
     ]);
+  }
+}
+
+class QuizPage extends StatefulWidget {
+  const QuizPage({super.key});
+  @override
+  State<QuizPage> createState() => _QuizPageState();
+}
+
+class _QuizPageState extends State<QuizPage> {
+  int questionIndex = 0;
+  int score = 0;
+  int? selected;
+  bool answered = false;
+  bool finished = false;
+
+  void _answer(int index) {
+    if (answered) return;
+    setState(() {
+      selected = index;
+      answered = true;
+      if (index == quizQuestions[questionIndex].correct) score++;
+    });
+  }
+
+  void _next() {
+    if (questionIndex == quizQuestions.length - 1) {
+      setState(() => finished = true);
+    } else {
+      setState(() {
+        questionIndex++;
+        selected = null;
+        answered = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (finished) {
+      final passed = score >= 4;
+      return Scaffold(
+        appBar: AppBar(title: const Text('Resultado de evaluación')),
+        body: Center(child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(passed ? Icons.verified_outlined : Icons.menu_book_outlined, color: teal, size: 58),
+            const SizedBox(height: 14),
+            Text(score.toString() + ' / ' + quizQuestions.length.toString(), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Text(passed ? 'Buen trabajo: comprendiste los conceptos principales.' : 'Repasa los temas y vuelve a intentarlo.', textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: () => setState(() {
+              questionIndex = 0; score = 0; selected = null; answered = false; finished = false;
+            }), child: const Text('Repetir evaluación')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Volver a la academia')),
+          ]),
+        )),
+      );
+    }
+
+    final question = quizQuestions[questionIndex];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Evaluación de conocimientos')),
+      body: ListView(padding: const EdgeInsets.all(20), children: [
+        Text('Pregunta ' + (questionIndex + 1).toString() + ' de ' + quizQuestions.length.toString(), style: const TextStyle(color: teal, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(value: (questionIndex + 1) / quizQuestions.length, color: teal, backgroundColor: panel),
+        const SizedBox(height: 22),
+        Text(question.prompt, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 16),
+        ...question.options.asMap().entries.map((option) {
+          final isCorrect = option.key == question.correct;
+          final isSelected = option.key == selected;
+          return Card(
+            color: answered && isCorrect ? const Color(0xFF173C35) : panel,
+            child: ListTile(
+              onTap: answered ? null : () => _answer(option.key),
+              leading: Icon(
+                answered && isCorrect ? Icons.check_circle : isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+                color: answered && isCorrect ? teal : muted,
+              ),
+              title: Text(option.value),
+            ),
+          );
+        }),
+        if (answered) ...[
+          const SizedBox(height: 10),
+          Card(color: panel, child: Padding(padding: const EdgeInsets.all(14), child: Text(
+            (selected == question.correct ? 'Respuesta correcta. ' : 'Respuesta incorrecta. ') + question.explanation,
+          ))),
+          const SizedBox(height: 12),
+          FilledButton(onPressed: _next, child: Text(questionIndex == quizQuestions.length - 1 ? 'Ver resultado' : 'Siguiente pregunta')),
+        ],
+      ]),
+    );
   }
 }
 
