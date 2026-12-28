@@ -31,7 +31,8 @@ const modules = <Module>[
     Lesson('Flujo de caja personal', 'Diferencia entre ingresos, gastos y disponibilidad de dinero.'),
     Lesson('Costo de oportunidad', 'Comprende qué se deja de lado al elegir entre alternativas.'),
     Lesson('Objetivos financieros y planificación', 'Cómo definir metas realistas, plazos y prioridades.'),
-    Lesson('Deuda, intereses y costo total', 'Comprende cómo se acumulan las obligaciones y cómo leer su costo total.')
+    Lesson('Deuda, intereses y costo total', 'Comprende cómo se acumulan las obligaciones y cómo leer su costo total.'),
+    Lesson('Protección del consumidor y contratos', 'Reconoce información esencial, derechos y condiciones en servicios financieros.')
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -43,7 +44,8 @@ const modules = <Module>[
     Lesson('Prueba de trabajo y participación', 'Dos familias de mecanismos de consenso y sus compromisos.'),
     Lesson('Contratos inteligentes y auditorías', 'Qué revisa una auditoría de código y cuáles son sus límites.'),
     Lesson('Oráculos y datos externos', 'Cómo una blockchain recibe información que ocurre fuera de la red.'),
-    Lesson('Puentes entre cadenas y riesgos', 'Cómo se comunican redes distintas y por qué esa conexión añade riesgos.')
+    Lesson('Puentes entre cadenas y riesgos', 'Cómo se comunican redes distintas y por qué esa conexión añade riesgos.'),
+    Lesson('Gobernanza y concentración de poder', 'Analiza quién puede proponer cambios y cómo se distribuye la influencia en una red.')
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -55,7 +57,8 @@ const modules = <Module>[
     Lesson('Datos manipulados o incompletos', 'Cómo detectar anomalías y límites en conjuntos de datos.'),
     Lesson('Liquidez y profundidad', 'Diferencia entre facilidad de intercambio y volumen disponible en un registro.'),
     Lesson('Deslizamiento y calidad de ejecución', 'Por qué una cotización observada puede diferir de un resultado registrado.'),
-    Lesson('Fuentes primarias y datos secundarios', 'Distingue documentos originales de análisis que los interpretan o reproducen.')
+    Lesson('Fuentes primarias y datos secundarios', 'Distingue documentos originales de análisis que los interpretan o reproducen.'),
+    Lesson('Indicadores, métricas y evidencia', 'Diferencia una cifra descriptiva de una prueba suficiente para sostener una conclusión.')
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -68,7 +71,8 @@ const modules = <Module>[
     Lesson('Privacidad y huella digital', 'Qué información puede quedar expuesta en servicios y redes públicas.'),
     Lesson('Autenticación multifactor', 'Capas adicionales de protección y sus limitaciones.'),
     Lesson('Seguridad de dispositivos', 'Actualizaciones, permisos y protección de equipos personales.'),
-    Lesson('Copias de seguridad y recuperación de cuentas', 'Aprende principios para recuperar información sin exponer secretos.')
+    Lesson('Copias de seguridad y recuperación de cuentas', 'Aprende principios para recuperar información sin exponer secretos.'),
+    Lesson('Permisos de aplicaciones y sesiones', 'Revisa accesos concedidos y comprende cómo cerrar sesiones que ya no necesitas.')
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -79,7 +83,8 @@ const modules = <Module>[
     Lesson('Pensamiento probabilístico', 'Cómo interpretar tasas, muestras pequeñas y márgenes de error.'),
     Lesson('Sesgo de confirmación y supervivencia', 'Cómo las muestras visibles pueden distorsionar una conclusión.'),
     Lesson('Correlación y causalidad', 'Por qué dos variables relacionadas no demuestran una causa.'),
-    Lesson('Tamaño de muestra y representatividad', 'Evalúa si los datos observados reflejan adecuadamente a la población.')
+    Lesson('Tamaño de muestra y representatividad', 'Evalúa si los datos observados reflejan adecuadamente a la población.'),
+    Lesson('Falacias de autoridad y popularidad', 'Identifica por qué fama, cargo o número de seguidores no sustituyen la evidencia.')
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -90,7 +95,8 @@ const modules = <Module>[
     Lesson('Caso: analizar una interrupción', 'Evalúa causas, impacto, evidencia y límites de un informe técnico.'),
     Lesson('Caso: evaluar una auditoría', 'Distingue el alcance de una revisión técnica de una garantía absoluta.'),
     Lesson('Caso: comparar dos informes', 'Compara metodología, fecha, evidencia y limitaciones sin asumir conclusiones.'),
-    Lesson('Caso: investigar una afirmación viral', 'Rastrea el origen, verifica pruebas y separa hechos de interpretaciones.')
+    Lesson('Caso: investigar una afirmación viral', 'Rastrea el origen, verifica pruebas y separa hechos de interpretaciones.'),
+    Lesson('Caso: detectar un conflicto de interés', 'Examina incentivos, transparencia y evidencia en una recomendación ficticia.')
   ]),
 ];
 
@@ -144,6 +150,12 @@ const lessonDetails = <String, String>{
   'Autenticación multifactor': 'La autenticación multifactor combina dos o más factores de verificación, por ejemplo algo que sabes, algo que tienes o una característica biométrica. Añade una capa de protección frente al robo de contraseñas, pero no elimina el phishing, la suplantación ni el riesgo de perder acceso al dispositivo. Activa métodos ofrecidos por servicios legítimos, protege los códigos de recuperación y nunca los compartas con terceros.',
   'Sesgo de confirmación y supervivencia': 'El sesgo de confirmación aparece cuando damos más atención a la información que respalda una creencia y descartamos la que la contradice. El sesgo de supervivencia ocurre cuando analizamos solo los casos visibles que tuvieron éxito y olvidamos los que desaparecieron o fracasaron. Para reducirlos, busca evidencia contraria, define qué casos faltan y pregunta si la muestra representa el conjunto completo.',
   'Caso: evaluar una auditoría': 'Un informe ficticio afirma que un programa fue auditado. Revisa la identidad del auditor, la fecha, la versión exacta del código, el alcance, los hallazgos y si fueron corregidos. Distingue entre una revisión limitada y una evaluación integral. Si el código cambió después, el informe puede no cubrir la versión actual. La conclusión correcta debe ajustarse a lo que el documento demuestra, no a lo que su título sugiere.',
+  'Protección del consumidor y contratos': 'Los contratos describen las condiciones de una relación entre un proveedor y una persona usuaria. Antes de aceptar un servicio, conviene identificar la entidad responsable, el alcance del servicio, los costos, las condiciones de cancelación, el tratamiento de datos, los mecanismos de reclamación y las jurisdicciones aplicables. Las frases promocionales no sustituyen el contrato. Las normas de protección varían según el país y el tipo de servicio. Si una condición no se entiende, no debe suponerse que es favorable: busca una explicación independiente y apoyo de una persona adulta de confianza antes de asumir obligaciones.',
+  'Gobernanza y concentración de poder': 'La gobernanza reúne los procesos mediante los cuales se proponen, debaten y adoptan cambios en un protocolo o comunidad. La influencia puede depender de derechos de voto, control de infraestructura, desarrollo del software, validadores, financiación o capacidad de coordinar decisiones. Un sistema puede presentarse como descentralizado y, aun así, concentrar influencia en pocos participantes. Para evaluarlo, pregunta quién puede proponer cambios, quién los aprueba, cómo se informa a la comunidad y qué mecanismos existen para cuestionar decisiones.',
+  'Indicadores, métricas y evidencia': 'Una métrica resume una característica observable, pero por sí sola no demuestra una explicación. Antes de interpretar una cifra, revisa qué mide exactamente, cómo se calculó, qué periodo cubre, qué datos faltan y si puede compararse con otras mediciones. Un indicador puede ser útil para describir una situación y aun así resultar insuficiente para establecer una causa o pronosticar un resultado. Las conclusiones deben ser proporcionales a la calidad y al alcance de la evidencia disponible.',
+  'Permisos de aplicaciones y sesiones': 'Los permisos determinan a qué funciones o datos del dispositivo puede acceder una aplicación. Revisa si cada permiso guarda relación con la función que necesitas y retira los accesos innecesarios desde los ajustes del sistema. Comprueba las sesiones activas de tus cuentas y utiliza las opciones oficiales para cerrar las que no reconozcas o ya no utilices. Mantén el sistema actualizado y evita instalar aplicaciones desde archivos o enlaces desconocidos. Nunca compartas códigos de acceso para que otra persona revise tu dispositivo.',
+  'Falacias de autoridad y popularidad': 'La falacia de autoridad aparece cuando una afirmación se acepta solo porque la expresa una persona famosa o con un cargo, sin revisar sus pruebas ni su especialidad en el tema. La apelación a la popularidad confunde que muchas personas repitan algo con que sea verdadero. La experiencia puede aportar contexto, pero no reemplaza métodos verificables, fuentes transparentes y evidencia pertinente. Pregunta qué datos respaldan la afirmación y si otras fuentes independientes llegan a conclusiones compatibles.',
+  'Caso: detectar un conflicto de interés': 'Imagina que una publicación recomienda un servicio y no informa que su autor recibe una compensación por mencionarlo. Identifica quién comunica el mensaje, qué relación económica o personal podría existir, qué información se omite y si la recomendación presenta evidencia verificable. Compara la afirmación con documentos independientes y revisa si el incentivo puede influir en la selección de datos. La existencia de un incentivo no demuestra automáticamente que todo sea falso, pero sí exige transparencia y una evaluación más cuidadosa.'
   'Deuda, intereses y costo total': 'Una deuda es una obligación de devolver recursos bajo condiciones acordadas. El interés es el costo asociado al uso del dinero durante un periodo, y el costo total puede incluir comisiones, cargos y otros conceptos además del importe inicial. Para comprender un documento, identifica el monto, la tasa, el plazo, la frecuencia de cálculo, los cargos y las consecuencias de retrasos. Las tasas pueden ser fijas o variables y las condiciones dependen del contrato y de la legislación aplicable. No firmes ni aceptes obligaciones que no comprendas; pide a una persona adulta de confianza que te ayude a revisar documentos importantes.',
   'Puentes entre cadenas y riesgos': 'Un puente entre cadenas es un sistema que permite trasladar mensajes o representar activos entre redes blockchain distintas. Como las redes no comparten necesariamente el mismo estado ni las mismas reglas, el puente necesita mecanismos adicionales de verificación y custodia. Entre los riesgos se encuentran errores de contratos inteligentes, validadores comprometidos, fallos de diseño, concentración de control y problemas de comunicación. Que un puente funcione o haya sido auditado no elimina todos los riesgos. La lección es comprender la arquitectura y sus límites, no asumir que la interoperabilidad equivale a seguridad.',
   'Fuentes primarias y datos secundarios': 'Una fuente primaria presenta evidencia directa u original: por ejemplo, un documento oficial, un conjunto de datos publicado por su responsable o el informe técnico original. Una fuente secundaria resume, interpreta o comenta esa evidencia. Ambas pueden ser útiles, pero cumplen funciones distintas. Comprueba autoría, fecha, versión, metodología y enlaces al material original. Si una noticia cita un informe, intenta localizar el informe y verificar que la interpretación respete su contexto. Cuando el documento original no está disponible, explica esa limitación en vez de tratar la cita como confirmación definitiva.',
@@ -203,7 +215,13 @@ const glossary = <String, String>{
   'Puente entre cadenas': 'Sistema que transmite mensajes o representa activos entre blockchains.',
   'Fuente primaria': 'Documento o conjunto de datos original que aporta evidencia directa.',
   'Muestra representativa': 'Subconjunto que refleja características relevantes de una población.',
-  'Copia de seguridad': 'Copia protegida que permite recuperar información ante una pérdida.'
+  'Copia de seguridad': 'Copia protegida que permite recuperar información ante una pérdida.',
+  'Protección del consumidor': 'Normas y mecanismos que buscan proteger a quienes utilizan bienes o servicios.',
+  'Gobernanza de protocolo': 'Procesos para proponer, debatir y adoptar cambios en un sistema.',
+  'Métrica': 'Medida cuantitativa o cualitativa usada para describir una característica.',
+  'Permiso de aplicación': 'Autorización para que una aplicación acceda a funciones o datos del dispositivo.',
+  'Falacia de autoridad': 'Aceptar una afirmación solo por quién la expresa, sin evaluar sus pruebas.',
+  'Conflicto de interés': 'Situación en la que un incentivo puede influir en el juicio o recomendación.'
 };
 
 class QuizQuestion {
@@ -377,7 +395,25 @@ const quizQuestions = <QuizQuestion>[
     'Que refleja características relevantes de la población estudiada',
     'Que todos los datos confirman la hipótesis',
     'Que fue publicada en redes sociales',
-  ], 1, 'La representatividad depende del método de selección y de quién quedó incluido o excluido.')
+  ], 1, 'La representatividad depende del método de selección y de quién quedó incluido o excluido.'),
+  QuizQuestion('¿Qué conviene revisar antes de aceptar un contrato de servicio?', [
+    'Solo el diseño de la página',
+    'Entidad responsable, costos, condiciones y reclamaciones',
+    'La cantidad de seguidores del proveedor',
+    'Una promesa de resultados garantizados',
+  ], 1, 'Las condiciones, los costos y la entidad responsable definen obligaciones y derechos.'),
+  QuizQuestion('¿Por qué una métrica aislada no demuestra una causa?', [
+    'Porque las métricas nunca sirven',
+    'Porque puede describir una asociación sin descartar otras explicaciones',
+    'Porque toda cifra es falsa',
+    'Porque una cifra popular siempre es correcta',
+  ], 1, 'Una medida describe lo que captura, pero no descarta variables externas ni errores de método.'),
+  QuizQuestion('¿Qué demuestra que una afirmación sea popular?', [
+    'Que ha sido verificada por especialistas',
+    'Que necesariamente es verdadera',
+    'Que muchas personas la repiten, no que esté demostrada',
+    'Que no necesita fuentes',
+  ], 2, 'La popularidad no sustituye evidencia verificable ni revisión independiente.')
 ];
 
 class EduTradingApp extends StatelessWidget {
