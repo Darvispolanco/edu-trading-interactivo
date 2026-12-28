@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'data/course_catalog.dart';
-import 'data/lab_scenario.dart';
-import 'services/demo_account.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() => runApp(const EduTradingApp());
 
@@ -11,31 +8,83 @@ const panel = Color(0xFF151F30);
 const teal = Color(0xFF21C7B7);
 const muted = Color(0xFF9AA8BA);
 
-String money(double value) => '$' + value.toStringAsFixed(2).replaceAllMapped(
-      RegExp(r'(\d)(?=(\d{3})+\.)'),
-      (match) => '${match[1]},',
-    );
+class Lesson {
+  const Lesson(this.title, this.description);
+  final String title, description;
+}
+
+class Module {
+  const Module(this.title, this.description, this.lessons);
+  final String title, description;
+  final List<Lesson> lessons;
+}
+
+const modules = <Module>[
+  Module('Fundamentos financieros', 'Conceptos básicos del dinero y los activos digitales.', [
+    Lesson('Qué es el dinero', 'Funciones del dinero, medios de intercambio y reserva de valor.'),
+    Lesson('Activos digitales', 'Qué son y en qué se diferencian de otros activos.'),
+    Lesson('Bitcoin', 'Origen, propósito general y límites de su diseño.'),
+    Lesson('Ethereum', 'Red programable y contratos inteligentes.'),
+    Lesson('Riesgo y volatilidad', 'Por qué el valor puede cambiar rápidamente y no está garantizado.'),
+  ]),
+  Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
+    Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
+    Lesson('Nodos y consenso', 'Cómo una red distribuida acuerda el estado de su registro.'),
+    Lesson('Claves criptográficas', 'Qué hacen las claves públicas y privadas y por qué deben protegerse.'),
+    Lesson('Contratos inteligentes', 'Programas que ejecutan reglas predefinidas en una red.'),
+  ]),
+  Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
+    Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
+    Lesson('Velas y temporalidades', 'Cómo representan datos históricos de apertura, máximo, mínimo y cierre.'),
+    Lesson('Volumen y liquidez', 'Qué miden y cuáles son sus limitaciones.'),
+    Lesson('Tendencias y rangos', 'Cómo describir movimientos pasados sin asumir que continuarán.'),
+  ]),
+  Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
+    Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
+    Lesson('Estafas y falsas promesas', 'Señales de alerta en ofertas de ganancias garantizadas.'),
+    Lesson('Phishing', 'Cómo reconocer mensajes y sitios que intentan robar información.'),
+    Lesson('Custodia y seguridad', 'Principios generales para proteger datos y cuentas.'),
+    Lesson('Regulación y edad', 'Por qué los servicios financieros pueden tener restricciones legales y de edad.'),
+  ]),
+  Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
+    Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
+    Lesson('Sesgos cognitivos', 'Reconoce FOMO, exceso de confianza y sesgo de confirmación.'),
+    Lesson('Verificar fuentes', 'Contrasta autoría, fecha, evidencia y conflictos de interés.'),
+  ]),
+  Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
+    Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
+    Lesson('Caso: fraude', 'Identifica señales de alerta en una oferta ficticia.'),
+    Lesson('Evaluación final', 'Repasa los conceptos esenciales de todos los módulos.'),
+  ]),
+];
+
+const glossary = <String, String>{
+  'Blockchain': 'Registro digital distribuido donde los bloques se enlazan criptográficamente.',
+  'Bitcoin': 'Sistema de dinero digital entre pares descrito en un protocolo público.',
+  'Criptografía': 'Técnicas matemáticas para proteger información y verificar autenticidad.',
+  'Liquidez': 'Facilidad con la que un activo puede intercambiarse sin grandes cambios de precio.',
+  'Volatilidad': 'Medida de cuánto varía un valor durante un periodo.',
+  'Capitalización': 'Valor calculado al multiplicar un precio por la oferta considerada.',
+  'Phishing': 'Engaño que intenta obtener información privada suplantando a una entidad.',
+  'Clave privada': 'Secreto criptográfico que permite autorizar acciones; nunca debe compartirse.',
+  'Contrato inteligente': 'Programa desplegado en una blockchain que ejecuta reglas predefinidas.',
+  'Stablecoin': 'Token diseñado para mantener una referencia de valor; puede perderla.',
+};
 
 class EduTradingApp extends StatelessWidget {
   const EduTradingApp({super.key});
-
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'EduTrading Interactivo',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          brightness: Brightness.dark,
-          scaffoldBackgroundColor: navy,
-          colorScheme: ColorScheme.fromSeed(seedColor: teal, brightness: Brightness.dark, surface: panel),
-          useMaterial3: true,
-          inputDecorationTheme: const InputDecorationTheme(
-            border: OutlineInputBorder(),
-            filled: true,
-            fillColor: panel,
-          ),
-        ),
-        home: const MainShell(),
-      );
+    title: 'EduTrading Interactivo',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: navy,
+      colorScheme: ColorScheme.fromSeed(seedColor: teal, brightness: Brightness.dark, surface: panel),
+      useMaterial3: true,
+    ),
+    home: const MainShell(),
+  );
 }
 
 class MainShell extends StatefulWidget {
@@ -45,55 +94,63 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
-  final repository = DemoAccountRepository();
-  DemoAccount account = DemoAccount.initial;
+  int selected = 0;
+  final Set<String> completed = {};
   bool loading = true;
-  int selectedIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    _loadAccount();
+    _load();
   }
 
-  Future<void> _loadAccount() async {
-    final loaded = await repository.load();
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
-    setState(() { account = loaded; loading = false; });
+    setState(() {
+      completed.addAll(prefs.getStringList('lesson_progress_v1') ?? []);
+      loading = false;
+    });
   }
 
-  Future<void> _saveAccount(DemoAccount next) async {
-    await repository.save(next);
-    if (mounted) setState(() => account = next);
+  Future<void> _mark(String id, bool value) async {
+    setState(() {
+      if (value) {
+        completed.add(id);
+      } else {
+        completed.remove(id);
+      }
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('lesson_progress_v1', completed.toList());
   }
 
   @override
   Widget build(BuildContext context) {
     if (loading) {
-      return const MaterialApp(
-        home: Scaffold(backgroundColor: navy, body: Center(child: CircularProgressIndicator(color: teal))),
-      );
+      return const Scaffold(backgroundColor: navy, body: Center(child: CircularProgressIndicator(color: teal)));
     }
     final pages = [
-      HomePage(account: account, onNavigate: (index) => setState(() => selectedIndex = index)),
-      const AcademyPage(),
-      const LaboratoryPage(),
-      DemoAccountPage(account: account, onChanged: _saveAccount, onReset: () async {
-        await repository.reset();
-        if (mounted) setState(() => account = DemoAccount.initial);
+      HomePage(done: completed.length, onGo: (i) => setState(() => selected = i)),
+      AcademyPage(completed: completed, onMark: _mark),
+      const ConceptsPage(),
+      const SafetyPage(),
+      ProgressPage(completed: completed, onReset: () async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.remove('lesson_progress_v1');
+        if (mounted) setState(() => completed.clear());
       }),
-      const ProgressPage(),
     ];
     return Scaffold(
-      body: SafeArea(child: IndexedStack(index: selectedIndex, children: pages)),
+      body: SafeArea(child: IndexedStack(index: selected, children: pages)),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: selectedIndex,
-        onDestinationSelected: (value) => setState(() => selectedIndex = value),
+        selectedIndex: selected,
+        onDestinationSelected: (i) => setState(() => selected = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Inicio'),
           NavigationDestination(icon: Icon(Icons.school_outlined), label: 'Academia'),
-          NavigationDestination(icon: Icon(Icons.show_chart), label: 'Laboratorio'),
-          NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Demo'),
+          NavigationDestination(icon: Icon(Icons.query_stats), label: 'Conceptos'),
+          NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Seguridad'),
           NavigationDestination(icon: Icon(Icons.insights_outlined), label: 'Progreso'),
         ],
       ),
@@ -102,58 +159,39 @@ class _MainShellState extends State<MainShell> {
 }
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.account, required this.onNavigate});
-  final DemoAccount account;
-  final ValueChanged<int> onNavigate;
-
+  const HomePage({super.key, required this.done, required this.onGo});
+  final int done;
+  final ValueChanged<int> onGo;
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(20),
-    children: [
+  Widget build(BuildContext context) {
+    final total = modules.fold<int>(0, (sum, module) => sum + module.lessons.length);
+    return ListView(padding: const EdgeInsets.all(20), children: [
       const SizedBox(height: 10),
       const Text('EDUTRADING', style: TextStyle(color: teal, letterSpacing: 3, fontWeight: FontWeight.bold)),
       const SizedBox(height: 8),
-      const Text('Aprende. Practica.\nComprende el mercado.', style: TextStyle(fontSize: 29, fontWeight: FontWeight.w800)),
+      const Text('Aprende a comprender\nla economía digital.', style: TextStyle(fontSize: 29, fontWeight: FontWeight.w800)),
       const SizedBox(height: 20),
-      _BalanceCard(equity: account.equity(account.currentPrice), cash: account.cash, btc: account.btc),
-      const SizedBox(height: 22),
-      const Text('Tu ruta de aprendizaje', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 10),
-      _ActionTile(icon: Icons.menu_book_outlined, title: 'Academia', subtitle: 'Seis niveles desde los fundamentos hasta la práctica.', onTap: () => onNavigate(1)),
-      _ActionTile(icon: Icons.candlestick_chart, title: 'Laboratorio', subtitle: 'Avanza los gráficos vela por vela sin ver el futuro.', onTap: () => onNavigate(2)),
-      _ActionTile(icon: Icons.account_balance_wallet_outlined, title: 'Cuenta demo', subtitle: 'Practica con capital ficticio y revisa tu historial.', onTap: () => onNavigate(3)),
-      _ActionTile(icon: Icons.insights_outlined, title: 'Mi progreso', subtitle: 'Consulta tu actividad y conceptos por estudiar.', onTap: () => onNavigate(4)),
-      const SizedBox(height: 12),
-      const _Notice(text: 'Esta aplicación es educativa. No conecta con exchanges, no usa dinero real y no ofrece señales de compra o venta reales.'),
-    ],
-  );
+      Card(color: panel, child: Padding(padding: const EdgeInsets.all(18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('TU APRENDIZAJE', style: TextStyle(color: teal, letterSpacing: 1.4)),
+        const SizedBox(height: 8),
+        Text(done.toString() + ' de ' + total.toString() + ' lecciones', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 9),
+        LinearProgressIndicator(value: total == 0 ? 0 : done / total, color: teal, backgroundColor: navy),
+        const SizedBox(height: 6),
+        const Text('El progreso se guarda en este dispositivo.', style: TextStyle(color: muted, fontSize: 12)),
+      ]))),
+      const SizedBox(height: 20),
+      _HomeTile(icon: Icons.menu_book_outlined, title: 'Academia', subtitle: 'Seis módulos de aprendizaje.', onTap: () => onGo(1)),
+      _HomeTile(icon: Icons.query_stats, title: 'Laboratorio conceptual', subtitle: 'Describe datos históricos ficticios sin señales operativas.', onTap: () => onGo(2)),
+      _HomeTile(icon: Icons.shield_outlined, title: 'Seguridad digital', subtitle: 'Reconoce estafas y protege tu información.', onTap: () => onGo(3)),
+      _HomeTile(icon: Icons.insights_outlined, title: 'Mi progreso', subtitle: 'Consulta tus temas estudiados.', onTap: () => onGo(4)),
+      const _Notice(text: 'Aplicación educativa. No permite operar, no se conecta a plataformas financieras y no ofrece recomendaciones de inversión.'),
+    ]);
+  }
 }
 
-class _BalanceCard extends StatelessWidget {
-  const _BalanceCard({required this.equity, required this.cash, required this.btc});
-  final double equity, cash, btc;
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(20),
-    decoration: BoxDecoration(
-      gradient: const LinearGradient(colors: [Color(0xFF153D4A), Color(0xFF17283B)]),
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(color: teal.withValues(alpha: .35)),
-    ),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('PATRIMONIO DE PRÁCTICA', style: TextStyle(color: Colors.white70, letterSpacing: 1.2)),
-      const SizedBox(height: 8),
-      Text(money(equity), style: const TextStyle(fontSize: 29, fontWeight: FontWeight.w800)),
-      const SizedBox(height: 8),
-      Text('Efectivo: ${money(cash)}  ·  BTC: ${btc.toStringAsFixed(6)}', style: const TextStyle(color: Colors.white70, fontSize: 12)),
-      const SizedBox(height: 6),
-      const Text('Capital virtual · Sin valor monetario real', style: TextStyle(color: Colors.white60, fontSize: 11)),
-    ]),
-  );
-}
-
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
+class _HomeTile extends StatelessWidget {
+  const _HomeTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
   final IconData icon;
   final String title, subtitle;
   final VoidCallback onTap;
@@ -161,14 +199,150 @@ class _ActionTile extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     color: panel,
     margin: const EdgeInsets.only(bottom: 9),
-    child: ListTile(
-      onTap: onTap,
-      leading: Icon(icon, color: teal, size: 27),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-      subtitle: Text(subtitle, style: const TextStyle(color: muted)),
-      trailing: const Icon(Icons.chevron_right),
-    ),
+    child: ListTile(onTap: onTap, leading: Icon(icon, color: teal), title: Text(title), subtitle: Text(subtitle, style: const TextStyle(color: muted)), trailing: const Icon(Icons.chevron_right)),
   );
+}
+
+class AcademyPage extends StatelessWidget {
+  const AcademyPage({super.key, required this.completed, required this.onMark});
+  final Set<String> completed;
+  final Future<void> Function(String, bool) onMark;
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
+    const Text('ACADEMIA', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+    const SizedBox(height: 8),
+    const Text('Aprende paso a paso', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
+    const Text('Estudia cada explicación y marca el tema al terminar.', style: TextStyle(color: muted)),
+    const SizedBox(height: 12),
+    ...modules.asMap().entries.map((entry) => Card(
+      color: panel,
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ExpansionTile(
+        leading: CircleAvatar(backgroundColor: teal.withValues(alpha: .15), child: Text((entry.key + 1).toString(), style: const TextStyle(color: teal))),
+        title: Text(entry.value.title),
+        subtitle: Text(entry.value.description, style: const TextStyle(color: muted, fontSize: 12)),
+        children: entry.value.lessons.asMap().entries.map((item) {
+          final id = entry.key.toString() + '_' + item.key.toString();
+          return CheckboxListTile(
+            value: completed.contains(id),
+            onChanged: (value) => onMark(id, value ?? false),
+            activeColor: teal,
+            title: Text(item.value.title),
+            subtitle: Text(item.value.description),
+            controlAffinity: ListTileControlAffinity.leading,
+          );
+        }).toList(),
+      ),
+    )),
+  ]);
+}
+
+class ConceptsPage extends StatefulWidget {
+  const ConceptsPage({super.key});
+  @override
+  State<ConceptsPage> createState() => _ConceptsPageState();
+}
+
+class _ConceptsPageState extends State<ConceptsPage> {
+  int visible = 4;
+  static const values = [50000, 50300, 50150, 50500, 50420, 49800, 49650, 50100, 50600, 50250, 49900, 49750];
+  @override
+  Widget build(BuildContext context) {
+    final shown = values.take(visible).toList();
+    final change = shown.last - shown.first;
+    final direction = change > 0 ? 'subió' : change < 0 ? 'bajó' : 'se mantuvo';
+    return ListView(padding: const EdgeInsets.all(18), children: [
+      const Text('LABORATORIO CONCEPTUAL', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      const Text('Observa datos ficticios', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+      const Text('El ejercicio enseña a describir variaciones. No genera puntos de entrada o salida ni instrucciones de operación.', style: TextStyle(color: muted)),
+      const SizedBox(height: 14),
+      Card(color: panel, child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('SERIE DIDÁCTICA · VALORES INVENTADOS', style: TextStyle(color: teal, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 14),
+        SizedBox(height: 140, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: shown.asMap().entries.map((item) {
+          final height = ((item.value - 49000) / 1800).clamp(.08, 1.0) * 110;
+          final previous = item.key == 0 ? item.value : shown[item.key - 1];
+          return Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+            Container(height: height, decoration: BoxDecoration(color: item.value >= previous ? teal : const Color(0xFFFF9B81), borderRadius: BorderRadius.circular(4))),
+            const SizedBox(height: 4),
+            Text((item.key + 1).toString(), style: const TextStyle(color: muted, fontSize: 10)),
+          ])));
+        }).toList())),
+        const SizedBox(height: 8),
+        Text(visible.toString() + ' de ' + values.length.toString() + ' observaciones reveladas'),
+        const SizedBox(height: 8),
+        LinearProgressIndicator(value: visible / values.length, color: teal, backgroundColor: navy),
+        const SizedBox(height: 10),
+        Row(children: [
+          OutlinedButton(onPressed: visible > 1 ? () => setState(() => visible--) : null, child: const Text('Retroceder')),
+          const SizedBox(width: 8),
+          FilledButton(onPressed: visible < values.length ? () => setState(() => visible++) : null, child: const Text('Revelar dato')),
+        ]),
+      ]))),
+      Card(color: panel, child: Padding(padding: const EdgeInsets.all(14), child: Text(
+        'En el tramo visible, el último dato ' + direction + ' respecto al primero. Variación observada: ' + (change >= 0 ? '+' : '') + change.toString() + ' unidades ficticias. Esto describe el pasado y no predice el futuro.',
+        style: const TextStyle(color: muted),
+      ))),
+    ]);
+  }
+}
+
+class SafetyPage extends StatelessWidget {
+  const SafetyPage({super.key});
+  static const warnings = [
+    ('Ganancias garantizadas', 'Ninguna inversión legítima puede asegurar ganancias. Las promesas de beneficios fijos o sin riesgo son una alerta.'),
+    ('Presión para actuar rápido', 'Los mensajes que exigen actuar inmediatamente buscan impedir que verifiques la información.'),
+    ('Solicitudes de claves', 'No compartas contraseñas, códigos de verificación ni claves privadas.'),
+    ('Suplantación', 'Comprueba la identidad y la dirección de cualquier comunicación antes de confiar en ella.'),
+    ('Préstamos y apalancamiento', 'Pedir dinero prestado para exponerse a activos volátiles puede amplificar las pérdidas.'),
+    ('Información falsa', 'Contrasta las afirmaciones con fuentes independientes y revisa fechas, autores y evidencias.'),
+  ];
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
+    const Text('SEGURIDAD DIGITAL', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+    const SizedBox(height: 8),
+    const Text('Protege tu información', style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+    const Text('Conocer los riesgos es más importante que perseguir promesas de beneficios.', style: TextStyle(color: muted)),
+    const SizedBox(height: 12),
+    ...warnings.map((item) => Card(color: panel, child: ListTile(
+      leading: const Icon(Icons.warning_amber_rounded, color: Color(0xFFFFC66D)),
+      title: Text(item.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text(item.$2),
+    ))),
+    const SizedBox(height: 12),
+    const Text('DICCIONARIO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+    ...glossary.entries.map((item) => Card(color: panel, child: ListTile(title: Text(item.key), subtitle: Text(item.value)))),
+  ]);
+}
+
+class ProgressPage extends StatelessWidget {
+  const ProgressPage({super.key, required this.completed, required this.onReset});
+  final Set<String> completed;
+  final VoidCallback onReset;
+  @override
+  Widget build(BuildContext context) {
+    final total = modules.fold<int>(0, (sum, module) => sum + module.lessons.length);
+    return ListView(padding: const EdgeInsets.all(18), children: [
+      const Text('MI PROGRESO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      const Text('Tu avance académico', style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 14),
+      Card(color: panel, child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(completed.length.toString() + ' / ' + total.toString() + ' lecciones', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(value: total == 0 ? 0 : completed.length / total, color: teal, backgroundColor: navy),
+        const SizedBox(height: 8),
+        const Text('El progreso se guarda localmente.', style: TextStyle(color: muted)),
+      ]))),
+      ...modules.asMap().entries.map((item) {
+        final count = item.value.lessons.asMap().keys.where((i) => completed.contains(item.key.toString() + '_' + i.toString())).length;
+        return Card(color: panel, child: ListTile(title: Text(item.value.title), subtitle: Text(count.toString() + ' de ' + item.value.lessons.length.toString() + ' temas completados')));
+      }),
+      TextButton.icon(onPressed: onReset, icon: const Icon(Icons.restart_alt), label: const Text('Reiniciar progreso')),
+      const _Notice(text: 'Marcar un tema indica que lo estudiaste; no sustituye una evaluación de comprensión.'),
+    ]);
+  }
 }
 
 class _Notice extends StatelessWidget {
@@ -176,271 +350,9 @@ class _Notice extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 12),
     padding: const EdgeInsets.all(13),
     decoration: BoxDecoration(color: const Color(0xFF302A1C), borderRadius: BorderRadius.circular(12)),
     child: Text(text, style: const TextStyle(color: Color(0xFFE8D7A8), fontSize: 12)),
-  );
-}
-
-class AcademyPage extends StatelessWidget {
-  const AcademyPage({super.key});
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(18),
-    children: [
-      const Text('ACADEMIA', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 8),
-      const Text('Aprende paso a paso', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 6),
-      const Text('Cada módulo contiene temas para estudiar. El contenido se ampliará con explicaciones, ejemplos y ejercicios guiados.', style: TextStyle(color: muted)),
-      const SizedBox(height: 14),
-      ...courseCatalog.asMap().entries.map((entry) {
-        final module = entry.value;
-        return Card(
-          color: panel,
-          margin: const EdgeInsets.only(bottom: 10),
-          child: ExpansionTile(
-            leading: CircleAvatar(backgroundColor: teal.withValues(alpha: .15), child: Text('${entry.key + 1}', style: const TextStyle(color: teal))),
-            title: Text(module.title, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text(module.description, style: const TextStyle(color: muted, fontSize: 12)),
-            children: module.lessons.map((lesson) => ListTile(
-              dense: true,
-              leading: const Icon(Icons.play_circle_outline, color: teal),
-              title: Text(lesson),
-              subtitle: const Text('Lección en desarrollo', style: TextStyle(color: muted, fontSize: 11)),
-            )).toList(),
-          ),
-        );
-      }),
-      const SizedBox(height: 10),
-      const Text('DICCIONARIO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-      ...glossary.entries.map((entry) => Card(
-        color: panel,
-        child: ListTile(title: Text(entry.key), subtitle: Text(entry.value)),
-      )),
-    ],
-  );
-}
-
-class LaboratoryPage extends StatefulWidget {
-  const LaboratoryPage({super.key});
-  @override
-  State<LaboratoryPage> createState() => _LaboratoryPageState();
-}
-
-class _LaboratoryPageState extends State<LaboratoryPage> {
-  int visibleCount = 3;
-  @override
-  Widget build(BuildContext context) {
-    final candles = LabScenario.demo.candles.take(visibleCount).toList();
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Text('LABORATORIO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Text(LabScenario.demo.name, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 5),
-        Text(LabScenario.demo.description, style: const TextStyle(color: muted)),
-        const SizedBox(height: 14),
-        Card(
-          color: panel,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('BTC / USD · PRECIO FICTICIO', style: TextStyle(color: teal, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 12),
-              ...candles.asMap().entries.map((entry) {
-                final candle = entry.value;
-                final bullish = candle.close >= candle.open;
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 7),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  decoration: BoxDecoration(color: navy, borderRadius: BorderRadius.circular(8)),
-                  child: Row(children: [
-                    Text('Vela ${entry.key + 1}', style: const TextStyle(color: muted)),
-                    const Spacer(),
-                    Text('O ${candle.open.toStringAsFixed(0)}  H ${candle.high.toStringAsFixed(0)}  L ${candle.low.toStringAsFixed(0)}  C ${candle.close.toStringAsFixed(0)}',
-                      style: TextStyle(fontSize: 11, color: bullish ? teal : const Color(0xFFFF8A80))),
-                  ]),
-                );
-              }),
-              Text('$visibleCount de ${LabScenario.demo.candles.length} velas reveladas', style: const TextStyle(color: muted, fontSize: 12)),
-              const SizedBox(height: 10),
-              LinearProgressIndicator(value: visibleCount / LabScenario.demo.candles.length, color: teal, backgroundColor: navy),
-              const SizedBox(height: 12),
-              Row(children: [
-                OutlinedButton(onPressed: visibleCount > 1 ? () => setState(() => visibleCount--) : null, child: const Text('Retroceder')),
-                const SizedBox(width: 8),
-                FilledButton(onPressed: visibleCount < LabScenario.demo.candles.length ? () => setState(() => visibleCount++) : null, child: const Text('Siguiente vela')),
-              ]),
-            ]),
-          ),
-        ),
-        const _Notice(text: 'Las velas futuras permanecen ocultas hasta que avances. Los datos son inventados para aprender; no representan precios actuales.'),
-        const SizedBox(height: 12),
-        const Text('Observa la secuencia: ¿el precio está formando máximos y mínimos crecientes, decrecientes o un rango?', style: TextStyle(fontWeight: FontWeight.w600)),
-      ],
-    );
-  }
-}
-
-class DemoAccountPage extends StatefulWidget {
-  const DemoAccountPage({super.key, required this.account, required this.onChanged, required this.onReset});
-  final DemoAccount account;
-  final ValueChanged<DemoAccount> onChanged;
-  final VoidCallback onReset;
-  @override
-  State<DemoAccountPage> createState() => _DemoAccountPageState();
-}
-
-class _DemoAccountPageState extends State<DemoAccountPage> {
-  final quantityController = TextEditingController(text: '0.01');
-  final priceController = TextEditingController(text: '50000');
-  String feedback = '';
-  bool isBuy = true;
-
-  @override
-  void dispose() {
-    quantityController.dispose();
-    priceController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _execute() async {
-    final quantity = double.tryParse(quantityController.text.replaceAll(',', '.'));
-    final price = double.tryParse(priceController.text.replaceAll(',', '.'));
-    if (quantity == null || price == null || !quantity.isFinite || !price.isFinite) {
-      setState(() => feedback = 'Revisa la cantidad y el precio. Deben ser números válidos.');
-      return;
-    }
-    try {
-      final next = widget.account.execute(
-        side: isBuy ? TradeSide.buy : TradeSide.sell,
-        quantity: quantity,
-        price: price,
-      );
-      widget.onChanged(next);
-      setState(() => feedback = isBuy
-          ? 'Compra simulada registrada. Comisión: ${money(quantity * price * DemoAccount.feeRate)}.'
-          : 'Venta simulada registrada. Resultado realizado: ${money(next.realizedPnl - widget.account.realizedPnl)}.');
-    } on StateError catch (error) {
-      setState(() => feedback = error.message);
-    } on ArgumentError catch (error) {
-      setState(() => feedback = error.message?.toString() ?? 'Datos inválidos.');
-    }
-  }
-
-  Future<void> _confirmReset() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Reiniciar cuenta demo'),
-        content: const Text('Se borrarán el saldo actual, la cartera y el historial de prácticas.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reiniciar')),
-        ],
-      ),
-    );
-    if (confirmed == true) {
-      widget.onReset();
-      setState(() => feedback = 'Cuenta demo reiniciada con un millón de USD ficticios.');
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final account = widget.account;
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        const Text('CUENTA DEMO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        const Text('Capital de práctica', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 12),
-        _BalanceCard(equity: account.equity(account.currentPrice), cash: account.cash, btc: account.btc),
-        const SizedBox(height: 12),
-        Row(children: [
-          Expanded(child: _MetricCard(label: 'BTC en cartera', value: account.btc.toStringAsFixed(6))),
-          const SizedBox(width: 8),
-          Expanded(child: _MetricCard(label: 'P/L realizado', value: money(account.realizedPnl))),
-        ]),
-        const SizedBox(height: 16),
-        const Text('Registrar operación ficticia', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        SegmentedButton<bool>(
-          segments: const [
-            ButtonSegment(value: true, label: Text('Comprar'), icon: Icon(Icons.add_circle_outline)),
-            ButtonSegment(value: false, label: Text('Vender'), icon: Icon(Icons.remove_circle_outline)),
-          ],
-          selected: {isBuy},
-          onSelectionChanged: (value) => setState(() => isBuy = value.first),
-        ),
-        const SizedBox(height: 10),
-        TextField(controller: quantityController, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Cantidad BTC', hintText: 'Ej. 0.01')),
-        const SizedBox(height: 10),
-        TextField(controller: priceController, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Precio ficticio por BTC (USD)')),
-        const SizedBox(height: 8),
-        const Text('Comisión simulada: 0.10% por operación. Precio de ejemplo editable, no es una cotización real.', style: TextStyle(color: muted, fontSize: 12)),
-        const SizedBox(height: 12),
-        FilledButton.icon(onPressed: _execute, icon: const Icon(Icons.play_arrow), label: Text(isBuy ? 'Simular compra' : 'Simular venta')),
-        if (feedback.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(10)), child: Text(feedback)),
-        ],
-        const SizedBox(height: 20),
-        Row(children: [
-          const Expanded(child: Text('Historial de operaciones', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
-          TextButton(onPressed: _confirmReset, child: const Text('Reiniciar')),
-        ]),
-        if (account.trades.isEmpty)
-          const Card(color: panel, child: Padding(padding: EdgeInsets.all(16), child: Text('Todavía no hay operaciones. Tus prácticas aparecerán aquí.')))
-        else
-          ...account.trades.map((trade) => Card(
-            color: panel,
-            child: ListTile(
-              leading: Icon(trade.side == TradeSide.buy ? Icons.south_west : Icons.north_east, color: trade.side == TradeSide.buy ? teal : const Color(0xFFFFB86B)),
-              title: Text('${trade.side == TradeSide.buy ? 'Compra' : 'Venta'} · ${trade.quantity.toStringAsFixed(6)} BTC'),
-              subtitle: Text('${money(trade.price)} · Comisión ${money(trade.fee)}\n${trade.timestamp.toLocal()}'),
-              isThreeLine: true,
-              trailing: trade.side == TradeSide.sell ? Text(money(trade.realizedPnl), style: TextStyle(color: trade.realizedPnl >= 0 ? teal : const Color(0xFFFF8A80))) : null,
-            ),
-          )),
-        const SizedBox(height: 10),
-        const _Notice(text: 'La cuenta es una simulación educativa. No existe ejecución real, no hay conexión a mercados y los resultados no predicen resultados futuros.'),
-      ],
-    );
-  }
-}
-
-class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.label, required this.value});
-  final String label, value;
-  @override
-  Widget build(BuildContext context) => Card(color: panel, child: Padding(
-    padding: const EdgeInsets.all(12),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(color: muted, fontSize: 11)),
-      const SizedBox(height: 5),
-      Text(value, style: const TextStyle(fontWeight: FontWeight.bold)),
-    ]),
-  ));
-}
-
-class ProgressPage extends StatelessWidget {
-  const ProgressPage({super.key});
-  @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(18),
-    children: [
-      const Text('MI PROGRESO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 8),
-      const Text('Construye tus conocimientos', style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 12),
-      Card(color: panel, child: ListTile(leading: const Icon(Icons.menu_book, color: teal), title: const Text('6 niveles'), subtitle: Text('${courseCatalog.length} módulos organizados para estudiar.'))),
-      Card(color: panel, child: ListTile(leading: const Icon(Icons.quiz_outlined, color: teal), title: const Text('Evaluaciones'), subtitle: const Text('Se añadirán ejercicios y pruebas con explicación de cada respuesta.'))),
-      Card(color: panel, child: ListTile(leading: const Icon(Icons.history, color: teal), title: const Text('Registro de decisiones'), subtitle: const Text('El historial de operaciones demo ya se conserva localmente.'))),
-      const _Notice(text: 'El progreso académico todavía no se marca como completado: se activará cuando las lecciones y sus evaluaciones estén desarrolladas.'),
-    ],
   );
 }
