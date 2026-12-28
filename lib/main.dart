@@ -26,18 +26,21 @@ const modules = <Module>[
     Lesson('Bitcoin', 'Origen, propósito general y límites de su diseño.'),
     Lesson('Ethereum', 'Red programable y contratos inteligentes.'),
     Lesson('Riesgo y volatilidad', 'Por qué el valor puede cambiar rápidamente y no está garantizado.'),
+    Lesson('Presupuesto y ahorro', 'Cómo organizar ingresos, gastos, ahorro y prioridades financieras.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
     Lesson('Nodos y consenso', 'Cómo una red distribuida acuerda el estado de su registro.'),
     Lesson('Claves criptográficas', 'Qué hacen las claves públicas y privadas y por qué deben protegerse.'),
     Lesson('Contratos inteligentes', 'Programas que ejecutan reglas predefinidas en una red.'),
+    Lesson('Escalabilidad y comisiones', 'Por qué las redes tienen límites de capacidad y costes variables.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
     Lesson('Velas y temporalidades', 'Cómo representan datos históricos de apertura, máximo, mínimo y cierre.'),
     Lesson('Volumen y liquidez', 'Qué miden y cuáles son sus limitaciones.'),
     Lesson('Tendencias y rangos', 'Cómo describir movimientos pasados sin asumir que continuarán.'),
+    Lesson('Fuentes y calidad de datos', 'Cómo detectar datos incompletos, retrasados o poco fiables.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -45,16 +48,19 @@ const modules = <Module>[
     Lesson('Phishing', 'Cómo reconocer mensajes y sitios que intentan robar información.'),
     Lesson('Custodia y seguridad', 'Principios generales para proteger datos y cuentas.'),
     Lesson('Regulación y edad', 'Por qué los servicios financieros pueden tener restricciones legales y de edad.'),
+    Lesson('Riesgo de contraparte', 'Qué puede ocurrir cuando dependes de una empresa o intermediario.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
     Lesson('Sesgos cognitivos', 'Reconoce FOMO, exceso de confianza y sesgo de confirmación.'),
     Lesson('Verificar fuentes', 'Contrasta autoría, fecha, evidencia y conflictos de interés.'),
+    Lesson('Desinformación y manipulación', 'Cómo reconocer afirmaciones engañosas y contenido fuera de contexto.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
     Lesson('Caso: fraude', 'Identifica señales de alerta en una oferta ficticia.'),
     Lesson('Evaluación final', 'Repasa los conceptos esenciales de todos los módulos.'),
+    Lesson('Caso: evaluar una afirmación', 'Aplica criterios de evidencia, contexto, riesgo y verificación.'),
   ]),
 ];
 
@@ -83,6 +89,13 @@ const lessonDetails = <String, String>{
   'Caso: volatilidad': 'Imagina una serie ficticia de valores que sube y baja. Puedes describir el máximo, el mínimo y la variación observada, pero no debes afirmar que el siguiente dato repetirá el patrón. La tarea consiste en distinguir observación, interpretación e incertidumbre.',
   'Caso: fraude': 'Una oferta ficticia promete beneficios seguros, exige pagar hoy y solicita códigos privados. Identifica cada señal de alerta, explica qué información faltaría para verificar la entidad y señala por qué no se debe compartir información confidencial ni actuar bajo presión.',
   'Evaluación final': 'Repasa las diferencias entre precio y capitalización, volumen y liquidez, clave pública y privada, así como los riesgos tecnológicos, regulatorios y de fraude. La comprensión se demuestra explicando límites y fuentes, no memorizando promesas ni buscando resultados garantizados.',
+
+  'Presupuesto y ahorro': 'Un presupuesto registra ingresos y gastos para comprender cómo se utiliza el dinero. Una forma sencilla de empezar es separar necesidades, compromisos y gastos opcionales, y revisar periódicamente si el plan refleja la realidad. El ahorro puede servir para objetivos futuros y emergencias. No existe una cantidad universal adecuada: depende de los ingresos, responsabilidades y circunstancias de cada persona. Evita endeudarte para perseguir promesas de ganancias.',
+  'Escalabilidad y comisiones': 'La escalabilidad describe la capacidad de una red para procesar más actividad sin perder sus propiedades esenciales. Cuando la demanda supera la capacidad disponible, pueden aumentar los tiempos de confirmación o las comisiones. Las redes utilizan distintos diseños y soluciones, cada uno con compromisos técnicos. Una comisión baja por sí sola no demuestra que una red o servicio sea seguro.',
+  'Fuentes y calidad de datos': 'Los datos pueden proceder de mercados, proveedores o metodologías diferentes. Comprueba la fecha y hora, zona horaria, unidad, cobertura, liquidez de la fuente y posibles interrupciones. Dos sitios pueden mostrar cifras distintas sin que uno necesariamente esté mintiendo. Si no se conoce el origen o la metodología, la conclusión debe expresarse con cautela.',
+  'Riesgo de contraparte': 'El riesgo de contraparte aparece cuando dependes de que otra persona o entidad cumpla una obligación. Puede incluir insolvencia, suspensión de servicios, fallos operativos, restricciones de retiro o uso indebido de fondos. La publicidad y la disponibilidad de una aplicación no eliminan ese riesgo. Es importante comprender quién presta el servicio, qué responsabilidades asume y qué protecciones legales existen en el país.',
+  'Desinformación y manipulación': 'Una afirmación engañosa puede usar cifras reales sin contexto, imágenes antiguas, titulares exagerados o testimonios no verificables. También puede presentar una opinión como si fuera un hecho confirmado. Busca la fuente original, revisa la fecha, compara la afirmación con documentos independientes y distingue evidencia de interpretación. No compartas contenido urgente si todavía no puedes comprobarlo.',
+  'Caso: evaluar una afirmación': 'Lee una afirmación ficticia sobre un proyecto digital y separa sus componentes: qué hechos comprobables presenta, qué opiniones contiene, qué datos faltan y quién podría beneficiarse de difundirla. Después identifica los riesgos técnicos, legales y de contraparte que no se han explicado. Una conclusión responsable puede ser que la evidencia disponible no alcanza para confirmar la afirmación.';
 };
 
 const glossary = <String, String>{
@@ -96,6 +109,11 @@ const glossary = <String, String>{
   'Clave privada': 'Secreto criptográfico que permite autorizar acciones; nunca debe compartirse.',
   'Contrato inteligente': 'Programa desplegado en una blockchain que ejecuta reglas predefinidas.',
   'Stablecoin': 'Token diseñado para mantener una referencia de valor; puede perderla.',
+
+  'Comisión de red': 'Coste asociado a procesar una operación en una red blockchain.',
+  'Riesgo de contraparte': 'Posibilidad de que una entidad con la que dependes no cumpla sus obligaciones.',
+  'Escalabilidad': 'Capacidad de un sistema para atender mayor actividad bajo determinados límites.',
+  'FOMO': 'Temor a quedarse fuera de algo que parece una oportunidad; puede presionar a actuar sin verificar.',
 };
 
 class QuizQuestion {
@@ -137,6 +155,37 @@ const quizQuestions = <QuizQuestion>[
     'No; los datos pasados no garantizan resultados futuros',
     'Sí, si muchas personas lo publican',
   ], 2, 'Los datos históricos describen el pasado. No eliminan la incertidumbre ni garantizan resultados.'),
+
+  QuizQuestion('¿Para qué sirve un presupuesto personal?', [
+    'Para garantizar ingresos futuros',
+    'Para organizar ingresos, gastos y prioridades',
+    'Para eliminar cualquier imprevisto',
+    'Para conocer el precio futuro de un activo',
+  ], 1, 'Un presupuesto ayuda a comprender y organizar el dinero disponible; no garantiza resultados ni elimina imprevistos.'),
+  QuizQuestion('¿Qué puede provocar una red congestionada?', [
+    'Que desaparezcan todos los riesgos',
+    'Que las comisiones o los tiempos de confirmación aumenten',
+    'Que todas las transacciones sean gratuitas',
+    'Que el precio futuro quede asegurado',
+  ], 1, 'La demanda elevada puede superar la capacidad disponible y afectar costes y tiempos.'),
+  QuizQuestion('¿Qué debes revisar al comparar datos de distintas fuentes?', [
+    'Solo el color del gráfico',
+    'La fecha, metodología y procedencia de los datos',
+    'Cuál fuente promete el mayor resultado',
+    'La cantidad de seguidores del autor',
+  ], 1, 'La procedencia, fecha y metodología permiten interpretar las diferencias y limitaciones de los datos.'),
+  QuizQuestion('¿Qué describe el riesgo de contraparte?', [
+    'La posibilidad de que una entidad no cumpla sus obligaciones',
+    'Una variación normal de una cifra',
+    'Una actualización de software',
+    'La cantidad de bloques de una red',
+  ], 0, 'Depender de una empresa o intermediario implica riesgos de solvencia, operación y cumplimiento.'),
+  QuizQuestion('¿Cómo se debe tratar una afirmación extraordinaria en redes sociales?', [
+    'Compartirla inmediatamente',
+    'Creerla si tiene muchas reacciones',
+    'Buscar la fuente original y contrastar la evidencia',
+    'Aceptar cualquier captura de pantalla como prueba',
+  ], 2, 'La popularidad no demuestra veracidad. Hay que revisar el origen, la fecha y fuentes independientes.'),
 ];
 
 class EduTradingApp extends StatelessWidget {
