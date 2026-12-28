@@ -421,7 +421,7 @@ class _SafetyPageState extends State<SafetyPage> {
         Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('\${verifiedChecks.length} de 6 criterios revisados', style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text('${verifiedChecks.length} de 6 criterios revisados', style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             LinearProgressIndicator(value: verifiedChecks.length / 6, color: teal, backgroundColor: navy),
             const SizedBox(height: 8),
