@@ -33,4 +33,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Protege tu información'), findsOneWidget);
   });
+
+  testWidgets('knowledge quiz explains answers', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Realizar evaluación de conocimientos'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Evaluación de conocimientos'), findsOneWidget);
+    expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
+    await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Respuesta correcta.'), findsOneWidget);
+  });
 }
