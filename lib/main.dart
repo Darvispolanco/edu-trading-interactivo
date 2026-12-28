@@ -32,7 +32,8 @@ const modules = <Module>[
     Lesson('Costo de oportunidad', 'Comprende qué se deja de lado al elegir entre alternativas.'),
     Lesson('Objetivos financieros y planificación', 'Cómo definir metas realistas, plazos y prioridades.'),
     Lesson('Deuda, intereses y costo total', 'Comprende cómo se acumulan las obligaciones y cómo leer su costo total.'),
-    Lesson('Protección del consumidor y contratos', 'Reconoce información esencial, derechos y condiciones en servicios financieros.')
+    Lesson('Protección del consumidor y contratos', 'Reconoce información esencial, derechos y condiciones en servicios financieros.'),
+    Lesson('Presupuesto, gastos fijos y variables', 'Distingue compromisos regulares de gastos que cambian y aprende a registrar ambos.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -45,7 +46,8 @@ const modules = <Module>[
     Lesson('Contratos inteligentes y auditorías', 'Qué revisa una auditoría de código y cuáles son sus límites.'),
     Lesson('Oráculos y datos externos', 'Cómo una blockchain recibe información que ocurre fuera de la red.'),
     Lesson('Puentes entre cadenas y riesgos', 'Cómo se comunican redes distintas y por qué esa conexión añade riesgos.'),
-    Lesson('Gobernanza y concentración de poder', 'Analiza quién puede proponer cambios y cómo se distribuye la influencia en una red.')
+    Lesson('Gobernanza y concentración de poder', 'Analiza quién puede proponer cambios y cómo se distribuye la influencia en una red.'),
+    Lesson('Finalidad y reorganizaciones de bloques', 'Comprende cuándo una transacción se considera confirmada y por qué pueden cambiar registros recientes.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -58,7 +60,8 @@ const modules = <Module>[
     Lesson('Liquidez y profundidad', 'Diferencia entre facilidad de intercambio y volumen disponible en un registro.'),
     Lesson('Deslizamiento y calidad de ejecución', 'Por qué una cotización observada puede diferir de un resultado registrado.'),
     Lesson('Fuentes primarias y datos secundarios', 'Distingue documentos originales de análisis que los interpretan o reproducen.'),
-    Lesson('Indicadores, métricas y evidencia', 'Diferencia una cifra descriptiva de una prueba suficiente para sostener una conclusión.')
+    Lesson('Indicadores, métricas y evidencia', 'Diferencia una cifra descriptiva de una prueba suficiente para sostener una conclusión.'),
+    Lesson('Datos faltantes y calidad de conjuntos de datos', 'Identifica valores ausentes, sesgos de recopilación y límites de interpretación.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -72,7 +75,8 @@ const modules = <Module>[
     Lesson('Autenticación multifactor', 'Capas adicionales de protección y sus limitaciones.'),
     Lesson('Seguridad de dispositivos', 'Actualizaciones, permisos y protección de equipos personales.'),
     Lesson('Copias de seguridad y recuperación de cuentas', 'Aprende principios para recuperar información sin exponer secretos.'),
-    Lesson('Permisos de aplicaciones y sesiones', 'Revisa accesos concedidos y comprende cómo cerrar sesiones que ya no necesitas.')
+    Lesson('Permisos de aplicaciones y sesiones', 'Revisa accesos concedidos y comprende cómo cerrar sesiones que ya no necesitas.'),
+    Lesson('Fraudes de soporte técnico y suplantación', 'Reconoce contactos falsos que simulan ser personal de ayuda o seguridad.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -84,7 +88,8 @@ const modules = <Module>[
     Lesson('Sesgo de confirmación y supervivencia', 'Cómo las muestras visibles pueden distorsionar una conclusión.'),
     Lesson('Correlación y causalidad', 'Por qué dos variables relacionadas no demuestran una causa.'),
     Lesson('Tamaño de muestra y representatividad', 'Evalúa si los datos observados reflejan adecuadamente a la población.'),
-    Lesson('Falacias de autoridad y popularidad', 'Identifica por qué fama, cargo o número de seguidores no sustituyen la evidencia.')
+    Lesson('Falacias de autoridad y popularidad', 'Identifica por qué fama, cargo o número de seguidores no sustituyen la evidencia.'),
+    Lesson('Incertidumbre, intervalos y límites de las estimaciones', 'Interpreta rangos y reconoce por qué una estimación no es una certeza.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -96,7 +101,8 @@ const modules = <Module>[
     Lesson('Caso: evaluar una auditoría', 'Distingue el alcance de una revisión técnica de una garantía absoluta.'),
     Lesson('Caso: comparar dos informes', 'Compara metodología, fecha, evidencia y limitaciones sin asumir conclusiones.'),
     Lesson('Caso: investigar una afirmación viral', 'Rastrea el origen, verifica pruebas y separa hechos de interpretaciones.'),
-    Lesson('Caso: detectar un conflicto de interés', 'Examina incentivos, transparencia y evidencia en una recomendación ficticia.')
+    Lesson('Caso: detectar un conflicto de interés', 'Examina incentivos, transparencia y evidencia en una recomendación ficticia.'),
+    Lesson('Caso: verificar la identidad de una entidad', 'Comprueba la identidad legal y evita confiar en perfiles o contactos suplantados.')
   ]),
 ];
 
@@ -155,7 +161,7 @@ const lessonDetails = <String, String>{
   'Indicadores, métricas y evidencia': 'Una métrica resume una característica observable, pero por sí sola no demuestra una explicación. Antes de interpretar una cifra, revisa qué mide exactamente, cómo se calculó, qué periodo cubre, qué datos faltan y si puede compararse con otras mediciones. Un indicador puede ser útil para describir una situación y aun así resultar insuficiente para establecer una causa o pronosticar un resultado. Las conclusiones deben ser proporcionales a la calidad y al alcance de la evidencia disponible.',
   'Permisos de aplicaciones y sesiones': 'Los permisos determinan a qué funciones o datos del dispositivo puede acceder una aplicación. Revisa si cada permiso guarda relación con la función que necesitas y retira los accesos innecesarios desde los ajustes del sistema. Comprueba las sesiones activas de tus cuentas y utiliza las opciones oficiales para cerrar las que no reconozcas o ya no utilices. Mantén el sistema actualizado y evita instalar aplicaciones desde archivos o enlaces desconocidos. Nunca compartas códigos de acceso para que otra persona revise tu dispositivo.',
   'Falacias de autoridad y popularidad': 'La falacia de autoridad aparece cuando una afirmación se acepta solo porque la expresa una persona famosa o con un cargo, sin revisar sus pruebas ni su especialidad en el tema. La apelación a la popularidad confunde que muchas personas repitan algo con que sea verdadero. La experiencia puede aportar contexto, pero no reemplaza métodos verificables, fuentes transparentes y evidencia pertinente. Pregunta qué datos respaldan la afirmación y si otras fuentes independientes llegan a conclusiones compatibles.',
-  'Caso: detectar un conflicto de interés': 'Imagina que una publicación recomienda un servicio y no informa que su autor recibe una compensación por mencionarlo. Identifica quién comunica el mensaje, qué relación económica o personal podría existir, qué información se omite y si la recomendación presenta evidencia verificable. Compara la afirmación con documentos independientes y revisa si el incentivo puede influir en la selección de datos. La existencia de un incentivo no demuestra automáticamente que todo sea falso, pero sí exige transparencia y una evaluación más cuidadosa.'
+  'Caso: detectar un conflicto de interés': 'Imagina que una publicación recomienda un servicio y no informa que su autor recibe una compensación por mencionarlo. Identifica quién comunica el mensaje, qué relación económica o personal podría existir, qué información se omite y si la recomendación presenta evidencia verificable. Compara la afirmación con documentos independientes y revisa si el incentivo puede influir en la selección de datos. La existencia de un incentivo no demuestra automáticamente que todo sea falso, pero sí exige transparencia y una evaluación más cuidadosa.',
   'Deuda, intereses y costo total': 'Una deuda es una obligación de devolver recursos bajo condiciones acordadas. El interés es el costo asociado al uso del dinero durante un periodo, y el costo total puede incluir comisiones, cargos y otros conceptos además del importe inicial. Para comprender un documento, identifica el monto, la tasa, el plazo, la frecuencia de cálculo, los cargos y las consecuencias de retrasos. Las tasas pueden ser fijas o variables y las condiciones dependen del contrato y de la legislación aplicable. No firmes ni aceptes obligaciones que no comprendas; pide a una persona adulta de confianza que te ayude a revisar documentos importantes.',
   'Puentes entre cadenas y riesgos': 'Un puente entre cadenas es un sistema que permite trasladar mensajes o representar activos entre redes blockchain distintas. Como las redes no comparten necesariamente el mismo estado ni las mismas reglas, el puente necesita mecanismos adicionales de verificación y custodia. Entre los riesgos se encuentran errores de contratos inteligentes, validadores comprometidos, fallos de diseño, concentración de control y problemas de comunicación. Que un puente funcione o haya sido auditado no elimina todos los riesgos. La lección es comprender la arquitectura y sus límites, no asumir que la interoperabilidad equivale a seguridad.',
   'Fuentes primarias y datos secundarios': 'Una fuente primaria presenta evidencia directa u original: por ejemplo, un documento oficial, un conjunto de datos publicado por su responsable o el informe técnico original. Una fuente secundaria resume, interpreta o comenta esa evidencia. Ambas pueden ser útiles, pero cumplen funciones distintas. Comprueba autoría, fecha, versión, metodología y enlaces al material original. Si una noticia cita un informe, intenta localizar el informe y verificar que la interpretación respete su contexto. Cuando el documento original no está disponible, explica esa limitación en vez de tratar la cita como confirmación definitiva.',
@@ -167,6 +173,12 @@ const lessonDetails = <String, String>{
   'Deslizamiento y calidad de ejecución': 'El deslizamiento describe la diferencia entre una cotización observada y el valor final registrado en una operación, cuando las condiciones cambian durante el proceso. Puede relacionarse con liquidez, tamaño, volatilidad, latencia y reglas del servicio. Es un concepto descriptivo para entender por qué las cifras no siempre coinciden; no constituye una instrucción para realizar operaciones.',
   'Seguridad de dispositivos': 'La seguridad de un dispositivo depende de mantener el sistema y las aplicaciones actualizados, revisar permisos, usar bloqueo de pantalla y descargar software desde fuentes legítimas. Evita instalar archivos desconocidos o conceder accesos que no tengan una razón clara. Las copias de seguridad deben protegerse y probarse. Ninguna medida aislada elimina todos los riesgos, pero varias capas reducen la exposición.',
   'Correlación y causalidad': 'La correlación describe una relación estadística entre variables, pero no demuestra que una cause la otra. La asociación puede deberse al azar, a una tercera variable o a la forma en que se recopilaron los datos. Para evaluar causalidad se necesita un diseño adecuado, hipótesis explícitas y controles que reduzcan explicaciones alternativas. Una gráfica con dos líneas parecidas no basta para establecer una causa.',
+  'Presupuesto, gastos fijos y variables': 'Los gastos fijos suelen repetirse con una frecuencia y un importe relativamente estables, como ciertos servicios o compromisos periódicos. Los gastos variables cambian según el consumo, la temporada o las circunstancias. La clasificación depende de la situación: un gasto puede variar de un mes a otro aunque sea habitual. Registrar ambos tipos ayuda a comprender el flujo de caja y detectar compromisos. Un presupuesto es una herramienta de organización, no una garantía de que los ingresos o gastos futuros serán iguales.',
+  'Finalidad y reorganizaciones de bloques': 'La finalidad describe el grado de confianza de que un bloque o una transacción aceptada no será reemplazada por una reorganización posterior de la cadena. En algunas redes, los registros recientes pueden cambiar si distintos participantes proponen historiales competidores. Los protocolos establecen reglas y criterios para aumentar la confianza con el tiempo, pero los detalles varían. Por eso, “incluido en un bloque” y “finalidad económica o técnica” no siempre significan lo mismo. La confirmación reduce ciertos riesgos, pero no garantiza que una aplicación, contraparte o dato externo sea correcto.',
+  'Datos faltantes y calidad de conjuntos de datos': 'Los datos faltantes aparecen cuando una observación esperada no está disponible. Su ausencia puede ser aleatoria o relacionarse con el propio fenómeno estudiado; por ejemplo, algunos registros pueden faltar precisamente en periodos de fallos técnicos. Sustituir valores sin explicar el método puede distorsionar resultados. Antes de analizar un conjunto, cuantifica los faltantes, investiga su origen, documenta cualquier tratamiento y compara las conclusiones con y sin supuestos relevantes. Si no puedes determinar por qué faltan datos, limita las afirmaciones y declara esa incertidumbre.',
+  'Fraudes de soporte técnico y suplantación': 'Un estafador puede hacerse pasar por personal de soporte, seguridad o una empresa conocida y afirmar que existe un problema urgente. Puede contactar por llamadas, mensajes o perfiles falsos y pedir contraseñas, códigos, acceso remoto o pagos. El soporte legítimo no necesita que entregues secretos de autenticación. Finaliza el contacto inesperado y verifica la situación mediante los canales oficiales que busques por separado. No instales herramientas ni abras enlaces enviados por quien te presiona. Si eres menor, solicita ayuda de una persona adulta de confianza antes de responder.',
+  'Incertidumbre, intervalos y límites de las estimaciones': 'Una estimación resume lo que sugieren ciertos datos y supuestos; un intervalo expresa un rango de valores compatibles con un método y nivel de confianza definidos. Un intervalo no significa que todos los valores sean igualmente probables ni que el resultado futuro tenga que quedar dentro de él. El rango depende de la calidad de los datos, el modelo, el tamaño de la muestra y las condiciones consideradas. Comunica los supuestos, el método y las limitaciones, y evita presentar una cifra puntual como certeza.',
+  'Caso: verificar la identidad de una entidad': 'Imagina que recibes un mensaje de una entidad que dice ofrecer un servicio y solicita información personal. No te fíes únicamente del logotipo, el nombre visible o una cuenta con muchos seguidores. Busca por separado el sitio oficial y los datos legales de la entidad; compara el dominio, los canales de contacto y los avisos publicados por organismos competentes. Comprueba que el mensaje procede de un canal auténtico y que las condiciones coinciden con la documentación oficial. Si hay diferencias, urgencia o solicitudes de códigos privados, detén la interacción y pide apoyo a una persona adulta de confianza.',
   'Caso: comparar dos informes': 'Dos informes ficticios describen el mismo incidente con conclusiones diferentes. Compara quién los elaboró, cuándo se publicaron, qué datos utilizaron, cómo definieron el alcance y qué limitaciones reconocen. Busca documentos originales y distingue hechos observados de interpretaciones. Si la evidencia no permite resolver una discrepancia, indícala como incertidumbre en vez de elegir el informe más convincente por su presentación.'
 };
 
@@ -221,6 +233,12 @@ const glossary = <String, String>{
   'Métrica': 'Medida cuantitativa o cualitativa usada para describir una característica.',
   'Permiso de aplicación': 'Autorización para que una aplicación acceda a funciones o datos del dispositivo.',
   'Falacia de autoridad': 'Aceptar una afirmación solo por quién la expresa, sin evaluar sus pruebas.',
+  'Gasto fijo': 'Gasto que suele repetirse con una frecuencia e importe relativamente estables.',
+  'Gasto variable': 'Gasto cuyo importe cambia según consumo o circunstancias.',
+  'Finalidad': 'Grado de confianza de que un registro aceptado no será reemplazado.',
+  'Dato faltante': 'Valor esperado que no está disponible en un conjunto de datos.',
+  'Suplantación': 'Engaño que imita la identidad de una persona u organización.',
+  'Intervalo de estimación': 'Rango calculado mediante un método para expresar incertidumbre.',
   'Incentivo económico': 'Beneficio monetario que puede influir en una decisión o recomendación.'
 };
 
@@ -413,7 +431,25 @@ const quizQuestions = <QuizQuestion>[
     'Que necesariamente es verdadera',
     'Que muchas personas la repiten, no que esté demostrada',
     'Que no necesita fuentes',
-  ], 2, 'La popularidad no sustituye evidencia verificable ni revisión independiente.')
+  ], 2, 'La popularidad no sustituye evidencia verificable ni revisión independiente.'),
+  QuizQuestion('¿Cuál es una diferencia entre gastos fijos y variables?', [
+    'Los fijos suelen repetirse; los variables cambian según circunstancias',
+    'Los gastos variables nunca se registran',
+    'Los gastos fijos siempre son innecesarios',
+    'No existe ninguna diferencia',
+  ], 0, 'La clasificación ayuda a describir el presupuesto, aunque algunos gastos habituales también pueden cambiar.'),
+  QuizQuestion('¿Qué significa finalidad en una blockchain?', [
+    'Que un precio nunca cambiará',
+    'El grado de confianza de que un registro aceptado no será reemplazado',
+    'Que todo dato externo es verdadero',
+    'Que desaparecen los errores de software',
+  ], 1, 'La finalidad se relaciona con la estabilidad del registro; sus reglas y garantías dependen del protocolo.'),
+  QuizQuestion('¿Cómo debes tratar un mensaje inesperado de supuesto soporte técnico?', [
+    'Compartir los códigos para demostrar tu identidad',
+    'Instalar cualquier herramienta que recomiende',
+    'Verificar por un canal oficial independiente y no compartir secretos',
+    'Pagar para evitar que bloqueen la cuenta',
+  ], 2, 'La suplantación suele usar urgencia y pedir accesos. Verifica por separado y protege contraseñas y códigos.')
 ];
 
 class EduTradingApp extends StatelessWidget {
