@@ -99,20 +99,20 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 72 lecciones'), findsOneWidget);
+    expect(find.text('1 / 78 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 72 lecciones'), findsOneWidget);
+    expect(find.text('1 / 78 lecciones'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 72 lecciones'), findsOneWidget);
+    expect(find.text('0 / 78 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -148,7 +148,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 33'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 36'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
