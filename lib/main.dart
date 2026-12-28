@@ -37,6 +37,7 @@ const modules = <Module>[
     Lesson('Impuestos y registros financieros personales', 'Reconoce por qué conviene conservar registros y consultar reglas tributarias oficiales.'),
     Lesson('Fondo para imprevistos', 'Distingue gastos previsibles de emergencias.'),
     Lesson('Interés simple y compuesto', 'Distingue dos formas de calcular intereses.'),
+    Lesson('Inflación: nominal y real', 'Distingue el cambio nominal del poder adquisitivo real.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -54,6 +55,7 @@ const modules = <Module>[
     Lesson('Privacidad y transparencia en cadenas públicas', 'Distingue la visibilidad de los registros de la identidad de las personas.'),
     Lesson('Estándares de tokens', 'Comprende qué reglas comunes describen ciertos tokens.'),
     Lesson('Oferta circulante y oferta total', 'Diferencia dos medidas de cantidad de tokens.'),
+    Lesson('Inmutabilidad y correcciones', 'Comprende cómo se corrigen registros sin borrar su historial.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -71,6 +73,7 @@ const modules = <Module>[
     Lesson('Promedios, medianas y valores atípicos', 'Compara medidas estadísticas y observa cómo valores extremos afectan una media.'),
     Lesson('Frecuencia de muestreo', 'Examina cómo la frecuencia de observación cambia una serie de datos.'),
     Lesson('Porcentajes y puntos porcentuales', 'Distingue cambios relativos de diferencias entre porcentajes.'),
+    Lesson('Datos ajustados por estacionalidad', 'Reconoce por qué ciertos informes separan patrones de calendario.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -89,6 +92,7 @@ const modules = <Module>[
     Lesson('Dispositivos compartidos y redes públicas', 'Identifica precauciones al usar equipos compartidos o conexiones que no controlas.'),
     Lesson('Garantías y reclamaciones del consumidor', 'Distingue una garantía comercial de una promesa publicitaria.'),
     Lesson('Lectura de comisiones y costos', 'Identifica costos explícitos e implícitos en documentos.'),
+    Lesson('Plazos de cancelación y renovación', 'Identifica fechas y condiciones de renovación en contratos de servicios.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -105,6 +109,7 @@ const modules = <Module>[
     Lesson('Muestras autoseleccionadas y encuestas en línea', 'Analiza por qué las respuestas voluntarias pueden no representar a toda una población.'),
     Lesson('Tasas base y contexto', 'Interpreta una afirmación considerando la frecuencia general del fenómeno.'),
     Lesson('Gráficos con ejes truncados', 'Reconoce cómo la escala influye en la interpretación visual.'),
+    Lesson('Diferencia entre error y precisión', 'Distingue la cercanía al valor real de la consistencia de las mediciones.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -121,10 +126,17 @@ const modules = <Module>[
     Lesson('Caso: evaluar una noticia de ciberincidente', 'Separa hechos confirmados, declaraciones y aspectos aún no verificados en una noticia ficticia.'),
     Lesson('Caso: distinguir gastos previstos e imprevistos', 'Clasifica gastos de un presupuesto ficticio y explica la diferencia.'),
     Lesson('Caso: comparar porcentajes en un informe', 'Interpreta un cambio porcentual en un informe ficticio.'),
+    Lesson('Caso: comparar ingresos y precios', 'Compara cambios nominales con cambios en poder adquisitivo.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: comparar ingresos y precios': 'En un caso ficticio, un ingreso aumenta 5 % mientras una cesta de bienes aumenta 8 %. Aunque el ingreso nominal creció, permite comprar menos de esa cesta. La conclusión depende de los periodos y de la cesta comparada.',
+  'Diferencia entre error y precisión': 'Una medición puede repetirse con resultados muy similares y aun así estar desviada del valor real. La precisión describe consistencia; la exactitud describe cercanía al valor de referencia.',
+  'Plazos de cancelación y renovación': 'Un servicio ficticio se renueva cada mes salvo cancelación previa. El plazo y el procedimiento deben verificarse en el contrato. Una fecha de cobro no siempre coincide con el último día para cancelar.',
+  'Datos ajustados por estacionalidad': 'Las ventas pueden variar por festividades o estaciones. Un ajuste estacional intenta separar esos patrones recurrentes para facilitar comparaciones. La serie ajustada es una estimación y puede revisarse.',
+  'Inmutabilidad y correcciones': 'En un registro distribuido, una corrección puede aparecer como un nuevo registro vinculado al anterior. La persistencia del historial no garantiza que los datos originales fueran verdaderos.',
+  'Inflación: nominal y real': 'Si el ingreso sube 5 % y los precios 8 %, el poder adquisitivo disminuye aproximadamente 3 %. La comparación exacta divide 1,05 entre 1,08 y resta uno. El resultado depende de la cesta de precios utilizada.',
   'Caso: comparar porcentajes en un informe': 'Un informe ficticio muestra que una proporción pasó del 40 % al 50 %. La diferencia es de 10 puntos porcentuales y el aumento relativo es del 25 %. Verifica también que ambas cifras usen la misma población y metodología.',
   'Gráficos con ejes truncados': 'Un eje vertical que comienza cerca de los datos puede exagerar visualmente diferencias pequeñas. Revisa unidades, escala y valores originales. Un eje truncado no implica necesariamente engaño, pero debe estar claramente indicado.',
   'Lectura de comisiones y costos': 'Una tarifa anunciada puede no incluir todos los costos. Revisa cargos periódicos, condiciones y ejemplos completos. Una comparación útil emplea el mismo periodo y los mismos supuestos.',
@@ -219,6 +231,10 @@ const lessonDetails = <String, String>{
 };
 
 const glossary = <String, String>{
+  'Ajuste estacional': 'Estimación que separa patrones recurrentes del calendario.',
+  'Exactitud': 'Cercanía de una medición al valor de referencia.',
+  'Precisión': 'Consistencia entre mediciones repetidas.',
+  'Renovación automática': 'Continuación de un servicio según las condiciones del contrato.',
   'Interés compuesto': 'Interés que puede calcularse también sobre intereses acumulados.',
   'Oferta circulante': 'Estimación de unidades disponibles para circular.',
   'Punto porcentual': 'Unidad de diferencia entre dos porcentajes.',
@@ -518,13 +534,16 @@ const quizQuestions = <QuizQuestion>[
     'Asumir que toda interrupción implica robo de datos',
     'Separar hechos confirmados de declaraciones y aspectos no verificados',
     'Confiar solo en capturas sin fecha',
-  ], 2, 'Una evaluación cuidadosa distingue evidencia, declaraciones e incertidumbre y consulta fuentes atribuibles.')
+  ], 2, 'Una evaluación cuidadosa distingue evidencia, declaraciones e incertidumbre y consulta fuentes atribuibles.'),
   QuizQuestion('¿Cuál es un ejemplo de gasto imprevisto?', ['Una reparación urgente no anticipada', 'Una matrícula anunciada', 'Un alquiler mensual', 'Una factura habitual'], 0, 'Un gasto variable no es necesariamente imprevisto.'),
   QuizQuestion('¿Qué indica la frecuencia de muestreo?', ['Una garantía de precisión', 'Cada cuánto se registra un dato', 'El valor futuro', 'El tamaño de un token'], 1, 'La frecuencia describe el ritmo de observación.'),
   QuizQuestion('¿Qué aporta una tasa base?', ['Una certeza individual', 'Una promesa de resultado', 'La frecuencia en una población de referencia', 'Una prueba de causalidad'], 2, 'La tasa base aporta contexto estadístico, no certeza individual.'),
   QuizQuestion('¿Cuánto son 100 unidades al 10 % anual compuesto durante dos años?', ['110', '120', '121', '200'], 2, 'El segundo año se calcula sobre 110: 110 por 1,10 da 121.'),
   QuizQuestion('¿Cuántos puntos porcentuales hay entre 20 % y 25 %?', ['5', '25', '20', '45'], 0, 'La diferencia entre los porcentajes es de 5 puntos porcentuales.'),
   QuizQuestion('¿Qué conviene revisar en un gráfico con eje truncado?', ['Solo el color', 'La escala, las unidades y los valores', 'El número de seguidores', 'Únicamente el título'], 1, 'La escala puede modificar la impresión visual de las diferencias.'),
+  QuizQuestion('Si los ingresos suben 5 % y los precios 8 %, ¿qué ocurre con el poder adquisitivo?', ['Aumenta 8 %', 'Disminuye', 'No cambia', 'Se duplica'], 1, 'Los precios crecen más que los ingresos nominales.'),
+  QuizQuestion('¿Qué describe la precisión de una medición?', ['Su popularidad', 'Su precio', 'La consistencia de mediciones repetidas', 'Una garantía de exactitud'], 2, 'Mediciones consistentes pueden estar alejadas del valor real.'),
+  QuizQuestion('¿Qué intenta separar un ajuste estacional?', ['Patrones recurrentes del calendario', 'Todos los errores posibles', 'La identidad de las personas', 'Las comisiones de un contrato'], 0, 'El ajuste estima patrones recurrentes y puede revisarse.'),
 ];
 
 class EduTradingApp extends StatelessWidget {
