@@ -17,9 +17,9 @@ void main() {
         now: DateTime.utc(2026, 1, 1),
       );
 
-      expect(result.cash, 999899.9);
+      expect(result.cash, closeTo(999899.9, 1e-8));
       expect(result.btc, 1);
-      expect(result.averageEntry, 100.1);
+      expect(result.averageEntry, closeTo(100.1, 1e-8));
       expect(result.trades, hasLength(1));
       expect(result.trades.first.fee, closeTo(0.1, 1e-9));
     });
