@@ -15,7 +15,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('EDUTRADING'), findsOneWidget);
-    expect(find.text('Aprende a comprender\\nla economía digital.'), findsOneWidget);
+    expect(find.textContaining('Aprende a comprender'), findsOneWidget);
+    expect(find.textContaining('la economía digital.'), findsOneWidget);
   });
 
   testWidgets('navigation opens academy, concepts and safety', (tester) async {
@@ -41,15 +42,25 @@ void main() {
     await tester.tap(find.text('Seguridad').last);
     await tester.pumpAndSettle();
     expect(find.text('Protege tu información'), findsOneWidget);
-    await tester.ensureVisible(find.text('CÓMO EVALUAR UNA PLATAFORMA'));
-    await tester.pumpAndSettle();
+    final safetyScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('CÓMO EVALUAR UNA PLATAFORMA'),
+      400,
+      scrollable: safetyScroll,
+    );
     expect(find.text('CÓMO EVALUAR UNA PLATAFORMA'), findsOneWidget);
-    await tester.drag(find.byType(ListView).last, const Offset(0, -900));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.textContaining('Encontré el nombre legal de la entidad'));
+    await tester.scrollUntilVisible(
+      find.textContaining('Encontré el nombre legal de la entidad'),
+      400,
+      scrollable: safetyScroll,
+    );
     await tester.tap(find.textContaining('Encontré el nombre legal de la entidad'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('1 de 6 criterios revisados'));
+    await tester.scrollUntilVisible(
+      find.text('1 de 6 criterios revisados'),
+      400,
+      scrollable: safetyScroll,
+    );
     expect(find.text('1 de 6 criterios revisados'), findsOneWidget);
   });
 
