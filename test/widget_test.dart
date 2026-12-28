@@ -61,7 +61,7 @@ void main() {
 
     await tester.tap(find.text('Conceptos').last);
     await tester.pumpAndSettle();
-    expect(find.text('Observa datos ficticios'), findsOneWidget);
+    expect(find.text('Practica con escenarios ficticios'), findsOneWidget);
 
     await tester.tap(find.text('Seguridad').last);
     await tester.pumpAndSettle();
@@ -86,6 +86,23 @@ void main() {
       scrollable: safetyScroll,
     );
     expect(find.text('1 de 6 criterios revisados'), findsOneWidget);
+  });
+
+  testWidgets('practice lab explains answers and records passed exercises', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Conceptos').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Interpretar una variación'), findsOneWidget);
+    expect(find.text('Ejercicio 1 de 6'), findsNothing);
+    await tester.tap(find.text('Primero subió y después bajó'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('¡Correcto!'), findsOneWidget);
+    expect(find.textContaining('no permite anticipar'), findsOneWidget);
+    await tester.tap(find.text('Siguiente ejercicio'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reconocer una conclusión apresurada'), findsOneWidget);
   });
 
   testWidgets('lesson progress persists and can be reset', (tester) async {
