@@ -115,7 +115,7 @@ class HomePage extends StatelessWidget {
       const SizedBox(height: 8),
       const Text('Aprende. Practica.\nComprende el mercado.', style: TextStyle(fontSize: 29, fontWeight: FontWeight.w800)),
       const SizedBox(height: 20),
-      _BalanceCard(equity: account.equity(50000), cash: account.cash, btc: account.btc),
+      _BalanceCard(equity: account.equity(account.currentPrice), cash: account.cash, btc: account.btc),
       const SizedBox(height: 22),
       const Text('Tu ruta de aprendizaje', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
       const SizedBox(height: 10),
@@ -358,7 +358,7 @@ class _DemoAccountPageState extends State<DemoAccountPage> {
         const SizedBox(height: 8),
         const Text('Capital de práctica', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
         const SizedBox(height: 12),
-        _BalanceCard(equity: account.equity(50000), cash: account.cash, btc: account.btc),
+        _BalanceCard(equity: account.equity(account.currentPrice), cash: account.cash, btc: account.btc),
         const SizedBox(height: 12),
         Row(children: [
           Expanded(child: _MetricCard(label: 'BTC en cartera', value: account.btc.toStringAsFixed(6))),
