@@ -99,7 +99,7 @@ class BalanceCard extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: const LinearGradient(colors: [Color(0xFF153D4A), Color(0xFF17283B)]),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: teal.withValues(alpha: .35)),
+          border: Border.all(color: teal.withOpacity(.35)),
         ),
         child: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
