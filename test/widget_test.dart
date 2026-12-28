@@ -77,18 +77,18 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 48 lecciones'), findsOneWidget);
+    expect(find.text('1 / 54 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 48 lecciones'), findsOneWidget);
+    expect(find.text('1 / 54 lecciones'), findsOneWidget);
 
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 48 lecciones'), findsOneWidget);
+    expect(find.text('0 / 54 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -127,7 +127,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 21'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 24'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
@@ -209,5 +209,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Costo de oportunidad'), findsOneWidget);
     expect(find.textContaining('El costo de oportunidad es el valor'), findsOneWidget);
+  });
+
+  testWidgets('new blockchain oracle lesson opens with full explanation', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Blockchain'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Oráculos y datos externos'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    final lessonRow = find.ancestor(
+      of: find.text('Oráculos y datos externos'),
+      matching: find.byType(CheckboxListTile),
+    );
+    await tester.tap(find.descendant(
+      of: lessonRow,
+      matching: find.byTooltip('Leer explicación completa'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Oráculos y datos externos'), findsOneWidget);
+    expect(find.textContaining('Un oráculo es un mecanismo'), findsOneWidget);
   });
 }
