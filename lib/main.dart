@@ -28,6 +28,7 @@ const modules = <Module>[
     Lesson('Riesgo y volatilidad', 'Por qué el valor puede cambiar rápidamente y no está garantizado.'),
     Lesson('Presupuesto y ahorro', 'Cómo organizar ingresos, gastos, ahorro y prioridades financieras.'),
     Lesson('Inflación y poder adquisitivo', 'Cómo cambia la capacidad de compra del dinero con el tiempo.'),
+    Lesson('Flujo de caja personal', 'Diferencia entre ingresos, gastos y disponibilidad de dinero.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -36,6 +37,7 @@ const modules = <Module>[
     Lesson('Contratos inteligentes', 'Programas que ejecutan reglas predefinidas en una red.'),
     Lesson('Escalabilidad y comisiones', 'Por qué las redes tienen límites de capacidad y costes variables.'),
     Lesson('Gobernanza y actualizaciones', 'Cómo se proponen, revisan y adoptan cambios en un protocolo.'),
+    Lesson('Prueba de trabajo y participación', 'Dos familias de mecanismos de consenso y sus compromisos.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -44,6 +46,7 @@ const modules = <Module>[
     Lesson('Tendencias y rangos', 'Cómo describir movimientos pasados sin asumir que continuarán.'),
     Lesson('Fuentes y calidad de datos', 'Cómo detectar datos incompletos, retrasados o poco fiables.'),
     Lesson('Diferencial entre precios', 'Qué significa que existan cotizaciones distintas y cuáles son sus límites.'),
+    Lesson('Datos manipulados o incompletos', 'Cómo detectar anomalías y límites en conjuntos de datos.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -53,6 +56,7 @@ const modules = <Module>[
     Lesson('Regulación y edad', 'Por qué los servicios financieros pueden tener restricciones legales y de edad.'),
     Lesson('Riesgo de contraparte', 'Qué puede ocurrir cuando dependes de una empresa o intermediario.'),
     Lesson('Ingeniería social', 'Cómo los engaños manipulan la confianza y la urgencia.'),
+    Lesson('Privacidad y huella digital', 'Qué información puede quedar expuesta en servicios y redes públicas.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -60,6 +64,7 @@ const modules = <Module>[
     Lesson('Verificar fuentes', 'Contrasta autoría, fecha, evidencia y conflictos de interés.'),
     Lesson('Desinformación y manipulación', 'Cómo reconocer afirmaciones engañosas y contenido fuera de contexto.'),
     Lesson('Conflictos de interés', 'Cómo identificar incentivos que pueden sesgar una recomendación.'),
+    Lesson('Pensamiento probabilístico', 'Cómo interpretar tasas, muestras pequeñas y márgenes de error.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -67,6 +72,7 @@ const modules = <Module>[
     Lesson('Evaluación final', 'Repasa los conceptos esenciales de todos los módulos.'),
     Lesson('Caso: evaluar una afirmación', 'Aplica criterios de evidencia, contexto, riesgo y verificación.'),
     Lesson('Caso: verificar una fuente', 'Distingue una fuente primaria de una publicación que solo la repite.'),
+    Lesson('Caso: analizar una interrupción', 'Evalúa causas, impacto, evidencia y límites de un informe técnico.'),
   ]),
 ];
 
@@ -107,7 +113,13 @@ const lessonDetails = <String, String>{
   'Diferencial entre precios': 'El diferencial o spread es la distancia entre dos cotizaciones, como el precio de compra y el de venta publicados en un mercado. Puede variar según la liquidez, la actividad y las condiciones de cada plataforma. Comparar cifras exige observar el mismo momento, unidad y fuente. Un diferencial pequeño no garantiza que una plataforma sea segura, ni permite anticipar cómo cambiarán los precios.',
   'Ingeniería social': 'La ingeniería social consiste en manipular a las personas para que revelen información o realicen acciones que benefician al atacante. Puede usar suplantación, autoridad falsa, urgencia, miedo o confianza personal. La defensa empieza por detenerse, verificar la identidad por un canal independiente y no compartir contraseñas, códigos ni claves privadas. Ninguna solicitud urgente justifica saltarse una comprobación.',
   'Conflictos de interés': 'Existe un conflicto de interés cuando los incentivos personales, económicos o profesionales de quien comunica algo pueden influir en su juicio. Por ejemplo, una persona puede recibir pagos por promocionar un servicio sin explicarlo claramente. Revisa si hay patrocinios, comisiones, participaciones o relaciones comerciales. La existencia de un conflicto no demuestra por sí sola que todo sea falso, pero sí exige transparencia y verificación independiente.',
-  'Caso: verificar una fuente': 'Una publicación cita un supuesto comunicado oficial, pero no incluye enlace verificable. Busca el organismo o autor original, localiza el documento en su sitio auténtico, comprueba fecha y contexto y revisa si el texto fue modificado o corregido. Si solo encuentras cuentas que se copian entre sí, todavía no tienes confirmación independiente. Registra qué pudiste comprobar y qué sigue siendo incierto.';
+  'Caso: verificar una fuente': 'Una publicación cita un supuesto comunicado oficial, pero no incluye enlace verificable. Busca el organismo o autor original, localiza el documento en su sitio auténtico, comprueba fecha y contexto y revisa si el texto fue modificado o corregido. Si solo encuentras cuentas que se copian entre sí, todavía no tienes confirmación independiente. Registra qué pudiste comprobar y qué sigue siendo incierto.',
+  'Flujo de caja personal': 'El flujo de caja resume el dinero que entra y sale durante un periodo. Un presupuesto puede mostrar categorías previstas, mientras que el flujo de caja ayuda a observar cuándo se reciben ingresos y cuándo vencen gastos. Tener un saldo positivo en un momento no significa que todos los compromisos futuros estén cubiertos. Los registros deben ser realistas, periódicos y proteger la privacidad de quien los lleva.',
+  'Prueba de trabajo y participación': 'La prueba de trabajo y la prueba de participación son familias de mecanismos usadas por distintas redes para coordinar el consenso. La primera utiliza trabajo computacional; la segunda vincula la participación al compromiso de ciertos recursos según reglas del protocolo. No son equivalentes y cada diseño tiene riesgos, requisitos y efectos distintos. Ningún mecanismo elimina por completo errores, concentración de poder o fallos de implementación.',
+  'Datos manipulados o incompletos': 'Un conjunto de datos puede estar sesgado, incompleto, duplicado o contener registros artificiales. Antes de interpretarlo, pregunta quién lo recopiló, qué elementos excluye, cómo se detectaron anomalías y si existe una metodología pública. Una gráfica bien presentada no corrige datos defectuosos. Si la calidad no puede establecerse, limita las conclusiones y explica la incertidumbre.',
+  'Privacidad y huella digital': 'Las interacciones digitales pueden dejar rastros como direcciones públicas, identificadores, horarios y metadatos. En algunas redes, las transacciones son visibles de forma permanente y pueden analizarse junto con información externa. No publiques datos personales ni supongas que un seudónimo garantiza anonimato. Comprende qué información recopila cada servicio y limita los permisos que no sean necesarios.',
+  'Pensamiento probabilístico': 'Pensar probabilísticamente significa expresar incertidumbre y considerar la calidad de la evidencia. Una muestra pequeña puede producir resultados extremos por azar y no representar a una población. Las tasas dependen de cómo se define el grupo observado y el periodo. Una probabilidad no es una promesa individual; explica supuestos, tamaño de muestra y posibles fuentes de error.',
+  'Caso: analizar una interrupción': 'Un informe ficticio indica que un servicio digital dejó de responder durante un periodo. Separa los hechos confirmados de las hipótesis: busca comunicados originales, registros técnicos publicados, alcance geográfico, servicios afectados y hora de actualización. No atribuyas una causa si la evidencia no la confirma. Concluye qué se sabe, qué falta y qué medidas de transparencia serían útiles.';
 };
 
 const glossary = <String, String>{
@@ -132,6 +144,12 @@ const glossary = <String, String>{
   'Spread': 'Diferencia entre dos cotizaciones, como el precio comprador y vendedor.',
   'Ingeniería social': 'Manipulación de personas para obtener información o inducir acciones.',
   'Conflicto de interés': 'Situación en la que un incentivo puede afectar la imparcialidad de una recomendación.',
+  'Flujo de caja': 'Registro de entradas y salidas de dinero durante un periodo.',
+  'Prueba de trabajo': 'Mecanismo de consenso que utiliza trabajo computacional para validar bloques.',
+  'Prueba de participación': 'Mecanismo de consenso que vincula la validación a recursos comprometidos según reglas.',
+  'Huella digital': 'Rastro de información que dejan las actividades en servicios digitales.',
+  'Muestra': 'Subconjunto de datos usado para estudiar una población.',
+  'Metadatos': 'Información que describe otros datos, como fecha, origen o formato.',
 };
 
 class QuizQuestion {
@@ -234,6 +252,24 @@ const quizQuestions = <QuizQuestion>[
     'Si utiliza muchos emojis',
     'Si promete resultados seguros',
   ], 1, 'Los incentivos comerciales pueden influir en una recomendación y deben declararse con transparencia.'),
+  QuizQuestion('¿Qué representa el flujo de caja?', [
+    'Solo el valor de los activos digitales',
+    'Las entradas y salidas de dinero durante un periodo',
+    'Una garantía de ingresos',
+    'El precio de una moneda',
+  ], 1, 'El flujo de caja permite observar cuándo entra y sale dinero; no garantiza que los compromisos futuros estén cubiertos.'),
+  QuizQuestion('¿Qué afirmación sobre los mecanismos de consenso es correcta?', [
+    'Todos usan exactamente el mismo método',
+    'La prueba de trabajo y la de participación tienen diseños y riesgos distintos',
+    'El consenso elimina todos los errores',
+    'Un mecanismo garantiza la seguridad absoluta',
+  ], 1, 'Los mecanismos tienen supuestos, requisitos y compromisos diferentes; ninguno elimina todos los riesgos.'),
+  QuizQuestion('¿Qué debes hacer si un conjunto de datos parece incompleto?', [
+    'Ignorar su procedencia',
+    'Explicar límites y comprobar metodología y origen',
+    'Asumir que la gráfica es correcta',
+    'Completar los datos inventando valores',
+  ], 1, 'La calidad y procedencia determinan qué conclusiones pueden sostenerse.'),
 ];
 
 class EduTradingApp extends StatelessWidget {
