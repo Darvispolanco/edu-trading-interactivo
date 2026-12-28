@@ -59,7 +59,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Conceptos').last);
+    await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
     expect(find.text('Practica con escenarios ficticios'), findsOneWidget);
 
