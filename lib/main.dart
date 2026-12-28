@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:async';
+import 'dart:ui' show FontFeature;
 
 void main() => runApp(const EduTradingApp());
 
@@ -764,7 +766,7 @@ class _MainShellState extends State<MainShell> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Inicio'),
           NavigationDestination(icon: Icon(Icons.school_outlined), label: 'Academia'),
-          NavigationDestination(icon: Icon(Icons.query_stats), label: 'Conceptos'),
+          NavigationDestination(icon: Icon(Icons.query_stats), label: 'Laboratorio'),
           NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Seguridad'),
           NavigationDestination(icon: Icon(Icons.insights_outlined), label: 'Progreso'),
         ],
@@ -797,7 +799,7 @@ class HomePage extends StatelessWidget {
       ]))),
       const SizedBox(height: 20),
       _HomeTile(icon: Icons.menu_book_outlined, title: 'Academia', subtitle: 'Seis módulos de aprendizaje.', onTap: () => onGo(1)),
-      _HomeTile(icon: Icons.query_stats, title: 'Laboratorio conceptual', subtitle: 'Describe datos históricos ficticios sin señales operativas.', onTap: () => onGo(2)),
+      _HomeTile(icon: Icons.query_stats, title: 'Laboratorio de trading simulado', subtitle: 'Gráficos dinámicos y profesor integrado para aprender a leer el mercado.', onTap: () => onGo(2)),
       _HomeTile(icon: Icons.shield_outlined, title: 'Seguridad digital', subtitle: 'Reconoce estafas y protege tu información.', onTap: () => onGo(3)),
       _HomeTile(icon: Icons.insights_outlined, title: 'Mi progreso', subtitle: 'Consulta tus temas estudiados.', onTap: () => onGo(4)),
       const _Notice(text: 'Aplicación educativa. No permite operar, no se conecta a plataformas financieras y no ofrece recomendaciones de inversión.'),
@@ -901,111 +903,22 @@ class ConceptsPage extends StatefulWidget {
 }
 
 class _ConceptsPageState extends State<ConceptsPage> {
-  int current = 0;
-  int score = 0;
-  int? selected;
-  bool answered = false;
-  bool finished = false;
-  final Set<int> completed = {};
+  int selectedTopic = 0;
+  int candleOffset = 0;
+  bool playing = false;
+  Timer? _timer;
+  final Set<int> viewedTopics = {};
   bool loading = true;
 
-  static const exercises = <_LabExercise>[
-    _LabExercise(
-      title: 'Interpretar una variación',
-      context: 'Una serie ficticia registra 100, 108 y 104 unidades en tres observaciones.',
-      question: '¿Qué describe correctamente la serie?',
-      options: ['Subió en todas las observaciones', 'Primero subió y después bajó', 'Se mantuvo exactamente igual'],
-      correct: 1,
-      explanation: 'Pasó de 100 a 108 y luego a 104. La segunda observación fue menor que la primera, pero mayor que la última. Describir datos no permite anticipar el siguiente valor.',
-    ),
-    _LabExercise(
-      title: 'Reconocer una conclusión apresurada',
-      context: 'Un gráfico muestra cuatro observaciones consecutivas con valores crecientes.',
-      question: '¿Qué conclusión está respaldada por esos datos?',
-      options: ['El valor seguirá creciendo', 'El crecimiento está garantizado', 'Solo se observa un aumento en ese tramo'],
-      correct: 2,
-      explanation: 'Las observaciones respaldan únicamente que hubo un aumento en el tramo mostrado. Una muestra pequeña no garantiza que el patrón continúe.',
-    ),
-    _LabExercise(
-      title: 'Comparar porcentajes',
-      context: 'Un indicador ficticio pasa de 40 a 50 puntos.',
-      question: '¿Cuál fue el aumento relativo respecto al valor inicial?',
-      options: ['10 %', '25 %', '50 %'],
-      correct: 1,
-      explanation: 'La diferencia es 10. Al dividir 10 entre el valor inicial de 40 se obtiene 0.25, es decir, 25 %. Diez puntos no equivalen a diez por ciento en todos los casos.',
-    ),
-    _LabExercise(
-      title: 'Detectar datos incompletos',
-      context: 'Un informe presenta cifras de dos regiones, pero omite la fecha y la metodología.',
-      question: '¿Qué corresponde hacer antes de comparar?',
-      options: ['Suponer que usan el mismo método', 'Buscar fecha, definición y metodología', 'Elegir la cifra más alta'],
-      correct: 1,
-      explanation: 'Sin fecha, definición y metodología no se sabe si las cifras son comparables. Primero hay que completar y verificar el contexto.',
-    ),
-    _LabExercise(
-      title: 'Organizar un presupuesto ficticio',
-      context: 'Un caso didáctico tiene 1,000 unidades disponibles, gastos necesarios de 650 y un gasto opcional de 200.',
-      question: '¿Cuánto quedaría después de esos gastos?',
-      options: ['150 unidades', '250 unidades', '350 unidades'],
-      correct: 0,
-      explanation: '1,000 − 650 − 200 = 150. La opción correcta es 150 unidades. El ejercicio enseña a registrar ingresos y gastos, no a decidir inversiones.',
-    ),
-    _LabExercise(
-      title: 'Evaluar una afirmación viral',
-      context: 'Una publicación afirma que un activo “nunca pierde valor”, pero no enlaza documentos ni datos.',
-      question: '¿Cuál es la respuesta más rigurosa?',
-      options: ['Creerla si tiene muchos comentarios', 'Compartirla para advertir a otros', 'Pedir evidencia verificable y contrastar fuentes'],
-      correct: 2,
-      explanation: 'La popularidad no demuestra que una afirmación sea cierta. Busca fuentes primarias, fecha, método y posibles conflictos de interés.',
-    ),
-    _LabExercise(
-      title: 'Distinguir inflación y poder adquisitivo',
-      context: 'Una canasta ficticia costaba 200 unidades y ahora cuesta 210 unidades.',
-      question: '¿Qué cambio representa ese aumento?',
-      options: ['Una subida del 5 % en el costo', 'Una bajada del 5 % en el costo', 'Una subida del 10 % en el costo'],
-      correct: 0,
-      explanation: 'La diferencia es 10. Dividir 10 entre el costo inicial de 200 da 0.05, es decir, 5 %. Si los ingresos no cambian, esa canasta requiere más unidades monetarias.',
-    ),
-    _LabExercise(
-      title: 'Elegir una medida estadística',
-      context: 'Cinco hogares ficticios registran gastos mensuales de 90, 95, 100, 105 y 410 unidades.',
-      question: '¿Qué medida se ve menos afectada por el valor extremo de 410?',
-      options: ['La media', 'La mediana', 'Ambas cambian exactamente igual'],
-      correct: 1,
-      explanation: 'La mediana es el valor central al ordenar los datos: 100. La media aumenta mucho por el valor extremo. Conviene explicar qué medida se utiliza y por qué.',
-    ),
-    _LabExercise(
-      title: 'Clasificar gastos recurrentes',
-      context: 'Un presupuesto ficticio incluye alquiler mensual, factura variable de electricidad y una compra ocasional de un libro.',
-      question: '¿Cuál es un gasto recurrente de importe normalmente estable?',
-      options: ['El alquiler mensual', 'La compra ocasional del libro', 'Cualquier gasto inesperado'],
-      correct: 0,
-      explanation: 'El alquiler suele repetirse con una periodicidad y un importe establecidos durante el contrato. La electricidad puede variar y el libro es ocasional.',
-    ),
-    _LabExercise(
-      title: 'Calcular el costo total de una deuda',
-      context: 'Un ejemplo académico registra un principal de 300 unidades y un costo total de intereses y cargos de 45 unidades.',
-      question: '¿Cuál sería el total pagado si no hay otros cargos?',
-      options: ['255 unidades', '300 unidades', '345 unidades'],
-      correct: 2,
-      explanation: 'El total es el principal más los costos: 300 + 45 = 345 unidades. En situaciones reales también deben revisarse plazos, tasas, comisiones y condiciones del contrato.',
-    ),
-    _LabExercise(
-      title: 'Reconocer un mensaje de suplantación',
-      context: 'Un mensaje inesperado dice que una cuenta será bloqueada y pide introducir una contraseña en un enlace acortado.',
-      question: '¿Qué conducta protege mejor la cuenta?',
-      options: ['Abrir el enlace para comprobarlo', 'No usar el enlace y verificar por un canal oficial conocido', 'Responder con la contraseña para evitar el bloqueo'],
-      correct: 1,
-      explanation: 'La urgencia y el enlace inesperado son señales de alerta. No introduzcas credenciales desde ese mensaje; verifica por separado usando una dirección o aplicación oficial que ya conozcas.',
-    ),
-    _LabExercise(
-      title: 'Comprender la diversificación',
-      context: 'Un informe educativo explica que repartir la exposición entre distintas categorías puede reducir la dependencia de un solo elemento, pero no elimina todos los riesgos.',
-      question: '¿Qué afirmación es correcta?',
-      options: ['La diversificación garantiza que nunca habrá pérdidas', 'La diversificación elimina el riesgo sistémico', 'Puede reducir la concentración, pero no garantiza resultados'],
-      correct: 2,
-      explanation: 'Diversificar puede reducir la dependencia de una sola fuente de riesgo, pero no elimina riesgos generales ni garantiza resultados. El concepto describe una limitación del riesgo, no una instrucción para invertir.',
-    ),
+  static const topics = <_MarketTopic>[
+    _MarketTopic('Velas japonesas', 'Una vela resume cuatro datos de un intervalo: apertura, máximo, mínimo y cierre. El cuerpo muestra la diferencia entre apertura y cierre; las mechas muestran extremos observados. Una vela aislada no explica todo el contexto.', 'Lee primero la escala, el intervalo y los cuatro valores. No confundas una vela grande con una garantía de continuidad.'),
+    _MarketTopic('Tendencia y contexto', 'Una tendencia describe una secuencia histórica de máximos y mínimos. En este escenario didáctico se observa un tramo ascendente, pero la serie puede cambiar y el pasado no determina el siguiente movimiento.', 'Compara varios segmentos y comprueba si la descripción sigue siendo válida al ampliar el periodo. No conviertas una tendencia pasada en una predicción.'),
+    _MarketTopic('Soporte: zona de observación', 'Un soporte es una zona histórica donde el precio dejó de caer o rebotó en ocasiones anteriores. No es una barrera física: puede atravesarse y su lectura depende del periodo, la calidad de los datos y el contexto.', 'La zona sombreada marca observaciones anteriores, no una instrucción de compra. Pregunta qué evidencia existe y qué podría invalidar esa interpretación.'),
+    _MarketTopic('Resistencia: zona de observación', 'Una resistencia es una zona histórica donde el avance encontró dificultades. No impide que el precio la supere. Los niveles dependen de cómo se seleccionan los datos y pueden variar entre analistas.', 'La zona sombreada sirve para estudiar reacciones pasadas. No significa que el precio necesariamente vaya a retroceder.'),
+    _MarketTopic('Rupturas y falsas rupturas', 'Una ruptura ocurre cuando el precio se desplaza más allá de un rango observado. Un movimiento breve fuera del rango puede revertirse; también puede faltar información para clasificarlo. No hay confirmación infalible.', 'Compara el cierre, las observaciones posteriores, el volumen disponible y la fuente. Una sola marca fuera de una zona no demuestra un cambio estable.'),
+    _MarketTopic('Consolidación o movimiento lateral', 'En una consolidación, las observaciones permanecen dentro de un rango relativamente acotado durante el periodo elegido. La amplitud depende de la escala y del intervalo utilizado.', 'Reduce o amplía la ventana para comprobar si el rango sigue siendo visible. No confundas poco movimiento con ausencia de riesgo.'),
+    _MarketTopic('Volatilidad', 'La volatilidad describe cuánto varían los valores durante un periodo. Velas más amplias y cambios rápidos pueden reflejar mayor variabilidad, pero una muestra corta no resume todo el riesgo.', 'Compara amplitudes en periodos equivalentes y revisa si existen datos faltantes. No interpretes una subida o bajada rápida como una señal.'),
+    _MarketTopic('Temporalidades y noticias', 'Cada temporalidad agrupa observaciones de manera distinta. Una noticia también puede coincidir con cambios bruscos, pero la coincidencia temporal no demuestra por sí sola causalidad.', 'Compara intervalos sin mezclar unidades y verifica fecha, hora, zona horaria y fuente de la noticia antes de formular una explicación.')
   ];
 
   @override
@@ -1018,120 +931,227 @@ class _ConceptsPageState extends State<ConceptsPage> {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
-      completed.addAll(prefs.getStringList('lab_completed_v1')?.map(int.parse) ?? []);
+      viewedTopics.addAll(prefs.getStringList('lab_topics_viewed_v2')?.map(int.parse) ?? []);
       loading = false;
     });
   }
 
   Future<void> _saveProgress() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList('lab_completed_v1', completed.map((value) => value.toString()).toList());
+    await prefs.setStringList('lab_topics_viewed_v2', viewedTopics.map((v) => v.toString()).toList());
   }
 
-  void _answer(int index) {
-    if (answered) return;
+  void _selectTopic(int index) {
     setState(() {
-      selected = index;
-      answered = true;
-      if (index == exercises[current].correct) {
-        score++;
-        completed.add(current);
-      }
+      selectedTopic = index;
+      viewedTopics.add(index);
     });
     _saveProgress();
   }
 
-  void _next() {
-    if (current == exercises.length - 1) {
-      setState(() => finished = true);
+  void _togglePlayback() {
+    if (playing) {
+      _timer?.cancel();
+      setState(() => playing = false);
       return;
     }
-    setState(() {
-      current++;
-      selected = null;
-      answered = false;
+    setState(() => playing = true);
+    _timer = Timer.periodic(const Duration(milliseconds: 850), (_) {
+      if (!mounted) return;
+      setState(() => candleOffset++);
     });
   }
 
-  void _restart() {
-    setState(() {
-      current = 0;
-      score = 0;
-      selected = null;
-      answered = false;
-      finished = false;
-    });
+  void _advance() => setState(() => candleOffset++);
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (loading) {
-      return const Center(child: CircularProgressIndicator(color: teal));
-    }
-    if (finished) {
-      return ListView(padding: const EdgeInsets.all(20), children: [
-        const Text('LABORATORIO · RESULTADO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 12),
-        const Icon(Icons.workspace_premium_outlined, color: teal, size: 64),
-        Text('$score de ${exercises.length} respuestas correctas', textAlign: TextAlign.center, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Text(score == exercises.length ? 'Excelente comprensión de los seis escenarios.' : 'Revisa las explicaciones y vuelve a practicar.', textAlign: TextAlign.center, style: const TextStyle(color: muted)),
+    if (loading) return const Center(child: CircularProgressIndicator(color: teal));
+    final topic = topics[selectedTopic];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
+      children: [
+        const Text('LABORATORIO DE MERCADO', style: TextStyle(color: teal, letterSpacing: 1.8, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 5),
+        const Text('Terminal de práctica', style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 5),
+        const Text('Explora un mercado completamente ficticio. El profesor explica los patrones sobre el propio gráfico.', style: TextStyle(color: muted)),
         const SizedBox(height: 14),
-        Text('${completed.length} escenarios superados en total. El avance se guarda en este dispositivo.', textAlign: TextAlign.center, style: const TextStyle(color: muted)),
-        const SizedBox(height: 16),
-        FilledButton.icon(onPressed: _restart, icon: const Icon(Icons.refresh), label: const Text('Repetir laboratorio')),
-      ]);
-    }
-
-    final exercise = exercises[current];
-    return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('LABORATORIO PRÁCTICO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 8),
-      const Text('Practica con escenarios ficticios', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-      const Text('Resuelve ejercicios de interpretación de datos, porcentajes, presupuesto y pensamiento crítico. No hay conexión con mercados ni operaciones reales.', style: TextStyle(color: muted)),
-      const SizedBox(height: 14),
-      Card(color: panel, child: Padding(padding: const EdgeInsets.all(15), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('PROGRESO DEL LABORATORIO', style: TextStyle(color: teal, fontWeight: FontWeight.bold)),
+        Card(color: panel, child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const CircleAvatar(radius: 17, backgroundColor: Color(0x2621C7B7), child: Icon(Icons.show_chart, color: teal)),
+              const SizedBox(width: 9),
+              const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('PAR DE DIVISAS DE EJEMPLO', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                Text('Serie sintética · sin cotización real', style: TextStyle(color: muted, fontSize: 11)),
+              ])),
+              Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5), decoration: BoxDecoration(color: const Color(0x2633C78A), borderRadius: BorderRadius.circular(20)), child: const Text('DEMO', style: TextStyle(color: Color(0xFF54D6A0), fontWeight: FontWeight.bold, fontSize: 11))),
+            ]),
+            const SizedBox(height: 15),
+            Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              const Text('1.0845', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()])),
+              const SizedBox(width: 9),
+              const Padding(padding: EdgeInsets.only(bottom: 5), child: Text('valor ilustrativo', style: TextStyle(color: muted, fontSize: 11))),
+              const Spacer(),
+              Text('Vela \${candleOffset + 1}', style: const TextStyle(color: teal, fontSize: 12)),
+            ]),
+            const SizedBox(height: 10),
+            SizedBox(height: 225, child: CustomPaint(
+              painter: _MarketChartPainter(offset: candleOffset, topicIndex: selectedTopic),
+              child: const SizedBox.expand(),
+            )),
+            const SizedBox(height: 8),
+            Wrap(spacing: 7, runSpacing: 7, children: [
+              _legend(const Color(0xFF35C99A), 'Cierre superior'),
+              _legend(const Color(0xFFE46F78), 'Cierre inferior'),
+              _legend(const Color(0xFFDBB86A), 'Zona histórica'),
+            ]),
+            const SizedBox(height: 13),
+            Row(children: [
+              Expanded(child: OutlinedButton.icon(onPressed: _togglePlayback, icon: Icon(playing ? Icons.pause : Icons.play_arrow), label: Text(playing ? 'Pausar' : 'Reproducir'))),
+              const SizedBox(width: 8),
+              Expanded(child: FilledButton.icon(onPressed: _advance, icon: const Icon(Icons.skip_next), label: const Text('Avanzar vela'))),
+            ]),
+            const SizedBox(height: 5),
+            const Text('La reproducción solo anima datos ficticios generados dentro de la app.', style: TextStyle(color: muted, fontSize: 10)),
+          ]),
+        )),
+        const SizedBox(height: 13),
+        const Text('ELIGE QUÉ QUIERES APRENDER', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1.1)),
         const SizedBox(height: 8),
-        Text('${current + 1} de ${exercises.length} ejercicios · ${completed.length} superados'),
-        const SizedBox(height: 8),
-        LinearProgressIndicator(value: (current + 1) / exercises.length, color: teal, backgroundColor: navy),
-      ]))),
-      const SizedBox(height: 12),
-      Card(color: panel, child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('EJERCICIO ${current + 1}', style: const TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1)),
-        const SizedBox(height: 8),
-        Text(exercise.title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+        Wrap(spacing: 7, runSpacing: 7, children: topics.asMap().entries.map((entry) => ChoiceChip(
+          label: Text(entry.value.title),
+          selected: selectedTopic == entry.key,
+          onSelected: (_) => _selectTopic(entry.key),
+          selectedColor: const Color(0xFF21483F),
+          labelStyle: TextStyle(color: selectedTopic == entry.key ? Colors.white : muted, fontSize: 12),
+        )).toList()),
         const SizedBox(height: 12),
-        Text(exercise.context, style: const TextStyle(fontSize: 15, height: 1.45)),
-        const SizedBox(height: 16),
-        Text(exercise.question, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        Card(color: panel, child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const Icon(Icons.school_outlined, color: teal),
+              const SizedBox(width: 8),
+              const Text('PROFESOR EN EL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: .8)),
+              const Spacer(),
+              Text('\${viewedTopics.length}/\${topics.length}', style: const TextStyle(color: muted, fontSize: 11)),
+            ]),
+            const SizedBox(height: 10),
+            Text(topic.title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            Text(topic.explanation, style: const TextStyle(height: 1.5)),
+            const SizedBox(height: 12),
+            Container(width: double.infinity, padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: navy, borderRadius: BorderRadius.circular(10)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('CÓMO LEER ESTA SITUACIÓN', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: .8)),
+              const SizedBox(height: 6),
+              Text(topic.practice, style: const TextStyle(height: 1.45)),
+            ])),
+            const SizedBox(height: 10),
+            LinearProgressIndicator(value: viewedTopics.length / topics.length, color: teal, backgroundColor: navy),
+            const SizedBox(height: 5),
+            Text('\${viewedTopics.length} de \${topics.length} temas explorados · progreso guardado en este dispositivo', style: const TextStyle(color: muted, fontSize: 11)),
+          ]),
+        )),
         const SizedBox(height: 10),
-        ...exercise.options.asMap().entries.map((option) {
-          final isCorrect = option.key == exercise.correct;
-          final isSelected = selected == option.key;
-          return Card(
-            color: answered && isCorrect ? const Color(0xFF173C35) : isSelected ? const Color(0xFF3B2D24) : navy,
-            child: ListTile(
-              onTap: answered ? null : () => _answer(option.key),
-              leading: Icon(answered && isCorrect ? Icons.check_circle : isSelected ? Icons.radio_button_checked : Icons.radio_button_off, color: answered && isCorrect ? teal : muted),
-              title: Text(option.value),
-            ),
-          );
-        }),
-        if (answered) ...[
-          const SizedBox(height: 10),
-          Card(color: navy, child: Padding(padding: const EdgeInsets.all(13), child: Text(
-            (selected == exercise.correct ? '¡Correcto! ' : 'No es correcto. ') + exercise.explanation,
-            style: const TextStyle(height: 1.45),
-          ))),
-          const SizedBox(height: 10),
-          FilledButton(onPressed: _next, child: Text(current == exercises.length - 1 ? 'Ver resultado' : 'Siguiente ejercicio')),
-        ],
-      ]))),
-      const _Notice(text: 'Las unidades y situaciones son inventadas. Este laboratorio no ofrece señales, puntos de entrada o salida, recomendaciones ni ejecución de operaciones.'),
-    ]);
+        Card(color: const Color(0xFF332A20), child: const Padding(
+          padding: EdgeInsets.all(13),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.info_outline, color: Color(0xFFE4BD72)),
+            SizedBox(width: 9),
+            Expanded(child: Text('Este laboratorio enseña lectura de gráficos y riesgos con datos sintéticos. No contiene órdenes de compra o venta, señales operativas ni conexión con mercados.', style: TextStyle(height: 1.4))),
+          ]),
+        )),
+      ],
+    );
   }
+
+  Widget _legend(Color color, String label) => Row(mainAxisSize: MainAxisSize.min, children: [
+    Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+    const SizedBox(width: 4),
+    Text(label, style: const TextStyle(color: muted, fontSize: 10)),
+  ]);
+}
+
+class _MarketTopic {
+  const _MarketTopic(this.title, this.explanation, this.practice);
+  final String title, explanation, practice;
+}
+
+class _Candle {
+  const _Candle(this.open, this.high, this.low, this.close);
+  final double open, high, low, close;
+}
+
+class _MarketChartPainter extends CustomPainter {
+  const _MarketChartPainter({required this.offset, required this.topicIndex});
+  final int offset;
+  final int topicIndex;
+
+  List<_Candle> _candles() {
+    const base = <double>[1.080,1.082,1.081,1.084,1.086,1.083,1.085,1.087,1.084,1.082,1.083,1.080,1.079,1.081,1.083,1.082,1.085,1.087,1.086,1.088,1.085,1.083,1.084,1.086,1.089,1.087,1.085,1.082,1.084,1.086,1.083,1.081];
+    return List<_Candle>.generate(32, (i) {
+      final shift = offset == 0 ? 0 : ((offset % 7) - 3) * .00018;
+      final open = base[i] + shift;
+      final close = base[(i + 1) % base.length] + shift + ((offset % 3) - 1) * .00008;
+      final high = (open > close ? open : close) + .0007 + (i % 3) * .00012;
+      final low = (open < close ? open : close) - .0006 - (i % 2) * .00015;
+      return _Candle(open, high, low, close);
+    });
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const left = 8.0, right = 8.0, top = 12.0, bottom = 20.0;
+    final chart = Rect.fromLTWH(left, top, size.width-left-right, size.height-top-bottom);
+    final gridPaint = Paint()..color = const Color(0xFF2B394B)..strokeWidth = 1;
+    const textStyle = TextStyle(color: Color(0xFF8FA0B4), fontSize: 9);
+    for (var i=0;i<5;i++) {
+      final y = chart.top + chart.height*i/4;
+      canvas.drawLine(Offset(chart.left,y), Offset(chart.right,y), gridPaint);
+      final tp = TextPainter(text: TextSpan(text: (1.090-i*.003).toStringAsFixed(3),style:textStyle),textDirection:TextDirection.ltr)..layout();
+      tp.paint(canvas,Offset(chart.right-tp.width-2,y+2));
+    }
+    final candles = _candles();
+    final minV = candles.map((c)=>c.low).reduce((a,b)=>a<b?a:b)-.0005;
+    final maxV = candles.map((c)=>c.high).reduce((a,b)=>a>b?a:b)+.0005;
+    double yFor(double value) => chart.bottom-(value-minV)/(maxV-minV)*chart.height;
+    if (topicIndex == 2 || topicIndex == 3 || topicIndex == 4 || topicIndex == 5) {
+      final zoneY = topicIndex == 2 ? yFor(1.0815) : yFor(1.087);
+      final zone = Rect.fromLTWH(chart.left,zoneY-9,chart.width,18);
+      canvas.drawRect(zone,Paint()..color=const Color(0x33DBB86A));
+      canvas.drawLine(Offset(chart.left,zoneY),Offset(chart.right,zoneY),Paint()..color=const Color(0xFFDBB86A)..strokeWidth=1.2);
+    }
+    final step=chart.width/candles.length;
+    for(var i=0;i<candles.length;i++){
+      final c=candles[i];
+      final x=chart.left+step*(i+.5);
+      final up=c.close>=c.open;
+      final color=up?const Color(0xFF35C99A):const Color(0xFFE46F78);
+      final p=Paint()..color=color..strokeWidth=1.3;
+      canvas.drawLine(Offset(x,yFor(c.high)),Offset(x,yFor(c.low)),p);
+      final y1=yFor(c.open), y2=yFor(c.close);
+      final bodyTop=y1<y2?y1:y2;
+      final bodyBottom=y1>y2?y1:y2;
+      canvas.drawRect(Rect.fromLTRB(x-step*.28,bodyTop,x+step*.28,bodyBottom < bodyTop+1 ? bodyTop+1 : bodyBottom),Paint()..color=color);
+    }
+    final last=candles.last;
+    final lastY=yFor(last.close);
+    canvas.drawLine(Offset(chart.left,lastY),Offset(chart.right,lastY),Paint()..color=const Color(0xFF21C7B7)..strokeWidth=1);
+    final label=TextPainter(text:TextSpan(text:last.close.toStringAsFixed(4),style:const TextStyle(color:Color(0xFF21C7B7),fontSize:10,fontWeight:FontWeight.bold)),textDirection:TextDirection.ltr)..layout();
+    label.paint(canvas,Offset(chart.right-label.width-2,(lastY-13).clamp(chart.top,chart.bottom-12)));
+  }
+
+  @override
+  bool shouldRepaint(covariant _MarketChartPainter oldDelegate) => oldDelegate.offset!=offset || oldDelegate.topicIndex!=topicIndex;
 }
 
 class _LabExercise {
