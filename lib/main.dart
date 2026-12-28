@@ -221,7 +221,7 @@ const glossary = <String, String>{
   'Métrica': 'Medida cuantitativa o cualitativa usada para describir una característica.',
   'Permiso de aplicación': 'Autorización para que una aplicación acceda a funciones o datos del dispositivo.',
   'Falacia de autoridad': 'Aceptar una afirmación solo por quién la expresa, sin evaluar sus pruebas.',
-  'Conflicto de interés': 'Situación en la que un incentivo puede influir en el juicio o recomendación.'
+  'Incentivo económico': 'Beneficio monetario que puede influir en una decisión o recomendación.'
 };
 
 class QuizQuestion {
