@@ -35,6 +35,7 @@ const modules = <Module>[
     Lesson('Protección del consumidor y contratos', 'Reconoce información esencial, derechos y condiciones en servicios financieros.'),
     Lesson('Presupuesto, gastos fijos y variables', 'Distingue compromisos regulares de gastos que cambian y aprende a registrar ambos.'),
     Lesson('Impuestos y registros financieros personales', 'Reconoce por qué conviene conservar registros y consultar reglas tributarias oficiales.'),
+    Lesson('Fondo para imprevistos', 'Distingue gastos previsibles de emergencias.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -50,6 +51,7 @@ const modules = <Module>[
     Lesson('Gobernanza y concentración de poder', 'Analiza quién puede proponer cambios y cómo se distribuye la influencia en una red.'),
     Lesson('Finalidad y reorganizaciones de bloques', 'Comprende cuándo una transacción se considera confirmada y por qué pueden cambiar registros recientes.'),
     Lesson('Privacidad y transparencia en cadenas públicas', 'Distingue la visibilidad de los registros de la identidad de las personas.'),
+    Lesson('Estándares de tokens', 'Comprende qué reglas comunes describen ciertos tokens.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -65,6 +67,7 @@ const modules = <Module>[
     Lesson('Indicadores, métricas y evidencia', 'Diferencia una cifra descriptiva de una prueba suficiente para sostener una conclusión.'),
     Lesson('Datos faltantes y calidad de conjuntos de datos', 'Identifica valores ausentes, sesgos de recopilación y límites de interpretación.'),
     Lesson('Promedios, medianas y valores atípicos', 'Compara medidas estadísticas y observa cómo valores extremos afectan una media.'),
+    Lesson('Frecuencia de muestreo', 'Examina cómo la frecuencia de observación cambia una serie de datos.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -81,6 +84,7 @@ const modules = <Module>[
     Lesson('Permisos de aplicaciones y sesiones', 'Revisa accesos concedidos y comprende cómo cerrar sesiones que ya no necesitas.'),
     Lesson('Fraudes de soporte técnico y suplantación', 'Reconoce contactos falsos que simulan ser personal de ayuda o seguridad.'),
     Lesson('Dispositivos compartidos y redes públicas', 'Identifica precauciones al usar equipos compartidos o conexiones que no controlas.'),
+    Lesson('Garantías y reclamaciones del consumidor', 'Distingue una garantía comercial de una promesa publicitaria.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -95,6 +99,7 @@ const modules = <Module>[
     Lesson('Falacias de autoridad y popularidad', 'Identifica por qué fama, cargo o número de seguidores no sustituyen la evidencia.'),
     Lesson('Incertidumbre, intervalos y límites de las estimaciones', 'Interpreta rangos y reconoce por qué una estimación no es una certeza.'),
     Lesson('Muestras autoseleccionadas y encuestas en línea', 'Analiza por qué las respuestas voluntarias pueden no representar a toda una población.'),
+    Lesson('Tasas base y contexto', 'Interpreta una afirmación considerando la frecuencia general del fenómeno.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -109,10 +114,17 @@ const modules = <Module>[
     Lesson('Caso: detectar un conflicto de interés', 'Examina incentivos, transparencia y evidencia en una recomendación ficticia.'),
     Lesson('Caso: verificar la identidad de una entidad', 'Comprueba la identidad legal y evita confiar en perfiles o contactos suplantados.')
     Lesson('Caso: evaluar una noticia de ciberincidente', 'Separa hechos confirmados, declaraciones y aspectos aún no verificados en una noticia ficticia.'),
+    Lesson('Caso: distinguir gastos previstos e imprevistos', 'Clasifica gastos de un presupuesto ficticio y explica la diferencia.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: distinguir gastos previstos e imprevistos': 'En un hogar ficticio, el pago mensual de electricidad es previsible aunque su importe varíe. Una reparación urgente no anticipada puede ser un imprevisto. Clasificar ambos gastos ayuda a planificar sin confundir variabilidad con emergencia.',
+  'Tasas base y contexto': 'La tasa base es la frecuencia de un fenómeno en una población de referencia. Una afirmación llamativa puede parecer más probable si se ignora esa frecuencia. Antes de concluir, identifica la población, el periodo y la calidad de los datos disponibles.',
+  'Garantías y reclamaciones del consumidor': 'Una garantía comercial establece compromisos sujetos a condiciones, plazos y exclusiones. Una frase publicitaria no sustituye un documento verificable. Los derechos del consumidor dependen del país y del servicio; conviene conservar comprobantes y consultar a la autoridad competente.',
+  'Frecuencia de muestreo': 'La frecuencia de muestreo indica cada cuánto se registra una observación. Una serie diaria puede ocultar cambios ocurridos entre registros. Comparar series con frecuencias distintas exige reconocer esa diferencia; más observaciones no garantizan datos más fiables.',
+  'Estándares de tokens': 'Un estándar de tokens define una interfaz común para que distintas aplicaciones puedan interpretar funciones de un token. Compartir un estándar no implica compartir valor, derechos ni garantías. Dos tokens compatibles pueden tener emisores y riesgos completamente diferentes.',
+  'Fondo para imprevistos': 'Un fondo para imprevistos es una reserva destinada a gastos necesarios que no estaban previstos. No sustituye un presupuesto ni cubre cualquier deseo. Por ejemplo, una reparación urgente puede ser un imprevisto, mientras que una matrícula anunciada es un gasto planificable. La cantidad necesaria depende de las circunstancias del hogar.',
   'Qué es el dinero': 'El dinero es una herramienta social que facilita el intercambio. Suele cumplir tres funciones: medio de pago, unidad para expresar precios y reserva de valor. Su utilidad depende de la confianza, la aceptación y la estabilidad de las instituciones que lo respaldan. No todo objeto valioso funciona bien como dinero.',
   'Activos digitales': 'Un activo digital es un recurso que existe en formato electrónico y puede tener valor económico o derechos asociados. Las criptomonedas son una categoría, pero no todos los activos digitales son criptomonedas. Antes de valorar uno, conviene comprender qué representa, quién lo emite, qué derechos ofrece y qué riesgos técnicos o legales existen.',
   'Bitcoin': 'Bitcoin es un sistema de transferencia de valor entre pares que utiliza una red distribuida y reglas públicas. Su emisión está definida por el protocolo, pero eso no hace que su precio sea estable ni que esté garantizado. La red, el activo y las empresas que ofrecen servicios relacionados son cosas distintas.',
@@ -195,6 +207,11 @@ const lessonDetails = <String, String>{
 };
 
 const glossary = <String, String>{
+  'Fondo para imprevistos': 'Reserva para gastos necesarios no previstos.',
+  'Estándar de token': 'Interfaz común que define funciones de un token.',
+  'Frecuencia de muestreo': 'Intervalo o ritmo con que se registran observaciones.',
+  'Garantía comercial': 'Compromiso sujeto a condiciones y plazos definidos.',
+  'Tasa base': 'Frecuencia de un fenómeno en una población de referencia.',
   'Blockchain': 'Registro digital distribuido donde los bloques se enlazan criptográficamente.',
   'Bitcoin': 'Sistema de dinero digital entre pares descrito en un protocolo público.',
   'Criptografía': 'Técnicas matemáticas para proteger información y verificar autenticidad.',
@@ -269,6 +286,9 @@ class QuizQuestion {
 }
 
 const quizQuestions = <QuizQuestion>[
+  QuizQuestion('¿Cuál es un ejemplo de gasto imprevisto?', ['Una reparación urgente no anticipada', 'Una matrícula anunciada', 'Un alquiler mensual', 'Una factura habitual'], 0, 'Un gasto variable no es necesariamente imprevisto.'),
+  QuizQuestion('¿Qué indica la frecuencia de muestreo?', ['Una garantía de precisión', 'Cada cuánto se registra un dato', 'El valor futuro', 'El tamaño de un token'], 1, 'La frecuencia describe el ritmo de observación.'),
+  QuizQuestion('¿Qué aporta una tasa base?', ['Una certeza individual', 'Una promesa de resultado', 'La frecuencia en una población de referencia', 'Una prueba de causalidad'], 2, 'La tasa base aporta contexto estadístico, no certeza individual.'),
   QuizQuestion('¿Qué describe mejor una blockchain?', [
     'Una base de datos distribuida con registros enlazados',
     'Una garantía de ganancias',
