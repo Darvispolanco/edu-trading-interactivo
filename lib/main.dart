@@ -1013,6 +1013,46 @@ class _ConceptsPageState extends State<ConceptsPage> {
       topicIndex: 12,
       explanation: 'La cercanía temporal no demuestra causalidad. Se necesitan fuentes, contexto, comparación con otros factores y una metodología adecuada para sostener una explicación.',
     ),
+    _PracticeScenario(
+      title: 'Compara series con bases distintas',
+      prompt: 'Dos índices parten de bases diferentes. El índice A pasa de 100 a 110 y el B de 250 a 275. ¿Qué lectura permite compararlos?',
+      options: ['A creció más porque terminó en 110', 'Ambos registraron un aumento del 10 %', 'B creció más porque sus cifras son mayores', 'No se pueden comparar nunca'],
+      correct: 1,
+      topicIndex: 13,
+      explanation: 'Las cifras absolutas usan bases distintas, pero ambos índices aumentaron un 10 % respecto de su propio punto inicial. La comparación requiere porcentajes calculados con la misma lógica y periodos equivalentes.',
+    ),
+    _PracticeScenario(
+      title: 'Distingue correlación de causalidad',
+      prompt: 'En una muestra ficticia, dos series suben durante el mismo mes. No se conoce la metodología ni se han revisado otras variables. ¿Qué conclusión está respaldada?',
+      options: ['Una serie causó la subida de la otra', 'La coincidencia demuestra una relación permanente', 'Se observa asociación temporal, pero la causa no está establecida', 'Las dos series miden lo mismo'],
+      correct: 2,
+      topicIndex: 14,
+      explanation: 'Dos variables pueden moverse juntas por azar, por una tercera variable o por una relación indirecta. Sin diseño y evidencia adecuados, solo puede describirse la asociación observada.',
+    ),
+    _PracticeScenario(
+      title: 'Detecta una muestra sesgada',
+      prompt: 'Un informe recoge respuestas solo de personas que decidieron participar en un foro especializado. ¿Qué limitación debe señalarse?',
+      options: ['La muestra representa automáticamente a toda la población', 'Puede existir sesgo de autoselección', 'El tamaño de la muestra elimina cualquier sesgo', 'Las respuestas son necesariamente falsas'],
+      correct: 1,
+      topicIndex: 15,
+      explanation: 'Quienes participan voluntariamente pueden tener características distintas de quienes no responden. Aumentar el número de respuestas no corrige por sí solo el sesgo de selección.',
+    ),
+    _PracticeScenario(
+      title: 'Evalúa profundidad y cobertura',
+      prompt: 'Dos informes muestran actividad parecida, pero uno cubre una sola plataforma y el otro agrega varias fuentes. ¿Qué dato es esencial antes de compararlos?',
+      options: ['El color de sus gráficos', 'La cobertura, unidad y metodología de cada fuente', 'El título más llamativo', 'Suponer que ambas fuentes representan todo el mercado'],
+      correct: 1,
+      topicIndex: 16,
+      explanation: 'La cobertura y la metodología determinan qué actividad se incluye. Una cifra de una sola fuente no equivale necesariamente al total agregado de varias fuentes.',
+    ),
+    _PracticeScenario(
+      title: 'Resuelve evidencia contradictoria',
+      prompt: 'Dos proveedores publican valores distintos para el mismo periodo y no explican su hora de corte. ¿Cuál es la respuesta más rigurosa?',
+      options: ['Elegir el valor que parece más conveniente', 'Promediarlos sin revisar nada', 'Suspender la conclusión y verificar horarios, unidades y metodología', 'Afirmar que ambos manipulan datos'],
+      correct: 2,
+      topicIndex: 17,
+      explanation: 'La discrepancia puede deberse a horarios, fuentes, unidades o métodos distintos. Antes de concluir, hay que hacer comparables los datos y documentar lo que siga sin resolverse.',
+    ),
   ];
 
   static const topics = <_MarketTopic>[
@@ -1028,7 +1068,11 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Marcos temporales', 'Un gráfico agrupa datos en intervalos determinados. Una estructura visible en una escala puede no aparecer igual en otra porque cada una resume distinta cantidad de observaciones.', 'Anota siempre el intervalo que estás describiendo. Compara periodos equivalentes y evita mezclar una vela diaria con una vela de minutos como si representaran lo mismo.'),
     _MarketTopic('Volumen y procedencia', 'El volumen intenta cuantificar actividad, pero su significado depende del mercado, proveedor, unidad y cobertura. En algunos mercados fragmentados, una fuente no representa toda la actividad.', 'Antes de comparar columnas, identifica qué mide el proveedor, qué periodo cubre y si la unidad se mantiene. Una cifra alta no prueba por sí sola una causa ni una dirección.'),
     _MarketTopic('Diferencial y costes', 'El diferencial es la distancia entre cotizaciones de compra y venta. Pueden añadirse comisiones y otros cargos; su existencia y cálculo dependen del instrumento y del proveedor.', 'Distingue precio de referencia, cotizaciones publicadas y costes declarados. Un ejemplo didáctico no representa tarifas universales ni una condición vigente.'),
-    _MarketTopic('Noticias y atribución causal', 'Los movimientos cercanos a una noticia pueden coincidir en el tiempo, pero la coincidencia no demuestra que esa noticia explique por completo el cambio observado.', 'Registra hora, zona horaria, fuente y otros acontecimientos simultáneos. Separa hechos confirmados, hipótesis y datos que todavía faltan.')
+    _MarketTopic('Comparación normalizada', 'Los valores absolutos pueden ser engañosos cuando dos series parten de bases, unidades o escalas diferentes. Un índice base 100 facilita describir cambios relativos si el método es consistente.', 'Comprueba el punto inicial, el periodo, la unidad y la fórmula. No compares cifras finales sin considerar sus bases.'),
+    _MarketTopic('Correlación y variables externas', 'Dos series pueden variar al mismo tiempo sin que una cause la otra. Una tercera variable, una coincidencia o una selección de datos puede explicar parte de la asociación.', 'Describe primero lo observado y luego identifica qué evidencia haría falta para investigar una posible relación causal.'),
+    _MarketTopic('Muestreo y sesgo de selección', 'Una muestra voluntaria o tomada de un solo grupo puede no representar a la población completa. Más respuestas no garantizan representatividad si el método de selección está sesgado.', 'Pregunta quién pudo participar, quién quedó fuera, cómo se reclutó la muestra y si el método se documentó.'),
+    _MarketTopic('Cobertura y profundidad de datos', 'Una cifra agregada depende de qué fuentes incluye, cómo elimina duplicados y qué unidades suma. Una fuente aislada puede describir solo una parte de la actividad observada.', 'Compara cobertura, periodo, unidad y metodología antes de interpretar diferencias entre informes.'),
+    _MarketTopic('Discrepancias entre proveedores', 'Dos proveedores pueden mostrar cifras distintas por diferencias de horario, redondeo, cobertura, filtros o metodología. Una discrepancia no demuestra por sí sola manipulación.', 'Conserva ambas cifras, identifica sus metadatos y evita promediarlas hasta confirmar que miden lo mismo.')
   ];
 
   @override
