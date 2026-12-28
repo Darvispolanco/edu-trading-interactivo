@@ -111,7 +111,7 @@ class DemoAccount {
       }
       final proceeds = gross - fee;
       nextCash = cash + proceeds;
-      nextBtc = (btc - quantity).clamp(0.0, double.infinity);
+      nextBtc = (btc - quantity).clamp(0.0, double.infinity).toDouble();
       tradePnl = proceeds - (averageEntry * quantity);
       nextAverage = nextBtc <= 1e-10 ? 0 : averageEntry;
     }
