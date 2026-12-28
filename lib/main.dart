@@ -36,6 +36,7 @@ const modules = <Module>[
     Lesson('Presupuesto, gastos fijos y variables', 'Distingue compromisos regulares de gastos que cambian y aprende a registrar ambos.'),
     Lesson('Impuestos y registros financieros personales', 'Reconoce por qué conviene conservar registros y consultar reglas tributarias oficiales.'),
     Lesson('Fondo para imprevistos', 'Distingue gastos previsibles de emergencias.'),
+    Lesson('Interés simple y compuesto', 'Distingue dos formas de calcular intereses.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -52,6 +53,7 @@ const modules = <Module>[
     Lesson('Finalidad y reorganizaciones de bloques', 'Comprende cuándo una transacción se considera confirmada y por qué pueden cambiar registros recientes.'),
     Lesson('Privacidad y transparencia en cadenas públicas', 'Distingue la visibilidad de los registros de la identidad de las personas.'),
     Lesson('Estándares de tokens', 'Comprende qué reglas comunes describen ciertos tokens.'),
+    Lesson('Oferta circulante y oferta total', 'Diferencia dos medidas de cantidad de tokens.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -68,6 +70,7 @@ const modules = <Module>[
     Lesson('Datos faltantes y calidad de conjuntos de datos', 'Identifica valores ausentes, sesgos de recopilación y límites de interpretación.'),
     Lesson('Promedios, medianas y valores atípicos', 'Compara medidas estadísticas y observa cómo valores extremos afectan una media.'),
     Lesson('Frecuencia de muestreo', 'Examina cómo la frecuencia de observación cambia una serie de datos.'),
+    Lesson('Porcentajes y puntos porcentuales', 'Distingue cambios relativos de diferencias entre porcentajes.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -85,6 +88,7 @@ const modules = <Module>[
     Lesson('Fraudes de soporte técnico y suplantación', 'Reconoce contactos falsos que simulan ser personal de ayuda o seguridad.'),
     Lesson('Dispositivos compartidos y redes públicas', 'Identifica precauciones al usar equipos compartidos o conexiones que no controlas.'),
     Lesson('Garantías y reclamaciones del consumidor', 'Distingue una garantía comercial de una promesa publicitaria.'),
+    Lesson('Lectura de comisiones y costos', 'Identifica costos explícitos e implícitos en documentos.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -100,6 +104,7 @@ const modules = <Module>[
     Lesson('Incertidumbre, intervalos y límites de las estimaciones', 'Interpreta rangos y reconoce por qué una estimación no es una certeza.'),
     Lesson('Muestras autoseleccionadas y encuestas en línea', 'Analiza por qué las respuestas voluntarias pueden no representar a toda una población.'),
     Lesson('Tasas base y contexto', 'Interpreta una afirmación considerando la frecuencia general del fenómeno.'),
+    Lesson('Gráficos con ejes truncados', 'Reconoce cómo la escala influye en la interpretación visual.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -115,10 +120,17 @@ const modules = <Module>[
     Lesson('Caso: verificar la identidad de una entidad', 'Comprueba la identidad legal y evita confiar en perfiles o contactos suplantados.'),
     Lesson('Caso: evaluar una noticia de ciberincidente', 'Separa hechos confirmados, declaraciones y aspectos aún no verificados en una noticia ficticia.'),
     Lesson('Caso: distinguir gastos previstos e imprevistos', 'Clasifica gastos de un presupuesto ficticio y explica la diferencia.'),
+    Lesson('Caso: comparar porcentajes en un informe', 'Interpreta un cambio porcentual en un informe ficticio.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: comparar porcentajes en un informe': 'Un informe ficticio muestra que una proporción pasó del 40 % al 50 %. La diferencia es de 10 puntos porcentuales y el aumento relativo es del 25 %. Verifica también que ambas cifras usen la misma población y metodología.',
+  'Gráficos con ejes truncados': 'Un eje vertical que comienza cerca de los datos puede exagerar visualmente diferencias pequeñas. Revisa unidades, escala y valores originales. Un eje truncado no implica necesariamente engaño, pero debe estar claramente indicado.',
+  'Lectura de comisiones y costos': 'Una tarifa anunciada puede no incluir todos los costos. Revisa cargos periódicos, condiciones y ejemplos completos. Una comparación útil emplea el mismo periodo y los mismos supuestos.',
+  'Porcentajes y puntos porcentuales': 'Si una proporción pasa del 20 % al 25 %, aumenta 5 puntos porcentuales. El cambio relativo es del 25 % respecto al valor inicial. Indicar la base evita confundir ambas medidas.',
+  'Oferta circulante y oferta total': 'La oferta circulante estima las unidades disponibles para circular. La oferta total incluye unidades emitidas que pueden no estar disponibles. Las definiciones varían entre fuentes; compara sus metodologías antes de interpretar cifras.',
+  'Interés simple y compuesto': 'En el interés simple, el cálculo usa el capital inicial. En el compuesto, los intereses acumulados también pueden generar intereses. Por ejemplo, con 100 unidades al 10 % anual, dos años producen 120 con interés simple y 121 con compuesto anual, sin comisiones.',
   'Caso: distinguir gastos previstos e imprevistos': 'En un hogar ficticio, el pago mensual de electricidad es previsible aunque su importe varíe. Una reparación urgente no anticipada puede ser un imprevisto. Clasificar ambos gastos ayuda a planificar sin confundir variabilidad con emergencia.',
   'Tasas base y contexto': 'La tasa base es la frecuencia de un fenómeno en una población de referencia. Una afirmación llamativa puede parecer más probable si se ignora esa frecuencia. Antes de concluir, identifica la población, el periodo y la calidad de los datos disponibles.',
   'Garantías y reclamaciones del consumidor': 'Una garantía comercial establece compromisos sujetos a condiciones, plazos y exclusiones. Una frase publicitaria no sustituye un documento verificable. Los derechos del consumidor dependen del país y del servicio; conviene conservar comprobantes y consultar a la autoridad competente.',
@@ -207,6 +219,10 @@ const lessonDetails = <String, String>{
 };
 
 const glossary = <String, String>{
+  'Interés compuesto': 'Interés que puede calcularse también sobre intereses acumulados.',
+  'Oferta circulante': 'Estimación de unidades disponibles para circular.',
+  'Punto porcentual': 'Unidad de diferencia entre dos porcentajes.',
+  'Eje truncado': 'Eje cuya escala omite parte del intervalo desde cero.',
   'Fondo para imprevistos': 'Reserva para gastos necesarios no previstos.',
   'Estándar de token': 'Interfaz común que define funciones de un token.',
   'Frecuencia de muestreo': 'Intervalo o ritmo con que se registran observaciones.',
@@ -286,9 +302,6 @@ class QuizQuestion {
 }
 
 const quizQuestions = <QuizQuestion>[
-  QuizQuestion('¿Cuál es un ejemplo de gasto imprevisto?', ['Una reparación urgente no anticipada', 'Una matrícula anunciada', 'Un alquiler mensual', 'Una factura habitual'], 0, 'Un gasto variable no es necesariamente imprevisto.'),
-  QuizQuestion('¿Qué indica la frecuencia de muestreo?', ['Una garantía de precisión', 'Cada cuánto se registra un dato', 'El valor futuro', 'El tamaño de un token'], 1, 'La frecuencia describe el ritmo de observación.'),
-  QuizQuestion('¿Qué aporta una tasa base?', ['Una certeza individual', 'Una promesa de resultado', 'La frecuencia en una población de referencia', 'Una prueba de causalidad'], 2, 'La tasa base aporta contexto estadístico, no certeza individual.'),
   QuizQuestion('¿Qué describe mejor una blockchain?', [
     'Una base de datos distribuida con registros enlazados',
     'Una garantía de ganancias',
@@ -506,6 +519,12 @@ const quizQuestions = <QuizQuestion>[
     'Separar hechos confirmados de declaraciones y aspectos no verificados',
     'Confiar solo en capturas sin fecha',
   ], 2, 'Una evaluación cuidadosa distingue evidencia, declaraciones e incertidumbre y consulta fuentes atribuibles.')
+  QuizQuestion('¿Cuál es un ejemplo de gasto imprevisto?', ['Una reparación urgente no anticipada', 'Una matrícula anunciada', 'Un alquiler mensual', 'Una factura habitual'], 0, 'Un gasto variable no es necesariamente imprevisto.'),
+  QuizQuestion('¿Qué indica la frecuencia de muestreo?', ['Una garantía de precisión', 'Cada cuánto se registra un dato', 'El valor futuro', 'El tamaño de un token'], 1, 'La frecuencia describe el ritmo de observación.'),
+  QuizQuestion('¿Qué aporta una tasa base?', ['Una certeza individual', 'Una promesa de resultado', 'La frecuencia en una población de referencia', 'Una prueba de causalidad'], 2, 'La tasa base aporta contexto estadístico, no certeza individual.'),
+  QuizQuestion('¿Cuánto son 100 unidades al 10 % anual compuesto durante dos años?', ['110', '120', '121', '200'], 2, 'El segundo año se calcula sobre 110: 110 por 1,10 da 121.'),
+  QuizQuestion('¿Cuántos puntos porcentuales hay entre 20 % y 25 %?', ['5', '25', '20', '45'], 0, 'La diferencia entre los porcentajes es de 5 puntos porcentuales.'),
+  QuizQuestion('¿Qué conviene revisar en un gráfico con eje truncado?', ['Solo el color', 'La escala, las unidades y los valores', 'El número de seguidores', 'Únicamente el título'], 1, 'La escala puede modificar la impresión visual de las diferencias.'),
 ];
 
 class EduTradingApp extends StatelessWidget {
