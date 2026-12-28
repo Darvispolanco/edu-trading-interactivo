@@ -909,6 +909,54 @@ class _ConceptsPageState extends State<ConceptsPage> {
   Timer? _timer;
   final Set<int> viewedTopics = {};
   bool loading = true;
+  int practiceScenarioIndex = 0;
+  int? practiceAnswer;
+  bool practiceAnswered = false;
+  int practiceScore = 0;
+  int practiceCompleted = 0;
+
+  static const practiceScenarios = <_PracticeScenario>[
+    _PracticeScenario(
+      title: 'Lee el rango de una vela',
+      prompt: 'En una vela, ¿qué datos permiten conocer el recorrido completo observado durante ese intervalo?',
+      options: ['Apertura y cierre', 'Máximo y mínimo', 'Solo el precio de cierre', 'El color del cuerpo'],
+      correct: 1,
+      topicIndex: 0,
+      explanation: 'El máximo y el mínimo delimitan los extremos observados. La apertura y el cierre describen dónde comenzó y terminó el intervalo.',
+    ),
+    _PracticeScenario(
+      title: 'Compara máximos y mínimos',
+      prompt: 'En varios segmentos consecutivos, los máximos y mínimos se desplazan gradualmente hacia arriba. ¿Qué descripción histórica encaja mejor?',
+      options: ['Tendencia ascendente', 'Movimiento lateral', 'Ausencia de variación', 'Datos necesariamente manipulados'],
+      correct: 0,
+      topicIndex: 1,
+      explanation: 'Una secuencia de máximos y mínimos crecientes puede describirse como tendencia ascendente. Es una descripción del tramo observado, no una predicción.',
+    ),
+    _PracticeScenario(
+      title: 'Reconoce un rango',
+      prompt: 'Durante muchos intervalos, los valores oscilan dentro de una franja parecida sin progresar claramente en una dirección. ¿Cómo se describe?',
+      options: ['Tendencia definida', 'Movimiento lateral o consolidación', 'Ruptura confirmada', 'Dato de cierre ausente'],
+      correct: 1,
+      topicIndex: 5,
+      explanation: 'Cuando los valores permanecen dentro de un rango relativamente acotado, se describe como movimiento lateral o consolidación. La escala y el periodo pueden cambiar esa lectura.',
+    ),
+    _PracticeScenario(
+      title: 'Distingue una ruptura falsa',
+      prompt: 'Una observación supera brevemente un rango y las siguientes vuelven a quedar dentro. ¿Qué interpretación prudente corresponde?',
+      options: ['El cambio quedó garantizado', 'Ruptura falsa posible; falta contexto', 'La serie dejó de tener volatilidad', 'El rango nunca existió'],
+      correct: 1,
+      topicIndex: 4,
+      explanation: 'Un movimiento breve fuera del rango que revierte puede ser una falsa ruptura. Hay que revisar más observaciones y la calidad de los datos; no existe confirmación infalible.',
+    ),
+    _PracticeScenario(
+      title: 'Detecta datos incompletos',
+      prompt: 'Una serie tiene intervalos ausentes justo durante un movimiento brusco. ¿Qué debes concluir primero?',
+      options: ['Que el precio no cambió', 'Que la tendencia es segura', 'Que la interpretación tiene una limitación importante', 'Que los datos ausentes pueden ignorarse'],
+      correct: 2,
+      topicIndex: 6,
+      explanation: 'Los intervalos ausentes pueden ocultar parte del movimiento y distorsionar medidas de variación. Antes de interpretar, hay que identificar la ausencia y su posible efecto.',
+    ),
+  ];
 
   static const topics = <_MarketTopic>[
     _MarketTopic('Velas japonesas', 'Una vela resume cuatro datos de un intervalo: apertura, máximo, mínimo y cierre. El cuerpo muestra la diferencia entre apertura y cierre; las mechas muestran extremos observados. Una vela aislada no explica todo el contexto.', 'Lee primero la escala, el intervalo y los cuatro valores. No confundas una vela grande con una garantía de continuidad.'),
@@ -974,6 +1022,7 @@ class _ConceptsPageState extends State<ConceptsPage> {
   Widget build(BuildContext context) {
     if (loading) return const Center(child: CircularProgressIndicator(color: teal));
     final topic = topics[selectedTopic];
+    final scenario = practiceScenarios[practiceScenarioIndex];
     return ListView(
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 28),
       children: [
@@ -1061,6 +1110,102 @@ class _ConceptsPageState extends State<ConceptsPage> {
             Text('\${viewedTopics.length} de \${topics.length} temas explorados · progreso guardado en este dispositivo', style: const TextStyle(color: muted, fontSize: 11)),
           ]),
         )),
+        const SizedBox(height: 14),
+        Card(
+          color: panel,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                const Icon(Icons.psychology_alt_outlined, color: teal),
+                const SizedBox(width: 8),
+                const Expanded(child: Text('PRÁCTICA GUIADA', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: .9))),
+                Text('${practiceCompleted}/${practiceScenarios.length}', style: const TextStyle(color: muted, fontSize: 11)),
+              ]),
+              const SizedBox(height: 8),
+              const Text('Observa el gráfico, interpreta los datos y comprueba tu razonamiento.', style: TextStyle(color: muted)),
+              const SizedBox(height: 12),
+              Text('EJERCICIO ${practiceScenarioIndex + 1} · ${scenario.title.toUpperCase()}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+              const SizedBox(height: 8),
+              Text(scenario.prompt, style: const TextStyle(fontSize: 16, height: 1.4)),
+              const SizedBox(height: 10),
+              ...scenario.options.asMap().entries.map((entry) {
+                final isSelected = practiceAnswer == entry.key;
+                final isCorrect = scenario.correct == entry.key;
+                final showResult = practiceAnswered;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 7),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      alignment: Alignment.centerLeft,
+                      minimumSize: const Size.fromHeight(46),
+                      side: BorderSide(color: showResult && isCorrect ? teal : isSelected ? const Color(0xFFE4BD72) : const Color(0xFF39485C)),
+                      backgroundColor: showResult && isCorrect ? const Color(0x2633C78A) : Colors.transparent,
+                    ),
+                    onPressed: practiceAnswered ? null : () {
+                      setState(() {
+                        practiceAnswer = entry.key;
+                        practiceAnswered = true;
+                        practiceCompleted++;
+                        if (entry.key == scenario.correct) practiceScore++;
+                      });
+                    },
+                    child: Row(children: [
+                      Expanded(child: Text(entry.value, style: TextStyle(color: showResult && isCorrect ? teal : null))),
+                      if (showResult && isCorrect) const Icon(Icons.check_circle, color: teal, size: 18),
+                      if (showResult && isSelected && !isCorrect) const Icon(Icons.info_outline, color: Color(0xFFE4BD72), size: 18),
+                    ]),
+                  ),
+                );
+              }),
+              if (practiceAnswered) ...[
+                const SizedBox(height: 6),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: navy, borderRadius: BorderRadius.circular(10)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(practiceAnswer == scenario.correct ? 'INTERPRETACIÓN CORRECTA' : 'REVISEMOS EL RAZONAMIENTO', style: const TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 11)),
+                    const SizedBox(height: 5),
+                    Text(scenario.explanation, style: const TextStyle(height: 1.45)),
+                  ]),
+                ),
+                const SizedBox(height: 10),
+                Row(children: [
+                  Expanded(child: OutlinedButton(
+                    onPressed: () => setState(() { practiceAnswer = null; practiceAnswered = false; }),
+                    child: const Text('Intentar de nuevo'),
+                  )),
+                  const SizedBox(width: 8),
+                  Expanded(child: FilledButton(
+                    onPressed: () => setState(() {
+                      practiceScenarioIndex = (practiceScenarioIndex + 1) % practiceScenarios.length;
+                      selectedTopic = practiceScenarios[practiceScenarioIndex].topicIndex;
+                      candleOffset += 3;
+                      practiceAnswer = null;
+                      practiceAnswered = false;
+                    }),
+                    child: Text(practiceScenarioIndex == practiceScenarios.length - 1 ? 'Repetir práctica' : 'Siguiente caso'),
+                  )),
+                ]),
+              ],
+              const SizedBox(height: 8),
+              Text('Resultado de esta sesión: $practiceScore aciertos de $practiceCompleted ejercicios respondidos.', style: const TextStyle(color: muted, fontSize: 11)),
+              TextButton(
+                onPressed: () => setState(() {
+                  practiceScenarioIndex = 0;
+                  practiceAnswer = null;
+                  practiceAnswered = false;
+                  practiceScore = 0;
+                  practiceCompleted = 0;
+                  selectedTopic = practiceScenarios.first.topicIndex;
+                  candleOffset = 0;
+                }),
+                child: const Text('Reiniciar práctica'),
+              ),
+            ]),
+          ),
+        ),
         const SizedBox(height: 10),
         Card(color: const Color(0xFF332A20), child: const Padding(
           padding: EdgeInsets.all(13),
@@ -1084,6 +1229,23 @@ class _ConceptsPageState extends State<ConceptsPage> {
 class _MarketTopic {
   const _MarketTopic(this.title, this.explanation, this.practice);
   final String title, explanation, practice;
+}
+
+class _PracticeScenario {
+  const _PracticeScenario({
+    required this.title,
+    required this.prompt,
+    required this.options,
+    required this.correct,
+    required this.topicIndex,
+    required this.explanation,
+  });
+  final String title;
+  final String prompt;
+  final List<String> options;
+  final int correct;
+  final int topicIndex;
+  final String explanation;
 }
 
 class _Candle {
