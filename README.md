@@ -33,6 +33,6 @@ flutter run
 7. Guía para evaluar plataformas: autorización local, seguridad de cuenta, custodia, retiros, transparencia y reseñas de Google Play.
 
 ## Estado
-La aplicación contiene navegación, seis módulos y 36 lecciones con explicaciones ampliadas, diccionario, laboratorio conceptual con datos ficticios, evaluación de quince preguntas y seguimiento local del progreso. El contenido aborda presupuesto y ahorro, blockchain, calidad de datos, riesgos de contraparte, prevención de fraudes y pensamiento crítico, inflación, gobernanza, diferencial de cotizaciones, ingeniería social y conflictos de interés. La narración accesible podrá incorporarse en una etapa posterior.
+La aplicación contiene navegación, seis módulos y 42 lecciones con explicaciones ampliadas, diccionario, laboratorio conceptual con datos ficticios, evaluación de dieciocho preguntas y seguimiento local del progreso. El contenido aborda presupuesto y ahorro, blockchain, calidad de datos, riesgos de contraparte, prevención de fraudes y pensamiento crítico, inflación, gobernanza, diferencial de cotizaciones, ingeniería social y conflictos de interés, flujo de caja, mecanismos de consenso, calidad de datos, privacidad digital y pensamiento probabilístico. La narración accesible podrá incorporarse en una etapa posterior.
 
 **Aviso:** no es una plataforma de inversión ni de operaciones financieras. Los ejemplos no representan precios actuales ni predicen resultados.
