@@ -1057,7 +1057,6 @@ class _ConceptsPageState extends State<ConceptsPage> {
       topicIndex: 16,
       explanation: 'La discrepancia puede deberse a horarios, fuentes, unidades o métodos distintos. Antes de concluir, hay que hacer comparables los datos y documentar lo que siga sin resolverse.',
     ),
-,
     _PracticeScenario(
       title: 'Normaliza marcas de tiempo',
       prompt: 'Dos registros muestran las 09:00, pero uno está en UTC y otro en hora local UTC−5. ¿Qué debes hacer antes de unir las series?',
