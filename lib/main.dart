@@ -30,6 +30,7 @@ const modules = <Module>[
     Lesson('Inflación y poder adquisitivo', 'Cómo cambia la capacidad de compra del dinero con el tiempo.'),
     Lesson('Flujo de caja personal', 'Diferencia entre ingresos, gastos y disponibilidad de dinero.'),
     Lesson('Costo de oportunidad', 'Comprende qué se deja de lado al elegir entre alternativas.'),
+    Lesson('Objetivos financieros y planificación', 'Cómo definir metas realistas, plazos y prioridades.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -40,6 +41,7 @@ const modules = <Module>[
     Lesson('Gobernanza y actualizaciones', 'Cómo se proponen, revisan y adoptan cambios en un protocolo.'),
     Lesson('Prueba de trabajo y participación', 'Dos familias de mecanismos de consenso y sus compromisos.'),
     Lesson('Contratos inteligentes y auditorías', 'Qué revisa una auditoría de código y cuáles son sus límites.'),
+    Lesson('Oráculos y datos externos', 'Cómo una blockchain recibe información que ocurre fuera de la red.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -50,6 +52,7 @@ const modules = <Module>[
     Lesson('Diferencial entre precios', 'Qué significa que existan cotizaciones distintas y cuáles son sus límites.'),
     Lesson('Datos manipulados o incompletos', 'Cómo detectar anomalías y límites en conjuntos de datos.'),
     Lesson('Liquidez y profundidad', 'Diferencia entre facilidad de intercambio y volumen disponible en un registro.'),
+    Lesson('Deslizamiento y calidad de ejecución', 'Por qué una cotización observada puede diferir de un resultado registrado.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -61,6 +64,7 @@ const modules = <Module>[
     Lesson('Ingeniería social', 'Cómo los engaños manipulan la confianza y la urgencia.'),
     Lesson('Privacidad y huella digital', 'Qué información puede quedar expuesta en servicios y redes públicas.'),
     Lesson('Autenticación multifactor', 'Capas adicionales de protección y sus limitaciones.'),
+    Lesson('Seguridad de dispositivos', 'Actualizaciones, permisos y protección de equipos personales.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -70,6 +74,7 @@ const modules = <Module>[
     Lesson('Conflictos de interés', 'Cómo identificar incentivos que pueden sesgar una recomendación.'),
     Lesson('Pensamiento probabilístico', 'Cómo interpretar tasas, muestras pequeñas y márgenes de error.'),
     Lesson('Sesgo de confirmación y supervivencia', 'Cómo las muestras visibles pueden distorsionar una conclusión.'),
+    Lesson('Correlación y causalidad', 'Por qué dos variables relacionadas no demuestran una causa.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -79,6 +84,7 @@ const modules = <Module>[
     Lesson('Caso: verificar una fuente', 'Distingue una fuente primaria de una publicación que solo la repite.'),
     Lesson('Caso: analizar una interrupción', 'Evalúa causas, impacto, evidencia y límites de un informe técnico.'),
     Lesson('Caso: evaluar una auditoría', 'Distingue el alcance de una revisión técnica de una garantía absoluta.'),
+    Lesson('Caso: comparar dos informes', 'Compara metodología, fecha, evidencia y limitaciones sin asumir conclusiones.'),
   ]),
 ];
 
@@ -131,8 +137,13 @@ const lessonDetails = <String, String>{
   'Liquidez y profundidad': 'La liquidez describe la facilidad con la que puede realizarse un intercambio sin alterar mucho el precio; la profundidad describe las cantidades disponibles a distintos niveles de cotización en un mercado concreto. Son conceptos relacionados, pero no idénticos. Las cifras pueden cambiar rápidamente y variar entre plataformas. Una captura aislada no demuestra que exista liquidez estable ni que un servicio sea confiable.',
   'Autenticación multifactor': 'La autenticación multifactor combina dos o más factores de verificación, por ejemplo algo que sabes, algo que tienes o una característica biométrica. Añade una capa de protección frente al robo de contraseñas, pero no elimina el phishing, la suplantación ni el riesgo de perder acceso al dispositivo. Activa métodos ofrecidos por servicios legítimos, protege los códigos de recuperación y nunca los compartas con terceros.',
   'Sesgo de confirmación y supervivencia': 'El sesgo de confirmación aparece cuando damos más atención a la información que respalda una creencia y descartamos la que la contradice. El sesgo de supervivencia ocurre cuando analizamos solo los casos visibles que tuvieron éxito y olvidamos los que desaparecieron o fracasaron. Para reducirlos, busca evidencia contraria, define qué casos faltan y pregunta si la muestra representa el conjunto completo.',
-  'Caso: evaluar una auditoría': 'Un informe ficticio afirma que un programa fue auditado. Revisa la identidad del auditor, la fecha, la versión exacta del código, el alcance, los hallazgos y si fueron corregidos. Distingue entre una revisión limitada y una evaluación integral. Si el código cambió después, el informe puede no cubrir la versión actual. La conclusión correcta debe ajustarse a lo que el documento demuestra, no a lo que su título sugiere.'
-};
+  'Caso: evaluar una auditoría': 'Un informe ficticio afirma que un programa fue auditado. Revisa la identidad del auditor, la fecha, la versión exacta del código, el alcance, los hallazgos y si fueron corregidos. Distingue entre una revisión limitada y una evaluación integral. Si el código cambió después, el informe puede no cubrir la versión actual. La conclusión correcta debe ajustarse a lo que el documento demuestra, no a lo que su título sugiere.',
+  'Objetivos financieros y planificación': 'Una meta financiera describe algo que se desea conseguir con recursos y un plazo definidos. Para planificarla, identifica su propósito, estima los recursos necesarios, considera gastos esenciales y revisa el avance periódicamente. Las metas deben adaptarse a circunstancias cambiantes y no justificar endeudarse sin comprender las obligaciones. Planificar ayuda a organizar prioridades; no garantiza que todos los resultados ocurran.',
+  'Oráculos y datos externos': 'Un oráculo es un mecanismo que comunica a un contrato inteligente información procedente de fuera de la blockchain, como datos meteorológicos o referencias de eventos. La red puede verificar que recibió un dato, pero no necesariamente que ese dato externo sea verdadero. Importan la fuente, el método de recopilación, la disponibilidad y los incentivos de quienes lo proporcionan. Un oráculo introduce supuestos y riesgos adicionales.',
+  'Deslizamiento y calidad de ejecución': 'El deslizamiento describe la diferencia entre una cotización observada y el valor final registrado en una operación, cuando las condiciones cambian durante el proceso. Puede relacionarse con liquidez, tamaño, volatilidad, latencia y reglas del servicio. Es un concepto descriptivo para entender por qué las cifras no siempre coinciden; no constituye una instrucción para realizar operaciones.',
+  'Seguridad de dispositivos': 'La seguridad de un dispositivo depende de mantener el sistema y las aplicaciones actualizados, revisar permisos, usar bloqueo de pantalla y descargar software desde fuentes legítimas. Evita instalar archivos desconocidos o conceder accesos que no tengan una razón clara. Las copias de seguridad deben protegerse y probarse. Ninguna medida aislada elimina todos los riesgos, pero varias capas reducen la exposición.',
+  'Correlación y causalidad': 'La correlación describe una relación estadística entre variables, pero no demuestra que una cause la otra. La asociación puede deberse al azar, a una tercera variable o a la forma en que se recopilaron los datos. Para evaluar causalidad se necesita un diseño adecuado, hipótesis explícitas y controles que reduzcan explicaciones alternativas. Una gráfica con dos líneas parecidas no basta para establecer una causa.',
+  'Caso: comparar dos informes': 'Dos informes ficticios describen el mismo incidente con conclusiones diferentes. Compara quién los elaboró, cuándo se publicaron, qué datos utilizaron, cómo definieron el alcance y qué limitaciones reconocen. Busca documentos originales y distingue hechos observados de interpretaciones. Si la evidencia no permite resolver una discrepancia, indícala como incertidumbre en vez de elegir el informe más convincente por su presentación.'
 };
 
 const glossary = <String, String>{
@@ -162,13 +173,19 @@ const glossary = <String, String>{
   'Prueba de participación': 'Mecanismo de consenso que vincula la validación a recursos comprometidos según reglas.',
   'Huella digital': 'Rastro de información que dejan las actividades en servicios digitales.',
   'Muestra': 'Subconjunto de datos usado para estudiar una población.',
-  'Metadatos': 'Información que describe otros datos, como fecha, origen o formato.',,
+  'Metadatos': 'Información que describe otros datos, como fecha, origen o formato.',
   'Costo de oportunidad': 'Valor de la mejor alternativa a la que se renuncia al elegir.',
   'Auditoría de código': 'Revisión técnica de un programa para identificar errores y vulnerabilidades.',
   'Profundidad de mercado': 'Cantidad disponible en diferentes niveles de cotización según una fuente.',
   'Autenticación multifactor': 'Verificación de identidad mediante dos o más factores distintos.',
   'Sesgo de confirmación': 'Tendencia a favorecer información que respalda una creencia previa.',
-  'Sesgo de supervivencia': 'Error de analizar solo los casos visibles e ignorar los que no aparecen.'
+  'Sesgo de supervivencia': 'Error de analizar solo los casos visibles e ignorar los que no aparecen.',
+  'Oráculo': 'Mecanismo que transmite datos externos a una blockchain o contrato inteligente.',
+  'Deslizamiento': 'Diferencia entre una cotización observada y el resultado finalmente registrado.',
+  'Correlación': 'Medida de asociación entre variables que no demuestra causalidad.',
+  'Causalidad': 'Relación en la que un cambio produce un efecto bajo condiciones definidas.',
+  'Meta financiera': 'Objetivo relacionado con recursos económicos, prioridades y un plazo.',
+  'Actualización de seguridad': 'Cambio de software que corrige fallos o reduce vulnerabilidades.'
 };
 
 class QuizQuestion {
@@ -306,7 +323,25 @@ const quizQuestions = <QuizQuestion>[
     'Buscar evidencia que pueda contradecir la hipótesis',
     'Ignorar las fuentes originales',
     'Elegir la publicación más popular',
-  ], 1, 'Contrastar evidencia contraria ayuda a evitar que una creencia previa determine la conclusión.')
+  ], 1, 'Contrastar evidencia contraria ayuda a evitar que una creencia previa determine la conclusión.'),
+  QuizQuestion('¿Qué demuestra una correlación entre dos variables?', [
+    'Que una variable siempre causa la otra',
+    'Que no existe incertidumbre',
+    'Que existe una asociación, pero no necesariamente causalidad',
+    'Que los datos son necesariamente falsos',
+  ], 2, 'La correlación describe asociación. Para sostener causalidad se necesita evidencia y un diseño apropiado.'),
+  QuizQuestion('¿Qué función cumple un oráculo en una blockchain?', [
+    'Garantizar que todo dato externo sea verdadero',
+    'Comunicar datos externos a un contrato inteligente',
+    'Eliminar los riesgos del software',
+    'Reemplazar todos los nodos',
+  ], 1, 'Un oráculo comunica información externa, pero la calidad y veracidad de esa fuente siguen siendo cuestiones importantes.'),
+  QuizQuestion('¿Qué debe compararse al revisar dos informes técnicos?', [
+    'Solo el diseño de sus portadas',
+    'Cuál tiene más seguidores',
+    'Metodología, fecha, evidencia y limitaciones',
+    'Cuál presenta la conclusión más segura',
+  ], 2, 'La metodología, la fecha, la evidencia y las limitaciones permiten valorar el alcance real de cada informe.')
 ];
 
 class EduTradingApp extends StatelessWidget {
