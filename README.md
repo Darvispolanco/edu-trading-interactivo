@@ -74,3 +74,5 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Ampliación avanzada del laboratorio:** se añadieron cinco temas y cinco escenarios multivariable no repetidos: comparación normalizada de series con bases distintas, correlación frente a causalidad, sesgo de autoselección, cobertura y profundidad de datos, y discrepancias entre proveedores. Los casos incluyen información incompleta o contradictoria y enseñan cuándo suspender una conclusión y pedir metadatos antes de interpretar. Total del laboratorio: 17 temas y 15 escenarios guiados.
+
+**Ayuda contextual con bombilla:** cada tema del profesor y cada escenario de práctica incorpora un icono de ayuda. En los temas explica qué se observa y cómo analizarlo; en los ejercicios ofrece una pista basada en el tema relacionado sin revelar la respuesta. La ayuda se abre bajo demanda, no interrumpe el simulador y funciona con datos sintéticos.
