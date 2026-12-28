@@ -261,7 +261,7 @@ class _ConceptsPageState extends State<ConceptsPage> {
         const Text('SERIE DIDÁCTICA · VALORES INVENTADOS', style: TextStyle(color: teal, fontWeight: FontWeight.bold)),
         const SizedBox(height: 14),
         SizedBox(height: 140, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: shown.asMap().entries.map((item) {
-          final height = ((item.value - 49000) / 1800).clamp(.08, 1.0) * 110;
+          final height = ((item.value - 49000) / 1800).clamp(.08, 1.0).toDouble() * 110.0;
           final previous = item.key == 0 ? item.value : shown[item.key - 1];
           return Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
             Container(height: height, decoration: BoxDecoration(color: item.value >= previous ? teal : const Color(0xFFFF9B81), borderRadius: BorderRadius.circular(4))),
