@@ -663,7 +663,7 @@ class _QuizPageState extends State<QuizPage> {
   @override
   Widget build(BuildContext context) {
     if (finished) {
-      final passed = score >= 4;
+      final passed = score >= (quizQuestions.length * 0.7).ceil();
       return Scaffold(
         appBar: AppBar(title: const Text('Resultado de evaluación')),
         body: Center(child: Padding(
