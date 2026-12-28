@@ -345,6 +345,15 @@ class SafetyPage extends StatelessWidget {
     ('Préstamos y apalancamiento', 'Pedir dinero prestado para exponerse a activos volátiles puede amplificar las pérdidas.'),
     ('Información falsa', 'Contrasta las afirmaciones con fuentes independientes y revisa fechas, autores y evidencias.'),
   ];
+  static const platformChecks = [
+    ('Autorización y país', 'Comprueba en fuentes oficiales si la entidad está autorizada para ofrecer ese servicio en Nicaragua. Una licencia de otro país no significa automáticamente que pueda operar legalmente en todos los lugares.'),
+    ('Protección de la cuenta', 'Revisa si ofrece autenticación multifactor, alertas de acceso, controles de sesión y procedimientos claros para recuperar una cuenta.'),
+    ('Custodia y fondos', 'Investiga quién custodia los activos, cómo se protegen y qué riesgos existen si la empresa suspende operaciones o sufre un incidente.'),
+    ('Comisiones y retiros', 'Lee las tarifas completas, límites, plazos, condiciones de retiro y posibles cargos adicionales antes de confiar en una publicidad.'),
+    ('Transparencia y soporte', 'Busca identidad legal verificable, dirección, canales de soporte y explicaciones claras de sus condiciones y riesgos.'),
+    ('Google Play y opiniones', 'Revisa el nombre del desarrollador, la fecha de actualización, permisos solicitados y reseñas recientes. Lee también las críticas: una nota alta o muchas descargas no demuestran que una app sea segura.'),
+  ];
+
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(18), children: [
     const Text('SEGURIDAD DIGITAL', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
@@ -357,6 +366,26 @@ class SafetyPage extends StatelessWidget {
       title: Text(item.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
       subtitle: Text(item.$2),
     ))),
+    const SizedBox(height: 18),
+    const Text('CÓMO EVALUAR UNA PLATAFORMA', style: TextStyle(color: teal, letterSpacing: 1.5, fontWeight: FontWeight.bold)),
+    const SizedBox(height: 6),
+    const Text('No existe una aplicación universalmente más segura. La disponibilidad, regulación y protección cambian según el país y pueden cambiar con el tiempo.', style: TextStyle(color: muted)),
+    Card(
+      color: const Color(0xFF302A1C),
+      child: const Padding(
+        padding: EdgeInsets.all(14),
+        child: Text('No confundas popularidad con seguridad. Las calificaciones de Google Play son opiniones, pueden ser manipuladas y no sustituyen una verificación regulatoria o técnica.', style: TextStyle(color: Color(0xFFE8D7A8))),
+      ),
+    ),
+    ...platformChecks.map((item) => Card(
+      color: panel,
+      child: ListTile(
+        leading: const Icon(Icons.verified_user_outlined, color: teal),
+        title: Text(item.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(item.$2),
+      ),
+    )),
+    const _Notice(text: 'Esta guía es educativa y no clasifica ni recomienda aplicaciones para operar. No contiene una lista en tiempo real: verifica siempre la información en fuentes oficiales antes de confiar en una entidad.'),
     const SizedBox(height: 12),
     const Text('DICCIONARIO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
     ...glossary.entries.map((item) => Card(color: panel, child: ListTile(title: Text(item.key), subtitle: Text(item.value)))),
