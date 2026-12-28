@@ -1147,7 +1147,7 @@ class _MarketChartPainter extends CustomPainter {
     final lastY=yFor(last.close);
     canvas.drawLine(Offset(chart.left,lastY),Offset(chart.right,lastY),Paint()..color=const Color(0xFF21C7B7)..strokeWidth=1);
     final label=TextPainter(text:TextSpan(text:last.close.toStringAsFixed(4),style:const TextStyle(color:Color(0xFF21C7B7),fontSize:10,fontWeight:FontWeight.bold)),textDirection:TextDirection.ltr)..layout();
-    label.paint(canvas,Offset(chart.right-label.width-2,(lastY-13).clamp(chart.top,chart.bottom-12)));
+    label.paint(canvas,Offset(chart.right-label.width-2,(lastY-13).clamp(chart.top,chart.bottom-12).toDouble()));
   }
 
   @override
