@@ -585,6 +585,27 @@ void main() {
     expect(find.textContaining('EJERCICIO 1'), findsOneWidget);
   });
 
+  testWidgets('contextual lightbulbs explain the selected topic and guide without revealing answers', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Ayuda sobre Velas japonesas'));
+    await tester.pumpAndSettle();
+    expect(find.text('QUÉ ESTÁS OBSERVANDO'), findsOneWidget);
+    expect(find.text('CÓMO COMPRENDERLO'), findsOneWidget);
+    await tester.tap(find.text('Entendido'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Pista para Lee el rango de una vela'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pista para este ejercicio'), findsOneWidget);
+    expect(find.textContaining('Esta pista no revela la respuesta.'), findsOneWidget);
+    await tester.tap(find.text('Volver al ejercicio'));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('lab includes five new multi-variable interpretation cases', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
