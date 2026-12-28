@@ -41,6 +41,7 @@ const modules = <Module>[
     Lesson('Presupuesto anual y gastos irregulares', 'Distribuye gastos anuales previsibles en un presupuesto mensual.'),
     Lesson('Depreciación de bienes duraderos', 'Comprende cómo el desgaste afecta al valor contable de un bien.'),
     Lesson('Balance personal: activos y pasivos', 'Organiza una fotografía de lo que se posee y lo que se debe.'),
+    Lesson('Liquidez y solvencia personal', 'Distingue la capacidad de cubrir pagos próximos de la situación patrimonial general.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -62,6 +63,7 @@ const modules = <Module>[
     Lesson('Identificadores de transacciones', 'Comprende qué representa un identificador de registro.'),
     Lesson('Marcas de tiempo en registros', 'Distingue la hora registrada de la hora de un hecho externo.'),
     Lesson('Bifurcaciones de protocolo', 'Distingue cambios compatibles de divisiones de reglas en una red.'),
+    Lesson('Redes públicas y permisionadas', 'Compara quién puede consultar o validar registros según las reglas de una red.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -83,6 +85,7 @@ const modules = <Module>[
     Lesson('Revisiones de datos publicados', 'Reconoce por qué una cifra histórica puede cambiar tras su publicación.'),
     Lesson('Índices con base 100', 'Interpreta un índice estadístico respecto a su periodo base.'),
     Lesson('Datos de cierre y zonas horarias', 'Reconoce cómo el horario de corte afecta la comparación de series.'),
+    Lesson('Unidades, escalas y normalización', 'Comprueba que las cifras estén expresadas en unidades compatibles antes de compararlas.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -105,6 +108,7 @@ const modules = <Module>[
     Lesson('Reembolsos y condiciones de devolución', 'Distingue el reembolso de la cancelación de un servicio.'),
     Lesson('Conservación de comprobantes', 'Reconoce la utilidad de conservar recibos y documentos de servicios.'),
     Lesson('Interrupciones y continuidad del servicio', 'Comprende que la disponibilidad de un servicio puede verse afectada por incidentes.'),
+    Lesson('Dependencia de proveedores externos', 'Identifica cómo un servicio puede depender de empresas e infraestructuras de terceros.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -125,6 +129,7 @@ const modules = <Module>[
     Lesson('Tamaño del intervalo de confianza', 'Interpreta la amplitud de un intervalo estadístico.'),
     Lesson('Definiciones operativas', 'Examina cómo una definición determina lo que mide un estudio.'),
     Lesson('Jerarquía y trazabilidad de la evidencia', 'Evalúa si una afirmación puede rastrearse hasta sus pruebas originales.'),
+    Lesson('Hipótesis comprobables y falsabilidad', 'Distingue una afirmación que puede ponerse a prueba de otra que evita toda comprobación.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -145,10 +150,17 @@ const modules = <Module>[
     Lesson('Caso: revisar un informe provisional', 'Identifica cambios entre versiones de un informe ficticio.'),
     Lesson('Caso: comparar definiciones de un indicador', 'Detecta diferencias de definición antes de comparar dos informes.'),
     Lesson('Caso: elaborar un balance personal ficticio', 'Calcula patrimonio neto y distingue valor registrado de liquidez.'),
+    Lesson('Caso: revisar un informe de reservas ficticio', 'Examina alcance, fecha, metodología y limitaciones de un informe ilustrativo.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: revisar un informe de reservas ficticio': 'Un informe ficticio declara reservas por 500 unidades en una fecha concreta. Para interpretarlo, identifica qué activos incluye, qué obligaciones considera, quién realizó la revisión, qué documentos examinó y qué limitaciones declaró. Una revisión acotada no equivale a una garantía absoluta.',
+  'Hipótesis comprobables y falsabilidad': 'Una hipótesis comprobable especifica qué observación podría apoyarla o contradecirla. Si una afirmación se modifica cada vez que aparece evidencia contraria y nunca admite una prueba posible, no ofrece una explicación verificable.',
+  'Dependencia de proveedores externos': 'Una aplicación puede depender de alojamiento, proveedores de identidad, redes o servicios de datos externos. Una interrupción en cualquiera de ellos puede afectar el servicio. Evalúa si existe documentación sobre dependencias, comunicación de incidentes y alternativas de continuidad.',
+  'Unidades, escalas y normalización': 'No compares directamente cantidades expresadas en dólares, córdobas, unidades o miles. Normalizar exige documentar conversión, fecha del tipo de cambio, escala y método. Una conversión incorrecta puede crear diferencias aparentes que no existen.',
+  'Redes públicas y permisionadas': 'En una red pública, la consulta suele estar abierta y la participación sigue reglas públicas del protocolo. En una red permisionada, ciertas funciones se reservan a participantes autorizados. Ningún modelo garantiza por sí mismo transparencia, seguridad o descentralización.',
+  'Liquidez y solvencia personal': 'La liquidez describe la disponibilidad de recursos para atender obligaciones cercanas. La solvencia considera si el conjunto de activos puede respaldar las obligaciones a más largo plazo. Una persona puede tener bienes valiosos y, aun así, carecer de efectivo suficiente para un pago inmediato.',
   'Caso: elaborar un balance personal ficticio': 'Caso ficticio: una persona registra ahorros de 700 unidades, un equipo valorado en 300 y una deuda de 250. Sus activos suman 1,000 y su patrimonio neto es 750. Sin embargo, solo 700 están registrados como ahorro disponible; el equipo no es efectivo inmediato.',
   'Jerarquía y trazabilidad de la evidencia': 'Una afirmación es más verificable cuando identifica documentos, datos, método y fecha. Una publicación que repite otra fuente sin enlazar evidencia dificulta la comprobación. Registra qué dato respalda cada conclusión y qué aspectos siguen sin resolverse.',
   'Interrupciones y continuidad del servicio': 'Una plataforma puede experimentar mantenimiento, fallos técnicos o interrupciones externas. Un plan de continuidad describe cómo comunica incidentes, conserva registros y restablece servicios. La existencia de un plan no garantiza que nunca haya interrupciones.',
@@ -358,6 +370,25 @@ class QuizQuestion {
 }
 
 const quizQuestions = <QuizQuestion>[
+  QuizQuestion('¿Qué diferencia mejor liquidez y solvencia?', [
+    'Son exactamente lo mismo',
+    'Liquidez atiende pagos próximos; solvencia considera obligaciones y recursos en conjunto',
+    'Solvencia solo mide efectivo diario',
+    'Liquidez garantiza ingresos futuros',
+  ], 1, 'La liquidez se relaciona con disponibilidad inmediata y la solvencia con la capacidad patrimonial general.'),
+  QuizQuestion('¿Qué caracteriza a una red permisionada?', [
+    'No tiene reglas',
+    'Todos los datos son necesariamente secretos',
+    'Algunas funciones se reservan a participantes autorizados',
+    'Garantiza ausencia de fallos',
+  ], 2, 'El acceso a determinadas funciones está limitado por permisos definidos.'),
+  QuizQuestion('¿Qué debe revisarse antes de comparar dos cifras?', [
+    'Solo el color del gráfico',
+    'El número de seguidores de quien las publica',
+    'Que tengan títulos parecidos',
+    'Unidades, escala, fecha y método de conversión',
+  ], 3, 'Las unidades y la metodología deben ser compatibles para una comparación válida.'),
+
   QuizQuestion('¿Qué representa el patrimonio neto personal?', [
     'La suma de ingresos de un mes',
     'Activos menos pasivos en una fecha',
