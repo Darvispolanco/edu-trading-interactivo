@@ -218,7 +218,7 @@ class AcademyPage extends StatelessWidget {
       color: panel,
       margin: const EdgeInsets.only(bottom: 10),
       child: ExpansionTile(
-        leading: CircleAvatar(backgroundColor: teal.withValues(alpha: .15), child: Text((entry.key + 1).toString(), style: const TextStyle(color: teal))),
+        leading: CircleAvatar(backgroundColor: teal.withOpacity(.15), child: Text((entry.key + 1).toString(), style: const TextStyle(color: teal))),
         title: Text(entry.value.title),
         subtitle: Text(entry.value.description, style: const TextStyle(color: muted, fontSize: 12)),
         children: entry.value.lessons.asMap().entries.map((item) {
