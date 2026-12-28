@@ -631,4 +631,23 @@ void main() {
     }
   });
 
+
+  testWidgets('automatic contextual hint appears for a new practice situation and can be dismissed', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nueva situación de práctica'), findsOneWidget);
+    expect(find.text('Entender'), findsOneWidget);
+    await tester.tap(find.text('Entender'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pista para este ejercicio'), findsOneWidget);
+    await tester.tap(find.text('Volver al ejercicio'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Cerrar ayuda automática'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nueva situación de práctica'), findsNothing);
+  });
 }
