@@ -7,6 +7,9 @@ Aplicación Flutter de educación financiera y alfabetización sobre criptomoned
 - No permite comprar ni vender activos.
 - No se conecta a exchanges, wallets ni cuentas financieras.
 - No proporciona señales, puntos de entrada/salida ni recomendaciones operativas.
+- Incluye criterios educativos para evaluar la seguridad y transparencia de plataformas, sin declarar una app como universalmente segura ni recomendar dónde operar.
+- Las reseñas y puntuaciones de Google Play se tratan como opiniones, no como pruebas de seguridad.
+- La guía no es un registro regulatorio en tiempo real: la autorización debe comprobarse en fuentes oficiales del país.
 - Los ejemplos de datos son ficticios y sirven únicamente para aprender a describir variaciones.
 - El progreso académico se guarda localmente en el dispositivo.
 
@@ -27,6 +30,7 @@ flutter run
 4. Riesgos y protección.
 5. Pensamiento crítico.
 6. Evaluación integradora.
+7. Guía para evaluar plataformas: autorización local, seguridad de cuenta, custodia, retiros, transparencia y reseñas de Google Play.
 
 ## Estado
 La aplicación contiene navegación, seis módulos, diccionario, laboratorio conceptual con revelado progresivo de datos y seguimiento local de lecciones. Los contenidos ampliados, evaluaciones y narración se desarrollarán por etapas.
