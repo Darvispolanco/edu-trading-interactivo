@@ -388,7 +388,7 @@ const glossary = <String, String>{
   'Hecho confirmado': 'Afirmación respaldada por evidencia verificable y atribuible.',
   'Incentivo económico': 'Beneficio monetario que puede influir en una decisión o recomendación.',
   'Riesgo de concentración': 'Exposición elevada a una sola fuente, entidad, proveedor o componente.',
-  'Stablecoin': 'Token que intenta mantener una referencia de valor; su mecanismo puede fallar y no garantiza paridad.',
+  'Riesgo de paridad': 'Posibilidad de que un token diseñado para mantener una referencia de valor se aparte de ella.',
   'Brecha de datos': 'Discontinuidad entre observaciones de una serie que puede deberse a cambios reales o ausencia de registros.',
   'Sesgo retrospectivo': 'Tendencia a creer, después de conocer un resultado, que era más previsible de lo que realmente era.',
   'Simulación histórica': 'Reproducción de un escenario con datos pasados y supuestos definidos; no predice ni garantiza resultados futuros.'
