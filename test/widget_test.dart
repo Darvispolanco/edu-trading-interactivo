@@ -3,6 +3,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:edu_trading_interactivo/main.dart';
 
+
+Future<void> _tapLessonDetail(WidgetTester tester, Finder row) async {
+  final button = find.descendant(
+    of: row,
+    matching: find.byTooltip('Leer explicación completa'),
+  );
+  await tester.ensureVisible(button);
+  await tester.pumpAndSettle();
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openLessonInModule(WidgetTester tester, String module, String lesson) async {
+  await tester.tap(find.text(module));
+  await tester.pumpAndSettle();
+  final title = find.text(lesson);
+  await tester.ensureVisible(title);
+  await tester.pumpAndSettle();
+  final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
+  await _tapLessonDetail(tester, row);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -77,18 +99,18 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 54 lecciones'), findsOneWidget);
+    expect(find.text('1 / 60 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 54 lecciones'), findsOneWidget);
+    expect(find.text('1 / 60 lecciones'), findsOneWidget);
 
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 54 lecciones'), findsOneWidget);
+    expect(find.text('0 / 60 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -108,10 +130,7 @@ void main() {
       of: find.text('Presupuesto y ahorro'),
       matching: find.byType(CheckboxListTile),
     );
-    await tester.tap(find.descendant(
-      of: budgetRow,
-      matching: find.byTooltip('Leer explicación completa'),
-    ));
+    await _tapLessonDetail(tester, budgetRow);
     await tester.pumpAndSettle();
     expect(find.text('Presupuesto y ahorro'), findsOneWidget);
     expect(find.textContaining('Un presupuesto registra ingresos y gastos'), findsOneWidget);
@@ -127,7 +146,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 24'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 27'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
@@ -151,10 +170,7 @@ void main() {
       of: find.text('Conflictos de interés'),
       matching: find.byType(CheckboxListTile),
     );
-    await tester.tap(find.descendant(
-      of: lessonRow,
-      matching: find.byTooltip('Leer explicación completa'),
-    ));
+    await _tapLessonDetail(tester, lessonRow);
     await tester.pumpAndSettle();
     expect(find.text('Conflictos de interés'), findsOneWidget);
     expect(find.textContaining('Existe un conflicto de interés'), findsOneWidget);
@@ -177,10 +193,7 @@ void main() {
       of: find.text('Prueba de trabajo y participación'),
       matching: find.byType(CheckboxListTile),
     );
-    await tester.tap(find.descendant(
-      of: lessonRow,
-      matching: find.byTooltip('Leer explicación completa'),
-    ));
+    await _tapLessonDetail(tester, lessonRow);
     await tester.pumpAndSettle();
     expect(find.text('Prueba de trabajo y participación'), findsOneWidget);
     expect(find.textContaining('La prueba de trabajo y la prueba de participación'), findsOneWidget);
@@ -202,10 +215,7 @@ void main() {
       of: find.text('Costo de oportunidad'),
       matching: find.byType(CheckboxListTile),
     );
-    await tester.tap(find.descendant(
-      of: lessonRow,
-      matching: find.byTooltip('Leer explicación completa'),
-    ));
+    await _tapLessonDetail(tester, lessonRow);
     await tester.pumpAndSettle();
     expect(find.text('Costo de oportunidad'), findsOneWidget);
     expect(find.textContaining('El costo de oportunidad es el valor'), findsOneWidget);
@@ -227,12 +237,34 @@ void main() {
       of: find.text('Oráculos y datos externos'),
       matching: find.byType(CheckboxListTile),
     );
-    await tester.tap(find.descendant(
-      of: lessonRow,
-      matching: find.byTooltip('Leer explicación completa'),
-    ));
+    await _tapLessonDetail(tester, lessonRow);
     await tester.pumpAndSettle();
     expect(find.text('Oráculos y datos externos'), findsOneWidget);
     expect(find.textContaining('Un oráculo es un mecanismo'), findsOneWidget);
   });
+
+  testWidgets('new curriculum lessons open with complete explanations', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+
+    final cases = [
+      ('Fundamentos financieros', 'Deuda, intereses y costo total', 'Una deuda es una obligación'),
+      ('Blockchain', 'Puentes entre cadenas y riesgos', 'Un puente entre cadenas es un sistema'),
+      ('Información de mercado', 'Fuentes primarias y datos secundarios', 'Una fuente primaria presenta evidencia'),
+      ('Riesgos y protección', 'Copias de seguridad y recuperación de cuentas', 'Una copia de seguridad conserva'),
+      ('Pensamiento crítico', 'Tamaño de muestra y representatividad', 'Una muestra es una parte de una población'),
+      ('Evaluación integradora', 'Caso: investigar una afirmación viral', 'Analiza esta afirmación ficticia'),
+    ];
+
+    for (final item in cases) {
+      await _openLessonInModule(tester, item.$1, item.$2);
+      expect(find.text(item.$2), findsOneWidget);
+      expect(find.textContaining(item.$3), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
 }
