@@ -24,6 +24,14 @@ void main() {
     await tester.tap(find.text('Academia').last);
     await tester.pumpAndSettle();
     expect(find.text('Aprende paso a paso'), findsOneWidget);
+    await tester.tap(find.text('Fundamentos financieros'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Leer explicación completa').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Qué es el dinero'), findsOneWidget);
+    expect(find.textContaining('El dinero es una herramienta social'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Conceptos').last);
     await tester.pumpAndSettle();
