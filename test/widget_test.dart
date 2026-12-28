@@ -713,4 +713,26 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('lab includes five distinct time-series and regression diagnostics topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Autocorrelación y dependencia temporal',
+      'Estacionalidad y patrones recurrentes',
+      'Tendencia lineal y límites de extrapolación',
+      'Regresión descriptiva y variables omitidas',
+      'Residuos y diagnóstico de ajuste',
+      'Detecta dependencia temporal',
+      'Reconoce un patrón estacional',
+      'Limita una extrapolación',
+      'Examina variables omitidas',
+      'Lee los residuos de un modelo',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
