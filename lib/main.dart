@@ -901,48 +901,199 @@ class ConceptsPage extends StatefulWidget {
 }
 
 class _ConceptsPageState extends State<ConceptsPage> {
-  int visible = 4;
-  static const values = [50000, 50300, 50150, 50500, 50420, 49800, 49650, 50100, 50600, 50250, 49900, 49750];
+  int current = 0;
+  int score = 0;
+  int? selected;
+  bool answered = false;
+  bool finished = false;
+  final Set<int> completed = {};
+  bool loading = true;
+
+  static const exercises = <_LabExercise>[
+    _LabExercise(
+      title: 'Interpretar una variación',
+      context: 'Una serie ficticia registra 100, 108 y 104 unidades en tres observaciones.',
+      question: '¿Qué describe correctamente la serie?',
+      options: ['Subió en todas las observaciones', 'Primero subió y después bajó', 'Se mantuvo exactamente igual'],
+      correct: 1,
+      explanation: 'Pasó de 100 a 108 y luego a 104. La segunda observación fue menor que la primera, pero mayor que la última. Describir datos no permite anticipar el siguiente valor.',
+    ),
+    _LabExercise(
+      title: 'Reconocer una conclusión apresurada',
+      context: 'Un gráfico muestra cuatro observaciones consecutivas con valores crecientes.',
+      question: '¿Qué conclusión está respaldada por esos datos?',
+      options: ['El valor seguirá creciendo', 'El crecimiento está garantizado', 'Solo se observa un aumento en ese tramo'],
+      correct: 2,
+      explanation: 'Las observaciones respaldan únicamente que hubo un aumento en el tramo mostrado. Una muestra pequeña no garantiza que el patrón continúe.',
+    ),
+    _LabExercise(
+      title: 'Comparar porcentajes',
+      context: 'Un indicador ficticio pasa de 40 a 50 puntos.',
+      question: '¿Cuál fue el aumento relativo respecto al valor inicial?',
+      options: ['10 %', '25 %', '50 %'],
+      correct: 1,
+      explanation: 'La diferencia es 10. Al dividir 10 entre el valor inicial de 40 se obtiene 0.25, es decir, 25 %. Diez puntos no equivalen a diez por ciento en todos los casos.',
+    ),
+    _LabExercise(
+      title: 'Detectar datos incompletos',
+      context: 'Un informe presenta cifras de dos regiones, pero omite la fecha y la metodología.',
+      question: '¿Qué corresponde hacer antes de comparar?',
+      options: ['Suponer que usan el mismo método', 'Buscar fecha, definición y metodología', 'Elegir la cifra más alta'],
+      correct: 1,
+      explanation: 'Sin fecha, definición y metodología no se sabe si las cifras son comparables. Primero hay que completar y verificar el contexto.',
+    ),
+    _LabExercise(
+      title: 'Organizar un presupuesto ficticio',
+      context: 'Un caso didáctico tiene 1,000 unidades disponibles, gastos necesarios de 650 y un gasto opcional de 200.',
+      question: '¿Cuánto quedaría después de esos gastos?',
+      options: ['150 unidades', '250 unidades', '350 unidades'],
+      correct: 1,
+      explanation: '1,000 − 650 − 200 = 150. La opción correcta es 150 unidades. El ejercicio enseña a registrar ingresos y gastos, no a decidir inversiones.',
+    ),
+    _LabExercise(
+      title: 'Evaluar una afirmación viral',
+      context: 'Una publicación afirma que un activo “nunca pierde valor”, pero no enlaza documentos ni datos.',
+      question: '¿Cuál es la respuesta más rigurosa?',
+      options: ['Creerla si tiene muchos comentarios', 'Compartirla para advertir a otros', 'Pedir evidencia verificable y contrastar fuentes'],
+      correct: 2,
+      explanation: 'La popularidad no demuestra que una afirmación sea cierta. Busca fuentes primarias, fecha, método y posibles conflictos de interés.',
+    ),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProgress();
+  }
+
+  Future<void> _loadProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      completed.addAll(prefs.getStringList('lab_completed_v1')?.map(int.parse) ?? []);
+      loading = false;
+    });
+  }
+
+  Future<void> _saveProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('lab_completed_v1', completed.map((value) => value.toString()).toList());
+  }
+
+  void _answer(int index) {
+    if (answered) return;
+    setState(() {
+      selected = index;
+      answered = true;
+      if (index == exercises[current].correct) {
+        score++;
+        completed.add(current);
+      }
+    });
+    _saveProgress();
+  }
+
+  void _next() {
+    if (current == exercises.length - 1) {
+      setState(() => finished = true);
+      return;
+    }
+    setState(() {
+      current++;
+      selected = null;
+      answered = false;
+    });
+  }
+
+  void _restart() {
+    setState(() {
+      current = 0;
+      score = 0;
+      selected = null;
+      answered = false;
+      finished = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final shown = values.take(visible).toList();
-    final change = shown.last - shown.first;
-    final direction = change > 0 ? 'subió' : change < 0 ? 'bajó' : 'se mantuvo';
-    return ListView(padding: const EdgeInsets.all(18), children: [
-      const Text('LABORATORIO CONCEPTUAL', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 8),
-      const Text('Observa datos ficticios', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-      const Text('El ejercicio enseña a describir variaciones. No genera puntos de entrada o salida ni instrucciones de operación.', style: TextStyle(color: muted)),
-      const SizedBox(height: 14),
-      Card(color: panel, child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('SERIE DIDÁCTICA · VALORES INVENTADOS', style: TextStyle(color: teal, fontWeight: FontWeight.bold)),
+    if (loading) {
+      return const Center(child: CircularProgressIndicator(color: teal));
+    }
+    if (finished) {
+      return ListView(padding: const EdgeInsets.all(20), children: [
+        const Text('LABORATORIO · RESULTADO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 12),
+        const Icon(Icons.workspace_premium_outlined, color: teal, size: 64),
+        Text('$score de ${exercises.length} respuestas correctas', textAlign: TextAlign.center, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Text(score == exercises.length ? 'Excelente comprensión de los seis escenarios.' : 'Revisa las explicaciones y vuelve a practicar.', textAlign: TextAlign.center, style: const TextStyle(color: muted)),
         const SizedBox(height: 14),
-        SizedBox(height: 140, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: shown.asMap().entries.map((item) {
-          final height = ((item.value - 49000) / 1800).clamp(.08, 1.0).toDouble() * 110.0;
-          final previous = item.key == 0 ? item.value : shown[item.key - 1];
-          return Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-            Container(height: height, decoration: BoxDecoration(color: item.value >= previous ? teal : const Color(0xFFFF9B81), borderRadius: BorderRadius.circular(4))),
-            const SizedBox(height: 4),
-            Text((item.key + 1).toString(), style: const TextStyle(color: muted, fontSize: 10)),
-          ])));
-        }).toList())),
+        Text('${completed.length} escenarios superados en total. El avance se guarda en este dispositivo.', textAlign: TextAlign.center, style: const TextStyle(color: muted)),
+        const SizedBox(height: 16),
+        FilledButton.icon(onPressed: _restart, icon: const Icon(Icons.refresh), label: const Text('Repetir laboratorio')),
+      ]);
+    }
+
+    final exercise = exercises[current];
+    return ListView(padding: const EdgeInsets.all(18), children: [
+      const Text('LABORATORIO PRÁCTICO', style: TextStyle(color: teal, letterSpacing: 2, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      const Text('Practica con escenarios ficticios', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+      const Text('Resuelve ejercicios de interpretación de datos, porcentajes, presupuesto y pensamiento crítico. No hay conexión con mercados ni operaciones reales.', style: TextStyle(color: muted)),
+      const SizedBox(height: 14),
+      Card(color: panel, child: Padding(padding: const EdgeInsets.all(15), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('PROGRESO DEL LABORATORIO', style: TextStyle(color: teal, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text(visible.toString() + ' de ' + values.length.toString() + ' observaciones reveladas'),
+        Text('${current + 1} de ${exercises.length} ejercicios · ${completed.length} superados'),
         const SizedBox(height: 8),
-        LinearProgressIndicator(value: visible / values.length, color: teal, backgroundColor: navy),
-        const SizedBox(height: 10),
-        Row(children: [
-          OutlinedButton(onPressed: visible > 1 ? () => setState(() => visible--) : null, child: const Text('Retroceder')),
-          const SizedBox(width: 8),
-          FilledButton(onPressed: visible < values.length ? () => setState(() => visible++) : null, child: const Text('Revelar dato')),
-        ]),
+        LinearProgressIndicator(value: (current + 1) / exercises.length, color: teal, backgroundColor: navy),
       ]))),
-      Card(color: panel, child: Padding(padding: const EdgeInsets.all(14), child: Text(
-        'En el tramo visible, el último dato ' + direction + ' respecto al primero. Variación observada: ' + (change >= 0 ? '+' : '') + change.toString() + ' unidades ficticias. Esto describe el pasado y no predice el futuro.',
-        style: const TextStyle(color: muted),
-      ))),
+      const SizedBox(height: 12),
+      Card(color: panel, child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('EJERCICIO ${current + 1}', style: const TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1)),
+        const SizedBox(height: 8),
+        Text(exercise.title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 12),
+        Text(exercise.context, style: const TextStyle(fontSize: 15, height: 1.45)),
+        const SizedBox(height: 16),
+        Text(exercise.question, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 10),
+        ...exercise.options.asMap().entries.map((option) {
+          final isCorrect = option.key == exercise.correct;
+          final isSelected = selected == option.key;
+          return Card(
+            color: answered && isCorrect ? const Color(0xFF173C35) : isSelected ? const Color(0xFF3B2D24) : navy,
+            child: ListTile(
+              onTap: answered ? null : () => _answer(option.key),
+              leading: Icon(answered && isCorrect ? Icons.check_circle : isSelected ? Icons.radio_button_checked : Icons.radio_button_off, color: answered && isCorrect ? teal : muted),
+              title: Text(option.value),
+            ),
+          );
+        }),
+        if (answered) ...[
+          const SizedBox(height: 10),
+          Card(color: navy, child: Padding(padding: const EdgeInsets.all(13), child: Text(
+            (selected == exercise.correct ? '¡Correcto! ' : 'No es correcto. ') + exercise.explanation,
+            style: const TextStyle(height: 1.45),
+          ))),
+          const SizedBox(height: 10),
+          FilledButton(onPressed: _next, child: Text(current == exercises.length - 1 ? 'Ver resultado' : 'Siguiente ejercicio')),
+        ],
+      ]))),
+      const _Notice(text: 'Las unidades y situaciones son inventadas. Este laboratorio no ofrece señales, puntos de entrada o salida, recomendaciones ni ejecución de operaciones.'),
     ]);
   }
+}
+
+class _LabExercise {
+  const _LabExercise({required this.title, required this.context, required this.question, required this.options, required this.correct, required this.explanation});
+  final String title;
+  final String context;
+  final String question;
+  final List<String> options;
+  final int correct;
+  final String explanation;
 }
 
 class SafetyPage extends StatefulWidget {
