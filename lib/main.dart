@@ -1173,7 +1173,12 @@ class _ConceptsPageState extends State<ConceptsPage> {
                 const SizedBox(height: 10),
                 Row(children: [
                   Expanded(child: OutlinedButton(
-                    onPressed: () => setState(() { practiceAnswer = null; practiceAnswered = false; }),
+                    onPressed: () => setState(() {
+                      if (practiceAnswer == scenario.correct) practiceScore--;
+                      practiceCompleted--;
+                      practiceAnswer = null;
+                      practiceAnswered = false;
+                    }),
                     child: const Text('Intentar de nuevo'),
                   )),
                   const SizedBox(width: 8),
