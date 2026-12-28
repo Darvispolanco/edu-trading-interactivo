@@ -931,6 +931,10 @@ class _ConceptsPageState extends State<ConceptsPage> {
   bool practiceAnswered = false;
   int practiceScore = 0;
   int practiceCompleted = 0;
+  bool autoHintVisible = true;
+  bool autoHintIsScenario = true;
+  String autoHintTitle = 'Nueva situación de práctica';
+  String autoHintMessage = 'Observa primero qué datos aparecen, cuál es el intervalo y qué información falta antes de interpretar el gráfico.';
 
   static const practiceScenarios = <_PracticeScenario>[
     _PracticeScenario(
@@ -1099,6 +1103,10 @@ class _ConceptsPageState extends State<ConceptsPage> {
     setState(() {
       selectedTopic = index;
       viewedTopics.add(index);
+      autoHintVisible = true;
+      autoHintIsScenario = false;
+      autoHintTitle = 'Nuevo tema: ${topics[index].title}';
+      autoHintMessage = 'Antes de interpretar, revisa qué describe este tema y cuáles son sus límites. La ayuda contextual puede explicarlo sin interrumpir el gráfico.';
     });
     _saveProgress();
   }
@@ -1192,6 +1200,47 @@ class _ConceptsPageState extends State<ConceptsPage> {
         const Text('Terminal de práctica', style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
         const SizedBox(height: 5),
         const Text('Explora un mercado completamente ficticio. El profesor explica los patrones sobre el propio gráfico.', style: TextStyle(color: muted)),
+        if (autoHintVisible) ...[
+          const SizedBox(height: 12),
+          Card(
+            color: const Color(0xFF332A20),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.lightbulb_outline, color: Color(0xFFE4BD72)),
+                  const SizedBox(width: 9),
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(autoHintTitle, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      Text(autoHintMessage, style: const TextStyle(color: muted, height: 1.35)),
+                      TextButton(
+                        onPressed: () {
+                          setState(() => autoHintVisible = false);
+                          if (autoHintIsScenario) {
+                            _showScenarioHelp(scenario);
+                          } else {
+                            _showTopicHelp(topic);
+                          }
+                        },
+                        child: const Text('Entender'),
+                      ),
+                    ],
+                  )),
+                  IconButton(
+                    tooltip: 'Cerrar ayuda automática',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => setState(() => autoHintVisible = false),
+                    icon: const Icon(Icons.close, color: muted),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 14),
         Card(color: panel, child: Padding(
           padding: const EdgeInsets.all(14),
@@ -1361,6 +1410,10 @@ class _ConceptsPageState extends State<ConceptsPage> {
                     onPressed: () => setState(() {
                       practiceScenarioIndex = (practiceScenarioIndex + 1) % practiceScenarios.length;
                       selectedTopic = practiceScenarios[practiceScenarioIndex].topicIndex;
+                      autoHintVisible = true;
+                      autoHintIsScenario = true;
+                      autoHintTitle = 'Nueva situación: ${practiceScenarios[practiceScenarioIndex].title}';
+                      autoHintMessage = 'Antes de responder, identifica la evidencia disponible y evita completar con suposiciones los datos que no aparecen.';
                       candleOffset += 3;
                       practiceAnswer = null;
                       practiceAnswered = false;
