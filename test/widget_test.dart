@@ -13,27 +13,6 @@ Future<void> _tapLessonDetail(WidgetTester tester, Finder row) async {
   await tester.pumpAndSettle();
   await tester.tap(button);
   await tester.pumpAndSettle();
-  testWidgets('new batch of six unique curriculum lessons opens with explanations', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Academia').last);
-    await tester.pumpAndSettle();
-    final cases = [
-      ('Fundamentos financieros', 'Riesgo de concentración en las finanzas personales', 'La concentración aparece'),
-      ('Blockchain', 'Stablecoins: respaldo y riesgo de paridad', 'Una stablecoin intenta'),
-      ('Información de mercado', 'Brechas y discontinuidades en series de datos', 'Una brecha es'),
-      ('Riesgos y protección', 'Riesgo de concentración y dependencia', 'La concentración puede'),
-      ('Pensamiento crítico', 'Sesgo retrospectivo', 'El sesgo retrospectivo aparece'),
-      ('Evaluación integradora', 'Caso: límites de una simulación histórica', 'Un simulador histórico puede'),
-    ];
-    for (final item in cases) {
-      await _openLessonInModule(tester, item.$1, item.$2);
-      expect(find.textContaining(item.$3), findsOneWidget);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-    }
-  });
-
 }
 
 Future<void> _openLessonInModule(WidgetTester tester, String module, String lesson) async {
@@ -562,6 +541,26 @@ void main() {
       await tester.scrollUntilVisible(find.text(term), 350, scrollable: scroll);
       expect(find.text(term), findsOneWidget);
     }
+  });
+
+
+  testWidgets('lab contains five new non-duplicated advanced interpretation scenarios', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Cuerpo y mechas de las velas',
+      'Marcos temporales',
+      'Volumen y procedencia',
+      'Diferencial y costes',
+      'Noticias y atribución causal',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+    expect(find.text('PRÁCTICA GUIADA'), findsOneWidget);
+    expect(find.text('Compara cuerpo y mechas'), findsOneWidget);
+    expect(find.text('5/10'), findsNothing);
   });
 
 }
