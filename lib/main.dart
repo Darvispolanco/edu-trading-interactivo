@@ -44,6 +44,7 @@ const modules = <Module>[
     Lesson('Depreciación de bienes duraderos', 'Comprende cómo el desgaste afecta al valor contable de un bien.'),
     Lesson('Balance personal: activos y pasivos', 'Organiza una fotografía de lo que se posee y lo que se debe.'),
     Lesson('Liquidez y solvencia personal', 'Distingue la capacidad de cubrir pagos próximos de la situación patrimonial general.'),
+    Lesson('Riesgo de concentración en las finanzas personales', 'Comprende por qué depender de una sola fuente de ingresos o mantener todos los recursos comprometidos en una sola obligación puede aumentar la vulnerabilidad.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -66,6 +67,7 @@ const modules = <Module>[
     Lesson('Marcas de tiempo en registros', 'Distingue la hora registrada de la hora de un hecho externo.'),
     Lesson('Bifurcaciones de protocolo', 'Distingue cambios compatibles de divisiones de reglas en una red.'),
     Lesson('Redes públicas y permisionadas', 'Compara quién puede consultar o validar registros según las reglas de una red.'),
+    Lesson('Stablecoins: respaldo y riesgo de paridad', 'Analiza qué significa que un token intente mantener una referencia de valor y por qué esa referencia puede fallar.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -88,6 +90,7 @@ const modules = <Module>[
     Lesson('Índices con base 100', 'Interpreta un índice estadístico respecto a su periodo base.'),
     Lesson('Datos de cierre y zonas horarias', 'Reconoce cómo el horario de corte afecta la comparación de series.'),
     Lesson('Unidades, escalas y normalización', 'Comprueba que las cifras estén expresadas en unidades compatibles antes de compararlas.'),
+    Lesson('Brechas y discontinuidades en series de datos', 'Reconoce saltos, periodos sin observaciones y cambios de metodología que pueden alterar la lectura de una gráfica.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -111,6 +114,7 @@ const modules = <Module>[
     Lesson('Conservación de comprobantes', 'Reconoce la utilidad de conservar recibos y documentos de servicios.'),
     Lesson('Interrupciones y continuidad del servicio', 'Comprende que la disponibilidad de un servicio puede verse afectada por incidentes.'),
     Lesson('Dependencia de proveedores externos', 'Identifica cómo un servicio puede depender de empresas e infraestructuras de terceros.'),
+    Lesson('Riesgo de concentración y dependencia', 'Identifica cómo una exposición concentrada en una sola entidad, servicio o tecnología puede amplificar el impacto de un incidente.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -132,6 +136,7 @@ const modules = <Module>[
     Lesson('Definiciones operativas', 'Examina cómo una definición determina lo que mide un estudio.'),
     Lesson('Jerarquía y trazabilidad de la evidencia', 'Evalúa si una afirmación puede rastrearse hasta sus pruebas originales.'),
     Lesson('Hipótesis comprobables y falsabilidad', 'Distingue una afirmación que puede ponerse a prueba de otra que evita toda comprobación.'),
+    Lesson('Sesgo retrospectivo', 'Distingue lo que podía conocerse antes de un acontecimiento de lo que parece obvio después de conocer el resultado.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -153,6 +158,7 @@ const modules = <Module>[
     Lesson('Caso: comparar definiciones de un indicador', 'Detecta diferencias de definición antes de comparar dos informes.'),
     Lesson('Caso: elaborar un balance personal ficticio', 'Calcula patrimonio neto y distingue valor registrado de liquidez.'),
     Lesson('Caso: revisar un informe de reservas ficticio', 'Examina alcance, fecha, metodología y limitaciones de un informe ilustrativo.'),
+    Lesson('Caso: límites de una simulación histórica', 'Evalúa por qué un escenario reproducido con datos pasados no demuestra que un resultado futuro vaya a repetirse.'),
   ]),
 ];
 
@@ -278,6 +284,12 @@ const lessonDetails = <String, String>{
   'Muestras autoseleccionadas y encuestas en línea': 'Una encuesta abierta en internet suele recibir respuestas de personas que deciden participar por sí mismas. Quienes responden pueden tener más interés, tiempo o experiencias intensas que quienes no participan. Ese mecanismo de autoselección puede sesgar los resultados y hace que no sea correcto generalizarlos automáticamente a toda la población. Para valorar una encuesta, revisa cómo se invitó a participar, quién podía responder, cuántas respuestas hubo, qué preguntas se formularon y qué población se pretende describir.',
   'Caso: evaluar una noticia de ciberincidente': 'Lee una noticia ficticia que afirma que un servicio sufrió un incidente informático. Separa cuatro elementos: hechos confirmados por documentación, declaraciones atribuidas a la organización, interpretaciones del periodista y preguntas aún abiertas. Comprueba la fecha, el autor y si hay comunicados oficiales o avisos de organismos competentes. No confundas una interrupción con una filtración de datos si no existe evidencia de ello. Actualiza la conclusión cuando aparezcan datos verificables y evita compartir rumores o información personal de posibles afectados.',
   'Caso: comparar dos informes': 'Dos informes ficticios describen el mismo incidente con conclusiones diferentes. Compara quién los elaboró, cuándo se publicaron, qué datos utilizaron, cómo definieron el alcance y qué limitaciones reconocen. Busca documentos originales y distingue hechos observados de interpretaciones. Si la evidencia no permite resolver una discrepancia, indícala como incertidumbre en vez de elegir el informe más convincente por su presentación.'
+  'Riesgo de concentración en las finanzas personales': 'La concentración aparece cuando una parte muy grande de los recursos o ingresos depende de un solo elemento. En un presupuesto ficticio, perder la única fuente de ingresos puede afectar todos los pagos. Identificar dependencias, diversificar fuentes cuando sea viable y mantener un plan de contingencia ayuda a comprender la exposición. Diversificar no elimina el riesgo y no existe una distribución universal adecuada.',
+  'Stablecoins: respaldo y riesgo de paridad': 'Una stablecoin intenta mantener una relación con un activo o unidad de referencia, pero el mecanismo depende de sus reservas, garantías, reglas, custodios y condiciones de mercado. La paridad puede debilitarse si faltan activos, hay problemas de liquidez, fallos operativos o pérdida de confianza. El nombre stablecoin no constituye una garantía; es necesario leer informes, definiciones y limitaciones verificables.',
+  'Brechas y discontinuidades en series de datos': 'Una brecha es una discontinuidad visible entre observaciones; también puede existir un intervalo sin datos por horarios, interrupciones o cambios de proveedor. No toda brecha representa un movimiento real: primero hay que revisar marcas de tiempo, cobertura, unidades y metodología. Si faltan observaciones, no inventes valores ni unas puntos como si fueran continuos. Documenta el vacío y limita la conclusión.',
+  'Riesgo de concentración y dependencia': 'La concentración puede aparecer cuando varias funciones dependen de un único proveedor, cuando una organización controla demasiados componentes o cuando una persona depende de un solo servicio para información importante. Un fallo puede propagarse a todo lo que depende de ese punto. El análisis debe identificar dependencias, alternativas, mecanismos de recuperación y límites; distribuir dependencias reduce algunas concentraciones, pero no garantiza continuidad.',
+  'Sesgo retrospectivo': 'El sesgo retrospectivo aparece cuando, después de conocer un resultado, creemos que era fácil de anticipar. La memoria reconstruye señales pasadas y resta importancia a la incertidumbre que existía en ese momento. Para reducirlo, conserva qué información estaba disponible, qué hipótesis se consideraron y qué aspectos eran desconocidos antes de evaluar el desenlace.',
+  'Caso: límites de una simulación histórica': 'Un simulador histórico puede reconstruir una secuencia pasada, pero sus resultados dependen de la calidad de los datos, los supuestos, los costes incluidos y la forma de seleccionar el periodo. Puede omitir interrupciones, cambios estructurales o condiciones que no aparecen en el conjunto. Describe qué reproduce, qué excluye y qué no puede demostrar. Un resultado histórico favorable no garantiza resultados futuros.',
 };
 
 const glossary = <String, String>{
@@ -374,7 +386,12 @@ const glossary = <String, String>{
   'Valor atípico': 'Observación que se aleja notablemente del patrón general de los datos.',
   'Muestra autoseleccionada': 'Grupo formado por personas que deciden participar voluntariamente.',
   'Hecho confirmado': 'Afirmación respaldada por evidencia verificable y atribuible.',
-  'Incentivo económico': 'Beneficio monetario que puede influir en una decisión o recomendación.'
+  'Incentivo económico': 'Beneficio monetario que puede influir en una decisión o recomendación.',
+  'Riesgo de concentración': 'Exposición elevada a una sola fuente, entidad, proveedor o componente.',
+  'Stablecoin': 'Token que intenta mantener una referencia de valor; su mecanismo puede fallar y no garantiza paridad.',
+  'Brecha de datos': 'Discontinuidad entre observaciones de una serie que puede deberse a cambios reales o ausencia de registros.',
+  'Sesgo retrospectivo': 'Tendencia a creer, después de conocer un resultado, que era más previsible de lo que realmente era.',
+  'Simulación histórica': 'Reproducción de un escenario con datos pasados y supuestos definidos; no predice ni garantiza resultados futuros.'
 };
 
 class QuizQuestion {
