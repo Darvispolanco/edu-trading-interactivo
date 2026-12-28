@@ -34,6 +34,7 @@ const modules = <Module>[
     Lesson('Deuda, intereses y costo total', 'Comprende cómo se acumulan las obligaciones y cómo leer su costo total.'),
     Lesson('Protección del consumidor y contratos', 'Reconoce información esencial, derechos y condiciones en servicios financieros.'),
     Lesson('Presupuesto, gastos fijos y variables', 'Distingue compromisos regulares de gastos que cambian y aprende a registrar ambos.'),
+    Lesson('Impuestos y registros financieros personales', 'Reconoce por qué conviene conservar registros y consultar reglas tributarias oficiales.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -48,6 +49,7 @@ const modules = <Module>[
     Lesson('Puentes entre cadenas y riesgos', 'Cómo se comunican redes distintas y por qué esa conexión añade riesgos.'),
     Lesson('Gobernanza y concentración de poder', 'Analiza quién puede proponer cambios y cómo se distribuye la influencia en una red.'),
     Lesson('Finalidad y reorganizaciones de bloques', 'Comprende cuándo una transacción se considera confirmada y por qué pueden cambiar registros recientes.'),
+    Lesson('Privacidad y transparencia en cadenas públicas', 'Distingue la visibilidad de los registros de la identidad de las personas.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -62,6 +64,7 @@ const modules = <Module>[
     Lesson('Fuentes primarias y datos secundarios', 'Distingue documentos originales de análisis que los interpretan o reproducen.'),
     Lesson('Indicadores, métricas y evidencia', 'Diferencia una cifra descriptiva de una prueba suficiente para sostener una conclusión.'),
     Lesson('Datos faltantes y calidad de conjuntos de datos', 'Identifica valores ausentes, sesgos de recopilación y límites de interpretación.'),
+    Lesson('Promedios, medianas y valores atípicos', 'Compara medidas estadísticas y observa cómo valores extremos afectan una media.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -77,6 +80,7 @@ const modules = <Module>[
     Lesson('Copias de seguridad y recuperación de cuentas', 'Aprende principios para recuperar información sin exponer secretos.'),
     Lesson('Permisos de aplicaciones y sesiones', 'Revisa accesos concedidos y comprende cómo cerrar sesiones que ya no necesitas.'),
     Lesson('Fraudes de soporte técnico y suplantación', 'Reconoce contactos falsos que simulan ser personal de ayuda o seguridad.'),
+    Lesson('Dispositivos compartidos y redes públicas', 'Identifica precauciones al usar equipos compartidos o conexiones que no controlas.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -90,6 +94,7 @@ const modules = <Module>[
     Lesson('Tamaño de muestra y representatividad', 'Evalúa si los datos observados reflejan adecuadamente a la población.'),
     Lesson('Falacias de autoridad y popularidad', 'Identifica por qué fama, cargo o número de seguidores no sustituyen la evidencia.'),
     Lesson('Incertidumbre, intervalos y límites de las estimaciones', 'Interpreta rangos y reconoce por qué una estimación no es una certeza.'),
+    Lesson('Muestras autoseleccionadas y encuestas en línea', 'Analiza por qué las respuestas voluntarias pueden no representar a toda una población.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -103,6 +108,7 @@ const modules = <Module>[
     Lesson('Caso: investigar una afirmación viral', 'Rastrea el origen, verifica pruebas y separa hechos de interpretaciones.'),
     Lesson('Caso: detectar un conflicto de interés', 'Examina incentivos, transparencia y evidencia en una recomendación ficticia.'),
     Lesson('Caso: verificar la identidad de una entidad', 'Comprueba la identidad legal y evita confiar en perfiles o contactos suplantados.')
+    Lesson('Caso: evaluar una noticia de ciberincidente', 'Separa hechos confirmados, declaraciones y aspectos aún no verificados en una noticia ficticia.'),
   ]),
 ];
 
@@ -179,6 +185,12 @@ const lessonDetails = <String, String>{
   'Fraudes de soporte técnico y suplantación': 'Un estafador puede hacerse pasar por personal de soporte, seguridad o una empresa conocida y afirmar que existe un problema urgente. Puede contactar por llamadas, mensajes o perfiles falsos y pedir contraseñas, códigos, acceso remoto o pagos. El soporte legítimo no necesita que entregues secretos de autenticación. Finaliza el contacto inesperado y verifica la situación mediante los canales oficiales que busques por separado. No instales herramientas ni abras enlaces enviados por quien te presiona. Si eres menor, solicita ayuda de una persona adulta de confianza antes de responder.',
   'Incertidumbre, intervalos y límites de las estimaciones': 'Una estimación resume lo que sugieren ciertos datos y supuestos; un intervalo expresa un rango de valores compatibles con un método y nivel de confianza definidos. Un intervalo no significa que todos los valores sean igualmente probables ni que el resultado futuro tenga que quedar dentro de él. El rango depende de la calidad de los datos, el modelo, el tamaño de la muestra y las condiciones consideradas. Comunica los supuestos, el método y las limitaciones, y evita presentar una cifra puntual como certeza.',
   'Caso: verificar la identidad de una entidad': 'Imagina que recibes un mensaje de una entidad que dice ofrecer un servicio y solicita información personal. No te fíes únicamente del logotipo, el nombre visible o una cuenta con muchos seguidores. Busca por separado el sitio oficial y los datos legales de la entidad; compara el dominio, los canales de contacto y los avisos publicados por organismos competentes. Comprueba que el mensaje procede de un canal auténtico y que las condiciones coinciden con la documentación oficial. Si hay diferencias, urgencia o solicitudes de códigos privados, detén la interacción y pide apoyo a una persona adulta de confianza.',
+  'Impuestos y registros financieros personales': 'Los ingresos, gastos y operaciones pueden tener implicaciones tributarias distintas según el país y la situación de cada persona. Mantener registros claros —fechas, conceptos, comprobantes y documentos emitidos por las entidades— facilita entender la propia actividad y responder a consultas legítimas. Las reglas cambian y no deben deducirse de publicaciones en redes sociales. Para conocer obligaciones concretas, consulta fuentes oficiales de la autoridad tributaria correspondiente y solicita orientación de un adulto responsable o profesional autorizado. Esta lección explica la importancia de documentar; no ofrece asesoramiento tributario individual.',
+  'Privacidad y transparencia en cadenas públicas': 'Muchas cadenas públicas permiten que cualquier persona consulte los registros almacenados, pero una dirección criptográfica no muestra necesariamente el nombre real de su titular. Aun así, los patrones de actividad pueden relacionarse con información externa y reducir la privacidad. Transparencia del registro no significa anonimato completo. Evita publicar datos personales que permitan vincular una identidad con direcciones o movimientos. Las características de privacidad varían según la red, sus herramientas y la información que se comparte fuera de ella.',
+  'Promedios, medianas y valores atípicos': 'La media se calcula sumando los valores y dividiendo entre la cantidad de observaciones; la mediana es el valor central después de ordenar los datos. Un valor atípico puede desplazar mucho la media y afectar menos a la mediana. Por eso conviene observar ambas medidas, la distribución y el contexto antes de resumir una serie. Ninguna medida describe por sí sola toda la información: informa el tamaño de la muestra, el periodo, las unidades y el método de recopilación.',
+  'Dispositivos compartidos y redes públicas': 'En un equipo compartido, otras personas pueden tener acceso a sesiones abiertas, archivos descargados o información guardada por el navegador. En una red pública tampoco controlas quién administra la conexión ni cómo se configura. Evita introducir información sensible en dispositivos que no administras, no guardes contraseñas y cierra las sesiones al terminar. Mantén el sistema actualizado y utiliza conexiones cifradas. Si sospechas que una cuenta quedó expuesta, pide ayuda a una persona adulta de confianza y sigue el proceso oficial de seguridad del servicio.',
+  'Muestras autoseleccionadas y encuestas en línea': 'Una encuesta abierta en internet suele recibir respuestas de personas que deciden participar por sí mismas. Quienes responden pueden tener más interés, tiempo o experiencias intensas que quienes no participan. Ese mecanismo de autoselección puede sesgar los resultados y hace que no sea correcto generalizarlos automáticamente a toda la población. Para valorar una encuesta, revisa cómo se invitó a participar, quién podía responder, cuántas respuestas hubo, qué preguntas se formularon y qué población se pretende describir.',
+  'Caso: evaluar una noticia de ciberincidente': 'Lee una noticia ficticia que afirma que un servicio sufrió un incidente informático. Separa cuatro elementos: hechos confirmados por documentación, declaraciones atribuidas a la organización, interpretaciones del periodista y preguntas aún abiertas. Comprueba la fecha, el autor y si hay comunicados oficiales o avisos de organismos competentes. No confundas una interrupción con una filtración de datos si no existe evidencia de ello. Actualiza la conclusión cuando aparezcan datos verificables y evita compartir rumores o información personal de posibles afectados.',
   'Caso: comparar dos informes': 'Dos informes ficticios describen el mismo incidente con conclusiones diferentes. Compara quién los elaboró, cuándo se publicaron, qué datos utilizaron, cómo definieron el alcance y qué limitaciones reconocen. Busca documentos originales y distingue hechos observados de interpretaciones. Si la evidencia no permite resolver una discrepancia, indícala como incertidumbre en vez de elegir el informe más convincente por su presentación.'
 };
 
@@ -239,6 +251,12 @@ const glossary = <String, String>{
   'Dato faltante': 'Valor esperado que no está disponible en un conjunto de datos.',
   'Suplantación': 'Engaño que imita la identidad de una persona u organización.',
   'Intervalo de estimación': 'Rango calculado mediante un método para expresar incertidumbre.',
+  'Registro financiero': 'Documento que conserva datos y comprobantes de ingresos, gastos o movimientos.',
+  'Privacidad en blockchain': 'Grado en que la actividad y sus vínculos con identidades pueden ser observados.',
+  'Mediana': 'Valor central de un conjunto de datos ordenado.',
+  'Valor atípico': 'Observación que se aleja notablemente del patrón general de los datos.',
+  'Muestra autoseleccionada': 'Grupo formado por personas que deciden participar voluntariamente.',
+  'Hecho confirmado': 'Afirmación respaldada por evidencia verificable y atribuible.',
   'Incentivo económico': 'Beneficio monetario que puede influir en una decisión o recomendación.'
 };
 
@@ -449,7 +467,25 @@ const quizQuestions = <QuizQuestion>[
     'Instalar cualquier herramienta que recomiende',
     'Verificar por un canal oficial independiente y no compartir secretos',
     'Pagar para evitar que bloqueen la cuenta',
-  ], 2, 'La suplantación suele usar urgencia y pedir accesos. Verifica por separado y protege contraseñas y códigos.')
+  ], 2, 'La suplantación suele usar urgencia y pedir accesos. Verifica por separado y protege contraseñas y códigos.'),
+  QuizQuestion('¿Qué describe mejor la mediana?', [
+    'La suma de todos los valores',
+    'El valor central de los datos ordenados',
+    'El valor más grande siempre',
+    'La cantidad de observaciones faltantes',
+  ], 1, 'La mediana es el valor central de una serie ordenada y suele verse menos afectada por valores extremos que la media.'),
+  QuizQuestion('¿Qué limitación puede tener una encuesta abierta en redes?', [
+    'Siempre representa a toda la población',
+    'No puede contener preguntas',
+    'Puede atraer respuestas de personas que se autoseleccionan',
+    'No necesita indicar cuándo se realizó',
+  ], 2, 'Las personas que deciden participar pueden diferir de quienes no responden, lo que limita la representatividad.'),
+  QuizQuestion('¿Qué debes hacer al leer una noticia sobre un supuesto ciberincidente?', [
+    'Compartirla antes de verificar',
+    'Asumir que toda interrupción implica robo de datos',
+    'Separar hechos confirmados de declaraciones y aspectos no verificados',
+    'Confiar solo en capturas sin fecha',
+  ], 2, 'Una evaluación cuidadosa distingue evidencia, declaraciones e incertidumbre y consulta fuentes atribuibles.')
 ];
 
 class EduTradingApp extends StatelessWidget {
