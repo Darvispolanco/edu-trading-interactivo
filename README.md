@@ -1,23 +1,34 @@
 # EduTrading Interactivo
 
-Aplicación educativa Flutter para aprender trading de criptomonedas mediante lecciones, escenarios simulados y una cuenta demo sin dinero real.
+Aplicación Flutter de educación financiera y alfabetización sobre criptomonedas, blockchain, volatilidad, lectura descriptiva de datos, seguridad digital y prevención de estafas.
 
-## Principios
-- Saldo inicial ficticio: USD 1,000,000.
-- Sin depósitos, retiros ni conexión a exchanges.
-- Evaluar la calidad del proceso, no solo si una operación termina en ganancia o pérdida.
-- El laboratorio revela velas progresivamente y no expone datos futuros.
-- Lecciones, diccionario y progreso diseñados para funcionar sin conexión.
+## Enfoque de seguridad
+- Contenido educativo, no asesoramiento financiero.
+- No permite comprar ni vender activos.
+- No se conecta a exchanges, wallets ni cuentas financieras.
+- No proporciona señales, puntos de entrada/salida ni recomendaciones operativas.
+- Los ejemplos de datos son ficticios y sirven únicamente para aprender a describir variaciones.
+- El progreso académico se guarda localmente en el dispositivo.
 
 ## Requisitos y ejecución
 Instala Flutter estable y ejecuta:
 
 ```bash
 flutter pub get
+flutter analyze
+flutter test
 flutter run
 ```
 
-## Estado
-Base inicial de navegación y pantallas. El motor de órdenes, comisiones, historial, almacenamiento local y evaluación didáctica se implementarán en etapas y deberán tener pruebas automatizadas.
+## Contenido
+1. Fundamentos financieros.
+2. Blockchain.
+3. Información de mercado y lectura descriptiva.
+4. Riesgos y protección.
+5. Pensamiento crítico.
+6. Evaluación integradora.
 
-**Aviso:** el saldo y las operaciones son ficticios. El contenido es educativo y no constituye asesoramiento financiero.
+## Estado
+La aplicación contiene navegación, seis módulos, diccionario, laboratorio conceptual con revelado progresivo de datos y seguimiento local de lecciones. Los contenidos ampliados, evaluaciones y narración se desarrollarán por etapas.
+
+**Aviso:** no es una plataforma de inversión ni de operaciones financieras. Los ejemplos no representan precios actuales ni predicen resultados.
