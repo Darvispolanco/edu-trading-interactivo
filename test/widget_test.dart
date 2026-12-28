@@ -105,6 +105,30 @@ void main() {
     expect(find.text('Reconocer una conclusión apresurada'), findsOneWidget);
   });
 
+  testWidgets('practice lab continues into six additional unique exercises', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Conceptos').last);
+    await tester.pumpAndSettle();
+
+    final correctAnswers = [
+      'Primero subió y después bajó',
+      'Solo se observa un aumento en ese tramo',
+      '25 %',
+      'Buscar fecha, definición y metodología',
+      '150 unidades',
+      'Pedir evidencia verificable y contrastar fuentes',
+    ];
+    for (final answer in correctAnswers) {
+      await tester.tap(find.text(answer));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Siguiente ejercicio'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Distinguir inflación y poder adquisitivo'), findsOneWidget);
+    expect(find.textContaining('12 ejercicios'), findsOneWidget);
+  });
+
   testWidgets('lesson progress persists and can be reset', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
