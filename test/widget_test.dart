@@ -101,20 +101,20 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 114 lecciones'), findsOneWidget);
+    expect(find.text('1 / 120 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 114 lecciones'), findsOneWidget);
+    expect(find.text('1 / 120 lecciones'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 114 lecciones'), findsOneWidget);
+    expect(find.text('0 / 120 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -150,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 55'), findsOneWidget);
+    expect(find.text('Pregunta 1 de 58'), findsOneWidget);
     expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
     await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
     await tester.pumpAndSettle();
@@ -462,6 +462,26 @@ void main() {
       ('Riesgos y protección', 'Interrupciones y continuidad del servicio', 'Una plataforma puede experimentar'),
       ('Pensamiento crítico', 'Jerarquía y trazabilidad de la evidencia', 'Una afirmación es más verificable'),
       ('Evaluación integradora', 'Caso: elaborar un balance personal ficticio', 'Caso ficticio: una persona'),
+    ];
+    for (final item in cases) {
+      await _openLessonInModule(tester, item.$1, item.$2);
+      expect(find.textContaining(item.$3), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+  testWidgets('final six curriculum lessons open with complete explanations', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    final cases = [
+      ('Fundamentos financieros', 'Liquidez y solvencia personal', 'La liquidez describe'),
+      ('Blockchain', 'Redes públicas y permisionadas', 'En una red pública'),
+      ('Información de mercado', 'Unidades, escalas y normalización', 'No compares directamente'),
+      ('Riesgos y protección', 'Dependencia de proveedores externos', 'Una aplicación puede depender'),
+      ('Pensamiento crítico', 'Hipótesis comprobables y falsabilidad', 'Una hipótesis comprobable'),
+      ('Evaluación integradora', 'Caso: revisar un informe de reservas ficticio', 'Un informe ficticio declara'),
     ];
     for (final item in cases) {
       await _openLessonInModule(tester, item.$1, item.$2);
