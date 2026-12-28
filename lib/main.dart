@@ -39,6 +39,7 @@ const modules = <Module>[
     Lesson('Interés simple y compuesto', 'Distingue dos formas de calcular intereses.'),
     Lesson('Inflación: nominal y real', 'Distingue el cambio nominal del poder adquisitivo real.'),
     Lesson('Presupuesto anual y gastos irregulares', 'Distribuye gastos anuales previsibles en un presupuesto mensual.'),
+    Lesson('Depreciación de bienes duraderos', 'Comprende cómo el desgaste afecta al valor contable de un bien.'),
   ]),
   Module('Blockchain', 'Comprende la tecnología de registros compartidos.', [
     Lesson('Bloques y transacciones', 'Cómo se agrupan y enlazan registros.'),
@@ -58,6 +59,7 @@ const modules = <Module>[
     Lesson('Oferta circulante y oferta total', 'Diferencia dos medidas de cantidad de tokens.'),
     Lesson('Inmutabilidad y correcciones', 'Comprende cómo se corrigen registros sin borrar su historial.'),
     Lesson('Identificadores de transacciones', 'Comprende qué representa un identificador de registro.'),
+    Lesson('Marcas de tiempo en registros', 'Distingue la hora registrada de la hora de un hecho externo.'),
   ]),
   Module('Información de mercado', 'Aprende a describir datos sin convertirlos en instrucciones operativas.', [
     Lesson('Precio y capitalización', 'Qué representan estas cifras y qué no permiten concluir.'),
@@ -77,6 +79,7 @@ const modules = <Module>[
     Lesson('Porcentajes y puntos porcentuales', 'Distingue cambios relativos de diferencias entre porcentajes.'),
     Lesson('Datos ajustados por estacionalidad', 'Reconoce por qué ciertos informes separan patrones de calendario.'),
     Lesson('Revisiones de datos publicados', 'Reconoce por qué una cifra histórica puede cambiar tras su publicación.'),
+    Lesson('Índices con base 100', 'Interpreta un índice estadístico respecto a su periodo base.'),
   ]),
   Module('Riesgos y protección', 'Identifica peligros frecuentes del ecosistema digital.', [
     Lesson('Volatilidad extrema', 'Por qué los cambios de valor pueden ser rápidos e impredecibles.'),
@@ -97,6 +100,7 @@ const modules = <Module>[
     Lesson('Lectura de comisiones y costos', 'Identifica costos explícitos e implícitos en documentos.'),
     Lesson('Plazos de cancelación y renovación', 'Identifica fechas y condiciones de renovación en contratos de servicios.'),
     Lesson('Reembolsos y condiciones de devolución', 'Distingue el reembolso de la cancelación de un servicio.'),
+    Lesson('Conservación de comprobantes', 'Reconoce la utilidad de conservar recibos y documentos de servicios.'),
   ]),
   Module('Pensamiento crítico', 'Evalúa afirmaciones y evita decisiones basadas en presión o rumores.', [
     Lesson('Probabilidad e incertidumbre', 'Diferencia entre posibilidad, probabilidad y certeza.'),
@@ -115,6 +119,7 @@ const modules = <Module>[
     Lesson('Gráficos con ejes truncados', 'Reconoce cómo la escala influye en la interpretación visual.'),
     Lesson('Diferencia entre error y precisión', 'Distingue la cercanía al valor real de la consistencia de las mediciones.'),
     Lesson('Tamaño del intervalo de confianza', 'Interpreta la amplitud de un intervalo estadístico.'),
+    Lesson('Definiciones operativas', 'Examina cómo una definición determina lo que mide un estudio.'),
   ]),
   Module('Evaluación integradora', 'Demuestra comprensión de los conceptos y sus riesgos.', [
     Lesson('Caso: volatilidad', 'Describe una serie ficticia y explica por qué no predice el futuro.'),
@@ -133,10 +138,17 @@ const modules = <Module>[
     Lesson('Caso: comparar porcentajes en un informe', 'Interpreta un cambio porcentual en un informe ficticio.'),
     Lesson('Caso: comparar ingresos y precios', 'Compara cambios nominales con cambios en poder adquisitivo.'),
     Lesson('Caso: revisar un informe provisional', 'Identifica cambios entre versiones de un informe ficticio.'),
+    Lesson('Caso: comparar definiciones de un indicador', 'Detecta diferencias de definición antes de comparar dos informes.'),
   ]),
 ];
 
 const lessonDetails = <String, String>{
+  'Caso: comparar definiciones de un indicador': 'Un informe cuenta visitas y otro personas únicas. Aunque ambos publiquen cifras correctas, no miden lo mismo. Identifica la unidad de análisis y solicita datos comparables antes de concluir que existe una contradicción.',
+  'Definiciones operativas': 'Si dos informes definen de manera distinta un usuario activo, sus cifras pueden diferir sin que uno sea falso. Antes de compararlos, revisa la definición, el periodo y la población.',
+  'Conservación de comprobantes': 'Un recibo con fecha, concepto y monto ayuda a documentar una reclamación. Conserva copias de forma privada y consulta los canales oficiales del consumidor si existe una discrepancia.',
+  'Índices con base 100': 'Si un índice ficticio vale 120 con base 100, su nivel está 20 % por encima de la base. Esto no significa que todos sus componentes hayan aumentado 20 % ni permite predecir el futuro.',
+  'Marcas de tiempo en registros': 'Una marca de tiempo indica una referencia temporal del registro. No demuestra por sí sola cuándo ocurrió un hecho fuera de la red; también importan las reglas del protocolo y la fuente del dato.',
+  'Depreciación de bienes duraderos': 'Un equipo ficticio de 600 unidades con vida útil de seis años y valor residual cero puede registrar 100 unidades de depreciación anual mediante el método lineal. Es una asignación contable, no un precio de venta garantizado.',
   'Caso: revisar un informe provisional': 'Un informe ficticio estima 100 unidades en marzo y luego revisa la cifra a 108 al recibir registros atrasados. La diferencia entre versiones no significa que el fenómeno haya crecido ocho unidades después de marzo. Comprueba fecha, metodología y motivo de revisión.',
   'Tamaño del intervalo de confianza': 'Un intervalo más ancho suele expresar menor precisión de una estimación bajo los mismos supuestos. El nivel de confianza describe el procedimiento estadístico, no una garantía de que una cifra individual sea correcta.',
   'Reembolsos y condiciones de devolución': 'Cancelar puede impedir cobros futuros sin devolver pagos anteriores. Las condiciones de reembolso dependen del contrato y de la legislación aplicable. Conserva los comprobantes y consulta las condiciones oficiales.',
@@ -334,6 +346,25 @@ class QuizQuestion {
 }
 
 const quizQuestions = <QuizQuestion>[
+  QuizQuestion('¿Qué indica un índice de 120 con base 100?', [
+    'Un nivel 20 % superior a la base',
+    'Una garantía de crecimiento futuro',
+    'Que todos los componentes subieron igual',
+    'Una caída del 20 %',
+  ], 0, 'El índice compara el nivel observado con el periodo base.'),
+  QuizQuestion('¿Son directamente comparables visitas y personas únicas?', [
+    'Sí, siempre',
+    'No, son unidades de análisis diferentes',
+    'Solo si el informe es reciente',
+    'Sí, si ambas cifras son grandes',
+  ], 1, 'Una persona puede realizar varias visitas; las definiciones deben coincidir.'),
+  QuizQuestion('¿Qué representa la depreciación lineal?', [
+    'Una garantía de precio de venta',
+    'Una predicción del mercado',
+    'Una asignación del valor depreciable a lo largo de la vida útil',
+    'Un ingreso automático',
+  ], 2, 'La depreciación distribuye contablemente el valor depreciable.'),
+
   QuizQuestion('¿Qué describe mejor una blockchain?', [
     'Una base de datos distribuida con registros enlazados',
     'Una garantía de ganancias',
