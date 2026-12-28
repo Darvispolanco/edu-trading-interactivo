@@ -650,4 +650,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nueva situación de práctica'), findsNothing);
   });
+
+  testWidgets('lab includes five advanced data integrity and chart interpretation topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+
+    for (final title in [
+      'Marcas de tiempo y zonas horarias',
+      'Series ajustadas y eventos corporativos',
+      'Escalas lineales y logarítmicas',
+      'Sesiones, cierres y discontinuidades',
+      'Indicadores derivados y sensibilidad',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
 }
