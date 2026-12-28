@@ -947,7 +947,7 @@ class _ConceptsPageState extends State<ConceptsPage> {
       context: 'Un caso didáctico tiene 1,000 unidades disponibles, gastos necesarios de 650 y un gasto opcional de 200.',
       question: '¿Cuánto quedaría después de esos gastos?',
       options: ['150 unidades', '250 unidades', '350 unidades'],
-      correct: 1,
+      correct: 0,
       explanation: '1,000 − 650 − 200 = 150. La opción correcta es 150 unidades. El ejercicio enseña a registrar ingresos y gastos, no a decidir inversiones.',
     ),
     _LabExercise(
