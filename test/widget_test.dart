@@ -64,6 +64,33 @@ void main() {
     expect(find.text('1 de 6 criterios revisados'), findsOneWidget);
   });
 
+  testWidgets('lesson progress persists and can be reset', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Academia').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fundamentos financieros'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Progreso').last);
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 24 lecciones'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Progreso').last);
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 24 lecciones'), findsOneWidget);
+
+    await tester.tap(find.text('Reiniciar progreso'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 / 24 lecciones'), findsOneWidget);
+  });
+
   testWidgets('knowledge quiz explains answers', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
