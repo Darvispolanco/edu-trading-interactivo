@@ -1154,16 +1154,6 @@ class _MarketChartPainter extends CustomPainter {
   bool shouldRepaint(covariant _MarketChartPainter oldDelegate) => oldDelegate.offset!=offset || oldDelegate.topicIndex!=topicIndex;
 }
 
-class _LabExercise {
-  const _LabExercise({required this.title, required this.context, required this.question, required this.options, required this.correct, required this.explanation});
-  final String title;
-  final String context;
-  final String question;
-  final List<String> options;
-  final int correct;
-  final String explanation;
-}
-
 class SafetyPage extends StatefulWidget {
   const SafetyPage({super.key});
 
