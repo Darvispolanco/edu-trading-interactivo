@@ -1054,10 +1054,50 @@ class _ConceptsPageState extends State<ConceptsPage> {
       prompt: 'Dos proveedores publican valores distintos para el mismo periodo y no explican su hora de corte. ¿Cuál es la respuesta más rigurosa?',
       options: ['Elegir el valor que parece más conveniente', 'Promediarlos sin revisar nada', 'Suspender la conclusión y verificar horarios, unidades y metodología', 'Afirmar que ambos manipulan datos'],
       correct: 2,
-      topicIndex: 17,
+      topicIndex: 16,
       explanation: 'La discrepancia puede deberse a horarios, fuentes, unidades o métodos distintos. Antes de concluir, hay que hacer comparables los datos y documentar lo que siga sin resolverse.',
     ),
-  ];
+,
+    _PracticeScenario(
+      title: 'Normaliza marcas de tiempo',
+      prompt: 'Dos registros muestran las 09:00, pero uno está en UTC y otro en hora local UTC−5. ¿Qué debes hacer antes de unir las series?',
+      options: ['Ordenarlos solo por la hora escrita', 'Convertir ambos a una misma referencia temporal', 'Eliminar la fecha', 'Suponer que representan el mismo instante'],
+      correct: 1,
+      topicIndex: 17,
+      explanation: 'La misma hora escrita puede representar instantes diferentes. Normalizar la referencia temporal permite ordenar y comparar observaciones sin desplazarlas accidentalmente.',
+    ),
+    _PracticeScenario(
+      title: 'Identifica una serie ajustada',
+      prompt: 'Un proveedor ofrece dos columnas históricas para el mismo activo: una ajustada por eventos corporativos y otra sin ajustes. ¿Qué comparación es correcta?',
+      options: ['Mezclarlas sin documentarlo', 'Tratar ambas como si fueran idénticas', 'Identificar la metodología y comparar series del mismo tipo', 'Descartar siempre la serie sin ajustes'],
+      correct: 2,
+      topicIndex: 18,
+      explanation: 'Las dos series pueden responder a definiciones legítimas diferentes. La comparación requiere conocer qué eventos incorpora cada una y mantener una metodología coherente.',
+    ),
+    _PracticeScenario(
+      title: 'Lee la escala del gráfico',
+      prompt: 'Una gráfica cambia de escala lineal a logarítmica y la pendiente parece distinta. ¿Qué explica mejor el cambio visual?',
+      options: ['La escala transforma la distancia representada', 'Los datos necesariamente fueron alterados', 'La escala logarítmica elimina la volatilidad', 'La pendiente visual demuestra causalidad'],
+      correct: 0,
+      topicIndex: 19,
+      explanation: 'Las escalas representan las variaciones de manera diferente. Antes de comparar pendientes, hay que leer las etiquetas del eje y conocer la transformación usada.',
+    ),
+    _PracticeScenario(
+      title: 'Distingue cierre de dato perdido',
+      prompt: 'Una serie no contiene observaciones durante el fin de semana y el proveedor declara que la fuente no opera esos días. ¿Qué descripción es más precisa?',
+      options: ['Faltan datos por un fallo confirmado', 'Es una pausa compatible con el calendario declarado', 'El valor permaneció constante', 'La serie debe interpolarse automáticamente'],
+      correct: 1,
+      topicIndex: 20,
+      explanation: 'La ausencia puede corresponder al calendario normal de la fuente. Se debe documentar la sesión y no inventar observaciones para llenar el intervalo.',
+    ),
+    _PracticeScenario(
+      title: 'Examina un indicador derivado',
+      prompt: 'Dos analistas calculan el mismo indicador con ventanas de distinta duración y obtienen curvas diferentes. ¿Qué factor debe revisarse?',
+      options: ['Solo el color de las curvas', 'La fórmula, los parámetros y los datos de entrada', 'Cuál curva parece más atractiva', 'Suponer que una predice con certeza el futuro'],
+      correct: 1,
+      topicIndex: 21,
+      explanation: 'Los parámetros afectan la transformación de los datos históricos. Para comparar resultados hay que documentar fórmula, ventana y fuente; ningún indicador garantiza resultados futuros.',
+    )  ];
 
   static const topics = <_MarketTopic>[
     _MarketTopic('Velas japonesas', 'Una vela resume cuatro datos de un intervalo: apertura, máximo, mínimo y cierre. El cuerpo muestra la diferencia entre apertura y cierre; las mechas muestran extremos observados. Una vela aislada no explica todo el contexto.', 'Lee primero la escala, el intervalo y los cuatro valores. No confundas una vela grande con una garantía de continuidad.'),
@@ -1076,7 +1116,13 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Correlación y variables externas', 'Dos series pueden variar al mismo tiempo sin que una cause la otra. Una tercera variable, una coincidencia o una selección de datos puede explicar parte de la asociación.', 'Describe primero lo observado y luego identifica qué evidencia haría falta para investigar una posible relación causal.'),
     _MarketTopic('Muestreo y sesgo de selección', 'Una muestra voluntaria o tomada de un solo grupo puede no representar a la población completa. Más respuestas no garantizan representatividad si el método de selección está sesgado.', 'Pregunta quién pudo participar, quién quedó fuera, cómo se reclutó la muestra y si el método se documentó.'),
     _MarketTopic('Cobertura y profundidad de datos', 'Una cifra agregada depende de qué fuentes incluye, cómo elimina duplicados y qué unidades suma. Una fuente aislada puede describir solo una parte de la actividad observada.', 'Compara cobertura, periodo, unidad y metodología antes de interpretar diferencias entre informes.'),
-    _MarketTopic('Discrepancias entre proveedores', 'Dos proveedores pueden mostrar cifras distintas por diferencias de horario, redondeo, cobertura, filtros o metodología. Una discrepancia no demuestra por sí sola manipulación.', 'Conserva ambas cifras, identifica sus metadatos y evita promediarlas hasta confirmar que miden lo mismo.')
+    _MarketTopic('Discrepancias entre proveedores', 'Dos proveedores pueden mostrar cifras distintas por diferencias de horario, redondeo, cobertura, filtros o metodología. Una discrepancia no demuestra por sí sola manipulación.', 'Conserva ambas cifras, identifica sus metadatos y evita promediarlas hasta confirmar que miden lo mismo.'),
+
+    _MarketTopic('Marcas de tiempo y zonas horarias', 'Una observación necesita una fecha, hora y referencia de zona horaria para ubicarse correctamente. Dos registros con la misma hora escrita pueden representar instantes distintos si usan zonas horarias diferentes o no documentan el horario de verano.', 'Verifica si la marca temporal está en UTC o en hora local, cómo se manejan los cambios de horario y si los registros están ordenados. No unas series por la hora escrita sin normalizar su referencia.'),
+    _MarketTopic('Series ajustadas y eventos corporativos', 'Algunas series históricas se ajustan para reflejar eventos como divisiones de acciones o distribuciones. El valor ajustado puede diferir del precio histórico observado; ambos responden a definiciones distintas.', 'Comprueba si la serie es ajustada o no ajustada, qué eventos incorpora y qué metodología declara el proveedor. No mezcles ambas versiones en una misma comparación sin explicarlo.'),
+    _MarketTopic('Escalas lineales y logarítmicas', 'Una escala lineal asigna la misma distancia visual a cambios absolutos iguales. Una escala logarítmica representa proporciones iguales con distancias parecidas, por lo que puede cambiar la impresión visual de una tendencia.', 'Lee las etiquetas y unidades de ambos ejes antes de comparar pendientes. La apariencia de una línea depende de la escala; describe siempre qué transformación utiliza el gráfico.'),
+    _MarketTopic('Sesiones, cierres y discontinuidades', 'En series asociadas a horarios de actividad, pueden existir pausas por cierres programados, fines de semana o calendarios específicos. Un salto entre sesiones no equivale necesariamente a un dato perdido.', 'Consulta el calendario y el horario de la fuente. Distingue una pausa esperada de una interrupción técnica y evita conectar segmentos como si hubiera observaciones continuas.'),
+    _MarketTopic('Indicadores derivados y sensibilidad', 'Un indicador técnico transforma datos anteriores mediante una fórmula y parámetros elegidos. Distintos periodos, fuentes o métodos pueden producir resultados diferentes; el indicador no añade certeza ni demuestra por sí mismo una explicación.', 'Identifica la fórmula, ventana, parámetros y datos de entrada. Compara cómo cambia el resultado al modificar un parámetro y recuerda que sigue siendo una transformación de datos históricos.')
   ];
 
   @override
