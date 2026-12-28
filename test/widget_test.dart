@@ -3,19 +3,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:edu_trading_interactivo/main.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   setUp(() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('shows EduTrading home and fictional starting balance', (tester) async {
+  testWidgets('opens the educational home screen', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
 
     expect(find.text('EDUTRADING'), findsOneWidget);
-    expect(find.text('$1,000,000.00'), findsOneWidget);
+    expect(find.text('Aprende a comprender\nla economía digital.'), findsOneWidget);
   });
 
-  testWidgets('navigation opens academy and laboratory', (tester) async {
+  testWidgets('navigation opens academy, concepts and safety', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
 
@@ -23,8 +25,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Aprende paso a paso'), findsOneWidget);
 
-    await tester.tap(find.text('Laboratorio').last);
+    await tester.tap(find.text('Conceptos').last);
     await tester.pumpAndSettle();
-    expect(find.text('Secuencia de práctica: estructura del precio'), findsOneWidget);
+    expect(find.text('Observa datos ficticios'), findsOneWidget);
+
+    await tester.tap(find.text('Seguridad').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Protege tu información'), findsOneWidget);
   });
 }
