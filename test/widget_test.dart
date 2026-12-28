@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:edu_trading_interactivo/main.dart';
@@ -14,7 +15,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('EDUTRADING'), findsOneWidget);
-    expect(find.text('Aprende a comprender\nla economía digital.'), findsOneWidget);
+    expect(find.text('Aprende a comprender\\nla economía digital.'), findsOneWidget);
   });
 
   testWidgets('navigation opens academy, concepts and safety', (tester) async {
