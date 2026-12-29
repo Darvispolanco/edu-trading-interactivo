@@ -2,6 +2,7 @@
 """Install EduTrading Interactivo launcher icon into a generated Flutter Android project."""
 from pathlib import Path
 import shutil
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = ROOT / "android" / "app" / "src" / "main" / "res"
@@ -21,4 +22,15 @@ for source_name, destination in targets.items():
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ASSETS / source_name, destination)
 
-print("EduTrading Interactivo launcher icon installed.")
+manifest = ANDROID / "AndroidManifest.xml"
+manifest_text = manifest.read_text(encoding="utf-8")
+manifest_text, replacements = re.subn(
+    r'android:label="[^"]*"',
+    'android:label="EduTrading Interactivo"',
+    manifest_text,
+    count=1,
+)
+if replacements:
+    manifest.write_text(manifest_text, encoding="utf-8")
+
+print("EduTrading Interactivo launcher icon and app label installed.")
