@@ -117,6 +117,8 @@ void main() {
     expect(simulatorLists, findsWidgets);
     await tester.drag(simulatorLists.last, const Offset(0, -900));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('COHERENCIA CON EL GRÁFICO'));
+    await tester.pumpAndSettle();
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
     expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
     expect(find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty || find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty, isTrue);
