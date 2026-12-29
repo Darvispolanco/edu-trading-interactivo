@@ -993,4 +993,26 @@ void main() {
     }
   });
 
+
+  testWidgets('lab adds five unique validation and label quality topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Validación cruzada agrupada',
+      'Validación cruzada anidada',
+      'Acuerdo entre evaluadores y kappa',
+      'Ruido y errores en las etiquetas',
+      'Evaluación desglosada por subgrupos sintéticos',
+      'Separa grupos en la validación',
+      'Distingue los ciclos de validación',
+      'Interpreta el acuerdo entre evaluadores',
+      'Detecta ruido en las etiquetas',
+      'Compara resultados por subgrupos',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
