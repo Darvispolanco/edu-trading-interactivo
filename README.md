@@ -14,9 +14,11 @@ Aplicación Flutter de educación financiera y alfabetización sobre criptomoned
 - El progreso académico se guarda localmente en el dispositivo.
 
 ## Requisitos y ejecución
-Instala Flutter estable y ejecuta:
+Instala Flutter estable y ejecuta. Para generar también el icono de la aplicación en Android, crea primero la plataforma y aplica el recurso de marca:
 
 ```bash
+flutter create --platforms=android .
+python3 tool/install_android_icon.py
 flutter pub get
 flutter analyze
 flutter test
@@ -126,3 +128,7 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Ampliación de validación y calidad de etiquetas:** se incorporaron cinco temas y cinco escenarios originales sobre validación cruzada agrupada y anidada, acuerdo entre evaluadores, ruido en etiquetas y evaluación desglosada por subgrupos sintéticos. Se añadió ayuda contextual y cobertura de widgets. Total actualizado: **102 temas y 100 escenarios guiados**. Los ejemplos usan datos ficticios, categorías no sensibles y evaluación metodológica; no generan señales ni instrucciones de operación.
+
+
+## Identidad visual e icono Android
+El icono de EduTrading Interactivo combina un birrete, un libro abierto y barras de datos sintéticos en azul marino, azul y dorado. GitHub Actions lo instala en los recursos Android después de generar el proyecto nativo, de modo que aparece como icono de la aplicación en el APK y en la pantalla previa a la instalación. Para una compilación local, ejecuta primero `flutter create --platforms=android .` y después `python3 tool/install_android_icon.py`.

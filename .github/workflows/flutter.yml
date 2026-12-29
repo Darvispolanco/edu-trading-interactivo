@@ -22,6 +22,8 @@ jobs:
           channel: stable
       - name: Generate Android platform scaffold
         run: flutter create --platforms=android .
+      - name: Install EduTrading launcher icon
+        run: python3 tool/install_android_icon.py
       - name: Resolve dependencies
         run: flutter pub get
       - name: Static analysis
