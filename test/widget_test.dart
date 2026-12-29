@@ -50,6 +50,9 @@ void main() {
     await tester.scrollUntilVisible(find.text('Avanzar vela'), 250, scrollable: labScroll);
     final advance = find.text('Avanzar vela');
     await tester.ensureVisible(advance);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(advance);
+    await tester.pumpAndSettle();
     await tester.tap(advance);
     await tester.pumpAndSettle();
     expect(find.text('Vela 2'), findsOneWidget);
@@ -81,7 +84,10 @@ void main() {
     await tester.tap(find.textContaining('Temas del laboratorio'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Velas japonesas'), findsOneWidget);
-    await tester.tap(find.textContaining('Escenarios prácticos'));
+    final scenariosTab = find.textContaining('Escenarios prácticos');
+    await tester.ensureVisible(scenariosTab);
+    await tester.pumpAndSettle();
+    await tester.tap(scenariosTab);
     await tester.pumpAndSettle();
     expect(find.textContaining('Lee el rango de una vela'), findsOneWidget);
     await tester.tap(find.text('Zonas y razonamiento'));
