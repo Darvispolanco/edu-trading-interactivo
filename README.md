@@ -99,3 +99,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Laboratorio: 57 temas y 55 escenarios guiados.** Se añadieron intervalos de predicción, heterocedasticidad, colinealidad, cobertura simultánea y sensibilidad a supuestos. Son ejercicios de interpretación estadística, sin señales operativas.
+
+
+**Laboratorio: 62 temas y 60 escenarios guiados.** Se incorporaron autocorrelación parcial, pruebas de permutación, estimación de densidad, sesgo de supervivencia y datos censurados. Los ejercicios son descriptivos y no generan señales operativas.
