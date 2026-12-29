@@ -113,15 +113,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Posición abierta: 1000 unidades'), findsOneWidget);
     expect(find.text('Evaluación de la compra'), findsOneWidget);
-    final accountFeedbackScroll = find.descendant(
-      of: find.byType(DemoTradingSimulatorPage),
-      matching: find.byType(Scrollable),
-    ).last;
-    await tester.scrollUntilVisible(
-      find.text('LECTURA DEL CONTEXTO'),
-      120,
-      scrollable: accountFeedbackScroll,
-    );
+    final simulatorLists = find.byType(ListView);
+    expect(simulatorLists, findsWidgets);
+    await tester.drag(simulatorLists.last, const Offset(0, -900));
     await tester.pumpAndSettle();
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
     expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
