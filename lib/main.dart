@@ -2398,6 +2398,47 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu motivo quedó registrado, pero es general y no identifica una medición concreta. $direction $alignment Para fundamentarlo mejor, indica qué máximos, mínimos, cierres o cambios de volatilidad observaste y qué evidencia podría contradecir tu idea.';
   }
 
+  Widget _buildZoneAnalysis() {
+    final sample = _candles.length > 20
+        ? _candles.sublist(_candles.length - 20)
+        : _candles;
+    final highest = sample.map((c) => c.high).reduce(math.max);
+    final lowest = sample.map((c) => c.low).reduce(math.min);
+    final span = math.max(highest - lowest, 0.0000001);
+    final relativePosition = ((_price - lowest) / span).clamp(0.0, 1.0);
+    final String zone;
+    final String explanation;
+    if (relativePosition <= 0.30) {
+      zone = 'PARTE BAJA DEL RANGO OBSERVADO';
+      explanation = 'El último valor está cerca del mínimo de estas 20 velas. Es una ubicación relativa, no una señal de compra: podría existir soporte, pero también una ruptura o datos insuficientes. Estudia si hubo varios rechazos, cuánto duraron y qué observaciones contradicen esa hipótesis.';
+    } else if (relativePosition >= 0.70) {
+      zone = 'PARTE ALTA DEL RANGO OBSERVADO';
+      explanation = 'El último valor está cerca del máximo de estas 20 velas. Eso no demuestra resistencia ni constituye una señal de venta: podría haber continuidad, una falsa ruptura o un cambio de contexto. Compara máximos, cierres y retrocesos antes de formular una explicación.';
+    } else {
+      zone = 'ZONA INTERMEDIA DEL RANGO';
+      explanation = 'El último valor está dentro de la parte central del rango reciente. No hay una referencia extrema clara en esta muestra. El ejercicio consiste en reconocer que puede faltar evidencia y que esperar para observar más datos es una conclusión válida.';
+    }
+    return Card(
+      color: panel,
+      margin: const EdgeInsets.only(top: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(9),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('LECTURA DEL CONTEXTO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
+            const SizedBox(height: 4),
+            Text(zone, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 10)),
+            const SizedBox(height: 4),
+            Text(explanation, style: const TextStyle(color: muted, fontSize: 9, height: 1.35)),
+            const SizedBox(height: 4),
+            const Text('Solo describe datos ficticios de la muestra; no recomienda comprar ni vender.', style: TextStyle(color: muted, fontSize: 8, fontStyle: FontStyle.italic)),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _buy() {
     final cost = _quantity * _price;
     if (cost > _cash) {
@@ -2660,7 +2701,7 @@ class _SimulatorGuideDialog extends StatelessWidget {
         width: screen.width * 0.96,
         height: screen.height * 0.92,
         child: DefaultTabController(
-          length: 3,
+          length: 4,
           child: Column(
             children: [
               Padding(
@@ -2682,6 +2723,7 @@ class _SimulatorGuideDialog extends StatelessWidget {
                   const Tab(text: 'Cómo funciona'),
                   Tab(text: 'Temas del laboratorio · ${topics.length}'),
                   Tab(text: 'Escenarios prácticos · ${scenarios.length}'),
+                  const Tab(text: 'Zonas y razonamiento'),
                 ],
               ),
               Expanded(
@@ -2689,6 +2731,7 @@ class _SimulatorGuideDialog extends StatelessWidget {
                   _buildOverview(),
                   _buildTopics(),
                   _buildScenarios(),
+                  _buildZoneLessons(),
                 ]),
               ),
             ],
@@ -2715,6 +2758,23 @@ class _SimulatorGuideDialog extends StatelessWidget {
       _GuideCard(title: '8. Evaluador pedagógico', body: 'Antes de actuar, escribe qué observaste y por qué. El evaluador contrasta tu explicación con el tramo reciente, identifica si coincide con la dirección observada y señala cuando faltan evidencias. Coincidir con el movimiento reciente no significa que una decisión sea correcta ni garantiza continuidad.'),
       _GuideCard(title: '9. Práctica y revisión', body: 'Usa los temas y escenarios de las otras pestañas para aprender conceptos, responder preguntas y revisar explicaciones. Describe datos, periodo, límites de la muestra y qué evidencia podría contradecir tu interpretación.'),
       _GuideCard(title: '10. Límites del entorno', body: 'No hay conexión con brokers, cuentas bancarias, órdenes reales, apalancamiento ni cotizaciones en vivo. Los resultados no predicen rendimientos y no deben trasladarse como instrucciones para operar con dinero real.'),
+    ],
+  );
+
+  Widget _buildZoneLessons() => ListView(
+    padding: const EdgeInsets.all(14),
+    children: const [
+      Text('No existen puntos universales de compra o venta', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+      SizedBox(height: 6),
+      Text('Esta guía enseña a interpretar escenarios ficticios, no a seguir señales. Una zona solo aporta contexto; nunca garantiza lo que ocurrirá después.', style: TextStyle(color: muted, height: 1.4)),
+      SizedBox(height: 12),
+      _GuideCard(title: '1. Parte baja: qué investigar', body: 'Compara mínimos anteriores, posibles rechazos y cierres posteriores. Se estudia porque permite describir dónde el precio encontró oposición en el pasado. No basta para concluir que sea una oportunidad: el nivel puede romperse y la muestra puede ser insuficiente.'),
+      _GuideCard(title: '2. Parte alta: qué investigar', body: 'Compara máximos anteriores, retrocesos y cierres posteriores. Se estudia porque muestra dónde el avance encontró oposición en el pasado. No basta para concluir que el precio vaya a caer: puede superar el nivel o continuar moviéndose.'),
+      _GuideCard(title: '3. Zona intermedia: por qué esperar', body: 'Cuando el valor está en medio de un rango, puede no existir una referencia clara. El estudiante debe explicar qué información falta y por qué una conclusión prudente puede ser no realizar ninguna acción ficticia.'),
+      _GuideCard(title: '4. Confirmación y contradicción', body: 'Una hipótesis mejora cuando puede indicar qué observaciones la apoyarían y cuáles la invalidarían. Compara varios intervalos, revisa la calidad de los datos y evita seleccionar solo las velas que confirman una idea.'),
+      _GuideCard(title: '5. Riesgo de falsas rupturas', body: 'Una salida breve de un rango seguida de un regreso puede parecer una ruptura y luego fallar. Analiza duración, cierres, continuidad y datos faltantes. Ningún criterio aislado elimina la incertidumbre.'),
+      _GuideCard(title: '6. Por qué no comprar ni vender', body: 'No concluyas cuando el gráfico sea confuso, la volatilidad cambie bruscamente, falten datos, los costos hipotéticos no estén incluidos o la explicación dependa de una sola vela. Reconocer la falta de evidencia es una habilidad central.'),
+      _GuideCard(title: '7. Explica siempre el porqué', body: 'En cada ejercicio registra: qué observaste, en qué intervalo, qué interpretación propones, qué evidencia la contradice y qué dato adicional necesitarías. El resultado posterior no convierte automáticamente una hipótesis en un buen razonamiento.'),
     ],
   );
 
