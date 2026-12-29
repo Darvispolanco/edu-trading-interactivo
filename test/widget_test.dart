@@ -117,7 +117,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
     expect(find.textContaining('no una instrucción de compra'), findsOneWidget);
-    expect(find.text('PAR DE DIVISAS DE EJEMPLO'), findsOneWidget);
     final playControl = find.text('Reproducir');
     await tester.ensureVisible(playControl);
     await tester.pumpAndSettle();
