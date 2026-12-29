@@ -1677,7 +1677,10 @@ class _ConceptsPageState extends State<ConceptsPage> {
           width: double.infinity,
           child: FilledButton.icon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) => const DemoTradingSimulatorPage(),
+              builder: (_) => DemoTradingSimulatorPage(
+                topics: _ConceptsPageState.topics,
+                scenarios: _ConceptsPageState.practiceScenarios,
+              ),
             )),
             icon: const Icon(Icons.screen_rotation_alt),
             label: const Text('ABRIR SIMULADOR HORIZONTAL'),
@@ -2270,7 +2273,14 @@ class _QuizPageState extends State<QuizPage> {
 
 
 class DemoTradingSimulatorPage extends StatefulWidget {
-  const DemoTradingSimulatorPage({super.key});
+  const DemoTradingSimulatorPage({
+    super.key,
+    required this.topics,
+    required this.scenarios,
+  });
+
+  final List<_MarketTopic> topics;
+  final List<_PracticeScenario> scenarios;
 
   @override
   State<DemoTradingSimulatorPage> createState() => _DemoTradingSimulatorPageState();
@@ -2478,7 +2488,17 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                         icon: const Icon(Icons.arrow_back, color: Colors.white),
                       ),
                       const Expanded(child: Text('EDUTRADING · SIMULADOR DEMO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1.0))),
-                      const Text('MERCADO FICTICIO', style: TextStyle(color: muted, fontSize: 10)),
+                      TextButton.icon(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (_) => _SimulatorGuideDialog(
+                            topics: widget.topics,
+                            scenarios: widget.scenarios,
+                          ),
+                        ),
+                        icon: const Icon(Icons.school_outlined, size: 16),
+                        label: const Text('TUTORIAL COMPLETO', style: TextStyle(fontSize: 10)),
+                      ),
                     ]),
                     Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                       Text(current.toStringAsFixed(5), style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
@@ -2616,6 +2636,175 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       const SizedBox(height: 3),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
     ]),
+  );
+}
+
+
+
+class _SimulatorGuideDialog extends StatelessWidget {
+  const _SimulatorGuideDialog({
+    required this.topics,
+    required this.scenarios,
+  });
+
+  final List<_MarketTopic> topics;
+  final List<_PracticeScenario> scenarios;
+
+  @override
+  Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context);
+    return Dialog(
+      backgroundColor: navy,
+      insetPadding: const EdgeInsets.all(14),
+      child: SizedBox(
+        width: screen.width * 0.96,
+        height: screen.height * 0.92,
+        child: DefaultTabController(
+          length: 3,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 8, 4),
+                child: Row(children: [
+                  const Icon(Icons.school_outlined, color: teal),
+                  const SizedBox(width: 9),
+                  const Expanded(child: Text('CENTRO DE APRENDIZAJE DEL SIMULADOR', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 13))),
+                  IconButton(
+                    tooltip: 'Cerrar tutorial',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close),
+                  ),
+                ]),
+              ),
+              const TabBar(
+                isScrollable: true,
+                tabs: [
+                  Tab(text: 'Cómo funciona'),
+                  Tab(text: 'Temas del laboratorio'),
+                  Tab(text: 'Escenarios prácticos'),
+                ],
+              ),
+              Expanded(
+                child: TabBarView(children: [
+                  _buildOverview(),
+                  _buildTopics(),
+                  _buildScenarios(),
+                ]),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOverview() => ListView(
+    padding: const EdgeInsets.all(14),
+    children: const [
+      Text('Aprende usando el mismo entorno donde practicas', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+      SizedBox(height: 6),
+      Text('Este recorrido explica cada zona del terminal. Los valores, precios y resultados son inventados para practicar lectura de datos y razonamiento; no representan un mercado real.', style: TextStyle(color: muted, height: 1.4)),
+      SizedBox(height: 12),
+      _GuideCard(title: '1. Gráfico de velas', body: 'Cada vela representa un intervalo ficticio. El cuerpo une apertura y cierre; la mecha superior marca el máximo y la inferior el mínimo. Una vela verde cierra por encima de su apertura; una roja, por debajo. El color no predice la vela siguiente.'),
+      _GuideCard(title: '2. Precio y escala', body: 'El número grande muestra el último cierre generado. La escala vertical permite comparar niveles y la secuencia horizontal conserva las velas recientes. La ventana avanza continuamente y mantiene visibles las últimas 72 velas.'),
+      _GuideCard(title: '3. Movimiento del mercado simulado', body: 'Iniciar movimiento agrega velas automáticamente; Pausar detiene el reloj y Siguiente vela avanza una sola vez. La serie sintética alterna variaciones, rangos y cambios de volatilidad. No descarga cotizaciones externas.'),
+      _GuideCard(title: '4. Cuenta demo', body: 'Comienzas con 1,000,000 USD ficticios. Saldo disponible es el efectivo restante; patrimonio suma el efectivo y el valor actual de la posición abierta. P/L total compara el patrimonio con el capital inicial.'),
+      _GuideCard(title: '5. Cantidad', body: 'El selector define cuántas unidades ficticias se usan en cada acción. El simulador comprueba que el importe no supere el saldo disponible. La cantidad es una variable del ejercicio, no una recomendación de tamaño.'),
+      _GuideCard(title: '6. Comprar y vender', body: 'COMPRAR abre o aumenta una posición larga de práctica al último precio sintético. VENDER reduce o cierra esa posición; no permite abrir posiciones cortas. El efectivo y el patrimonio se actualizan con el movimiento simulado.'),
+      _GuideCard(title: '7. Posición e historial', body: 'La posición abierta indica las unidades que continúan en el ejercicio. El historial registra las últimas acciones y el precio simulado asociado. Reiniciar cuenta restablece el capital y elimina la posición e historial de esta sesión.'),
+      _GuideCard(title: '8. Evaluador pedagógico', body: 'Antes de actuar, escribe qué observaste y por qué. El evaluador contrasta tu explicación con el tramo reciente, identifica si coincide con la dirección observada y señala cuando faltan evidencias. Coincidir con el movimiento reciente no significa que una decisión sea correcta ni garantiza continuidad.'),
+      _GuideCard(title: '9. Práctica y revisión', body: 'Usa los temas y escenarios de las otras pestañas para aprender conceptos, responder preguntas y revisar explicaciones. Describe datos, periodo, límites de la muestra y qué evidencia podría contradecir tu interpretación.'),
+      _GuideCard(title: '10. Límites del entorno', body: 'No hay conexión con brokers, cuentas bancarias, órdenes reales, apalancamiento ni cotizaciones en vivo. Los resultados no predicen rendimientos y no deben trasladarse como instrucciones para operar con dinero real.'),
+    ],
+  );
+
+  Widget _buildTopics() => ListView.builder(
+    padding: const EdgeInsets.all(10),
+    itemCount: topics.length,
+    itemBuilder: (context, index) {
+      final topic = topics[index];
+      return Card(
+        color: panel,
+        child: ExpansionTile(
+          leading: CircleAvatar(
+            radius: 13,
+            backgroundColor: const Color(0xFF21483F),
+            child: Text('${index + 1}', style: const TextStyle(fontSize: 10, color: Colors.white)),
+          ),
+          title: Text(topic.title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+          subtitle: Text(topic.explanation, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: muted, fontSize: 10)),
+          childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+          children: [
+            Align(alignment: Alignment.centerLeft, child: Text(topic.explanation, style: const TextStyle(fontSize: 11, height: 1.4))),
+            const SizedBox(height: 8),
+            const Align(alignment: Alignment.centerLeft, child: Text('CÓMO ESTUDIARLO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9))),
+            const SizedBox(height: 4),
+            Align(alignment: Alignment.centerLeft, child: Text(topic.practice, style: const TextStyle(color: muted, fontSize: 11, height: 1.4))),
+          ],
+        ),
+      );
+    },
+  );
+
+  Widget _buildScenarios() => ListView.builder(
+    padding: const EdgeInsets.all(10),
+    itemCount: scenarios.length,
+    itemBuilder: (context, index) {
+      final scenario = scenarios[index];
+      return Card(
+        color: panel,
+        child: ExpansionTile(
+          leading: CircleAvatar(
+            radius: 13,
+            backgroundColor: const Color(0xFF21483F),
+            child: Text('${index + 1}', style: const TextStyle(fontSize: 10, color: Colors.white)),
+          ),
+          title: Text(scenario.title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+          subtitle: Text(scenario.prompt, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: muted, fontSize: 10)),
+          childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+          children: [
+            Align(alignment: Alignment.centerLeft, child: Text(scenario.prompt, style: const TextStyle(fontSize: 11, height: 1.4))),
+            const SizedBox(height: 7),
+            ...List.generate(scenario.options.length, (optionIndex) => Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(
+                  optionIndex == scenario.correct ? Icons.check_circle_outline : Icons.circle_outlined,
+                  size: 14,
+                  color: optionIndex == scenario.correct ? teal : muted,
+                ),
+                const SizedBox(width: 7),
+                Expanded(child: Text(scenario.options[optionIndex], style: const TextStyle(fontSize: 10))),
+              ]),
+            )),
+            const SizedBox(height: 5),
+            Align(alignment: Alignment.centerLeft, child: Text('EXPLICACIÓN', style: const TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9))),
+            const SizedBox(height: 3),
+            Align(alignment: Alignment.centerLeft, child: Text(scenario.explanation, style: const TextStyle(color: muted, fontSize: 11, height: 1.4))),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+class _GuideCard extends StatelessWidget {
+  const _GuideCard({required this.title, required this.body});
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    color: panel,
+    margin: const EdgeInsets.only(bottom: 8),
+    child: Padding(
+      padding: const EdgeInsets.all(11),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 12)),
+        const SizedBox(height: 5),
+        Text(body, style: const TextStyle(fontSize: 11, height: 1.4)),
+      ]),
+    ),
   );
 }
 
