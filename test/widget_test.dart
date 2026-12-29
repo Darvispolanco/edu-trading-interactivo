@@ -972,4 +972,25 @@ void main() {
     }
   });
 
+  testWidgets('lab adds five unique classification distribution and baseline topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Cambio de prevalencia entre conjuntos',
+      'Cambio de distribución de variables',
+      'Promedios macro y micro en clasificación',
+      'Métricas dependientes del umbral',
+      'Línea base y clasificador de referencia',
+      'Compara la prevalencia de dos conjuntos',
+      'Identifica un cambio en las variables',
+      'Distingue promedios macro y micro',
+      'Reconoce el efecto del umbral',
+      'Evalúa una línea base'
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
