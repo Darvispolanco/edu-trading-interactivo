@@ -19,10 +19,14 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
   final academyScroll = find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first;
   final moduleTitle = find.descendant(of: find.byType(AcademyPage), matching: find.text(module));
   await tester.scrollUntilVisible(moduleTitle, 300, scrollable: academyScroll);
+  await tester.ensureVisible(moduleTitle);
+  await tester.pumpAndSettle();
   await tester.tap(moduleTitle);
   await tester.pumpAndSettle();
+  final lessonScroll = find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first;
   final title = find.text(lesson);
-  await tester.scrollUntilVisible(title, 300, scrollable: academyScroll);
+  await tester.scrollUntilVisible(title, 300, scrollable: lessonScroll);
+  await tester.ensureVisible(title);
   await tester.pumpAndSettle();
   final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
   await _tapLessonDetail(tester, row);
@@ -99,6 +103,8 @@ void main() {
     final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(find.text('ELIGE QUÉ QUIERES APRENDER'), 300, scrollable: labScroll);
     await tester.scrollUntilVisible(find.text('Soporte: zona de observación'), 300, scrollable: labScroll);
+    await tester.ensureVisible(find.text('Soporte: zona de observación').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Soporte: zona de observación').first);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: labScroll);
@@ -162,8 +168,11 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Reiniciar progreso'), 300, scrollable: find.descendant(of: find.byType(ProgressPage), matching: find.byType(Scrollable)).first);
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Reiniciar progreso'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('0 / 126 lecciones'), findsOneWidget);
   });
 
@@ -596,6 +605,8 @@ void main() {
       300,
       scrollable: labScroll,
     );
+    await tester.ensureVisible(find.text('Evaluación desglosada por subgrupos sintéticos').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Evaluación desglosada por subgrupos sintéticos').first);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
