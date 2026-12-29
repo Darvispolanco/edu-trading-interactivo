@@ -39,6 +39,24 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
+  testWidgets('legacy laboratory chart advances and pauses', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vela 1'), findsOneWidget);
+    await tester.tap(find.text('Avanzar vela'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vela 2'), findsOneWidget);
+    await tester.tap(find.text('Reproducir'));
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.text('Pausar'), findsOneWidget);
+    await tester.tap(find.text('Pausar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reproducir'), findsOneWidget);
+  });
+
   testWidgets('landscape demo simulator supports continuous candles and paper trades', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
