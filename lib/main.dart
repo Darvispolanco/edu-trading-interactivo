@@ -2796,7 +2796,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                         value: _quantity,
                         dropdownColor: panel,
                         style: const TextStyle(color: Colors.white, fontSize: 12),
-                        items: const [1000, 2500, 5000, 10000].map((v) => DropdownMenuItem(value: v, child: Text('$v unidades'))).toList(),
+                        items: const [1000, 2500, 5000, 10000].map((v) => DropdownMenuItem(value: v, child: Text('$v'))).toList(),
                         onChanged: (v) => setState(() => _quantity = v ?? 1000),
                       ),
                     ]),
