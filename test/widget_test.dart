@@ -907,4 +907,26 @@ void main() {
     }
   });
 
+
+  testWidgets('lab adds five unique historical return and chart interpretation topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Rendimiento simple y periodo de referencia',
+      'Rendimientos compuestos y secuencia temporal',
+      'Drawdown histórico y recuperación',
+      'Ejes truncados y escalas engañosas',
+      'Histogramas y elección de intervalos',
+      'Calcula un rendimiento simple',
+      'Distingue composición de suma',
+      'Identifica un drawdown',
+      'Detecta un eje truncado',
+      'Compara intervalos de histograma',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
