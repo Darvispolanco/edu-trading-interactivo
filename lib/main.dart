@@ -2273,38 +2273,35 @@ class _QuizPageState extends State<QuizPage> {
 
 
 class DemoTradingSimulatorPage extends StatefulWidget {
-  const DemoTradingSimulatorPage({
-    super.key,
-    required this.topics,
-    required this.scenarios,
-  });
-
+  const DemoTradingSimulatorPage({super.key, required this.topics, required this.scenarios});
   final List<_MarketTopic> topics;
   final List<_PracticeScenario> scenarios;
-
   @override
   State<DemoTradingSimulatorPage> createState() => _DemoTradingSimulatorPageState();
 }
 
 class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
-  static const double _initialBalance = 1000000.0;
   static const int _visibleCount = 72;
   final List<_Candle> _candles = [];
   final TextEditingController _reasonController = TextEditingController();
   Timer? _timer;
   bool _playing = false;
   int _candleNumber = 0;
-  int _quantity = 1000;
-  double _cash = _initialBalance;
-  double _openUnits = 0;
-  double _averageEntry = 0;
-  String _feedback = 'Observa el gráfico y registra tu hipótesis antes de realizar una operación ficticia.';
-  String _feedbackTitle = 'Evaluador pedagógico';
-  String _lastAction = 'Sin operaciones todavía';
-  final List<String> _history = [];
+  int _intervalSeconds = 5;
+  int _secondsRemaining = 5;
+  int _tutorialStep = 0;
+  String _feedbackTitle = 'LECTURA AUTOMÁTICA DEL GRÁFICO';
+  String _feedback = 'Observa apertura, máximo, mínimo y cierre. El profesor te mostrará los valores de cada vela.';
+  static const _lessons = [
+    ['1 · APERTURA Y CIERRE', 'La apertura es el primer valor del intervalo y el cierre es el último. El cuerpo une ambos puntos. El punto amarillo marca el cierre.'],
+    ['2 · MÁXIMO Y MÍNIMO', 'La mecha superior marca el máximo y la inferior el mínimo del intervalo. No confundas esos extremos con apertura y cierre.'],
+    ['3 · CUERPO Y MECHAS', 'El cuerpo muestra la distancia entre apertura y cierre. Las mechas muestran hasta dónde llegó el recorrido fuera de esos valores.'],
+    ['4 · ESCALA Y CONTEXTO', 'Lee la escala vertical y compara varias velas. Una sola vela no resume toda la serie ni asegura qué ocurrirá después.'],
+    ['5 · DESCRIBE LOS DATOS', 'Separa lo que el gráfico muestra de lo que supones. El evaluador comprueba si tu descripción coincide con los datos visibles.'],
+  ];
 
-  double get _price => _candles.isEmpty ? 1.0800 : _candles.last.close;
-  double get _equity => _cash + _openUnits * _price;
+  double get _price => _candles.last.close;
+  _Candle get _latest => _candles.last;
 
   @override
   void initState() {
@@ -2316,10 +2313,8 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       previous = candle.close;
     }
     _candleNumber = _visibleCount;
-    SystemChrome.setPreferredOrientations(const [
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
+    _updateAutomaticReading();
+    SystemChrome.setPreferredOrientations(const [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 
@@ -2328,23 +2323,32 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     final cycle = math.sin(index / 17.0) * 0.00011;
     final volatility = 0.00016 + 0.00028 * (0.5 + 0.5 * math.sin(index / 8.0));
     final open = previousClose;
-    final impulse = random.nextDouble() < 0.065
-        ? (random.nextDouble() - 0.5) * volatility * 4.5
-        : 0.0;
-    final movement = cycle + (random.nextDouble() - 0.5) * volatility * 2.6 + impulse;
-    final close = (open + movement).clamp(0.5, 2.0).toDouble();
+    final impulse = random.nextDouble() < 0.065 ? (random.nextDouble() - 0.5) * volatility * 4.5 : 0.0;
+    final close = (open + cycle + (random.nextDouble() - 0.5) * volatility * 2.6 + impulse).clamp(0.5, 2.0).toDouble();
     final high = (math.max(open, close) + random.nextDouble() * volatility).toDouble();
     final low = (math.min(open, close) - random.nextDouble() * volatility).toDouble();
     return _Candle(open, high, low, close);
   }
 
   void _appendCandle() {
-    final next = _nextCandle(_candles.last.close, _candleNumber);
     setState(() {
-      _candles.add(next);
+      _candles.add(_nextCandle(_candles.last.close, _candleNumber));
       _candleNumber++;
       if (_candles.length > _visibleCount) _candles.removeAt(0);
+      _secondsRemaining = _intervalSeconds;
+      _updateAutomaticReading();
     });
+  }
+
+  void _updateAutomaticReading() {
+    final c = _latest;
+    final range = c.high - c.low;
+    final body = (c.close - c.open).abs();
+    final share = range <= 0 ? 0.0 : body / range;
+    final direction = c.close > c.open ? 'El cierre quedó por encima de la apertura.' : c.close < c.open ? 'El cierre quedó por debajo de la apertura.' : 'Apertura y cierre coinciden.';
+    final bodyText = share >= 0.65 ? 'El cuerpo ocupa gran parte del rango.' : share <= 0.25 ? 'El cuerpo es pequeño frente a las mechas.' : 'El cuerpo ocupa una parte intermedia del rango.';
+    _feedbackTitle = 'LECTURA AUTOMÁTICA · VELA #$_candleNumber';
+    _feedback = '$direction $bodyText Máximo: ${c.high.toStringAsFixed(5)} · Mínimo: ${c.low.toStringAsFixed(5)} · Apertura: ${c.open.toStringAsFixed(5)} · Cierre: ${c.close.toStringAsFixed(5)}.';
   }
 
   void _togglePlayback() {
@@ -2354,93 +2358,188 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       return;
     }
     setState(() => _playing = true);
-    _timer = Timer.periodic(const Duration(milliseconds: 700), (_) {
-      if (mounted) _appendCandle();
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      if (_secondsRemaining <= 1) {
+        _appendCandle();
+      } else {
+        setState(() => _secondsRemaining--);
+      }
     });
   }
 
-  String _formatMoney(double value) {
-    final negative = value < 0;
-    final parts = value.abs().toStringAsFixed(2).split('.');
-    final whole = parts[0].replaceAllMapped(
-      RegExp(r'\B(?=(\d{3})+(?!\d))'),
-      (match) => ',',
-    );
-    return '${negative ? '-' : ''}$whole.${parts[1]} USD';
+  void _changeInterval(int value) => setState(() {
+    _intervalSeconds = value;
+    _secondsRemaining = value;
+  });
+
+  void _evaluateReading() {
+    final reason = _reasonController.text.trim().toLowerCase();
+    if (reason.isEmpty) {
+      setState(() {
+        _feedbackTitle = 'LECTURA INCOMPLETA';
+        _feedback = 'Escribe qué dato observas: apertura, máximo, mínimo, cierre, cuerpo o mecha. No tienes que justificar una operación.';
+      });
+      return;
+    }
+    final recent = _candles.length >= 5 ? _candles.sublist(_candles.length - 5) : _candles;
+    final first = recent.first.open;
+    final last = recent.last.close;
+    final delta = last - first;
+    final up = ['alcista', 'sube', 'subiendo', 'al alza', 'aumenta'].any(reason.contains);
+    final down = ['bajista', 'baja', 'bajando', 'a la baja', 'disminuye'].any(reason.contains);
+    final mentionsData = ['apertura', 'máximo', 'minimo', 'mínimo', 'cierre', 'mecha', 'cuerpo', 'rango', 'vela'].any(reason.contains);
+    final matches = (delta > 0 && up) || (delta < 0 && down);
+    final contradicts = (delta > 0 && down) || (delta < 0 && up);
+    setState(() {
+      if ((up || down) && matches) {
+        _feedbackTitle = 'DESCRIPCIÓN CORRECTA PARA EL TRAMO';
+        _feedback = 'Coincide con el cambio neto de las últimas cinco velas. Apertura inicial: ${first.toStringAsFixed(5)}; cierre final: ${last.toStringAsFixed(5)}. Describe el tramo observado, no predice el siguiente.';
+      } else if (contradicts) {
+        _feedbackTitle = 'DESCRIPCIÓN INCORRECTA PARA EL TRAMO';
+        _feedback = 'Tu descripción va en dirección contraria a los datos. La apertura inicial fue ${first.toStringAsFixed(5)} y el cierre final ${last.toStringAsFixed(5)}. Compara ambos valores y corrige la lectura.';
+      } else if (mentionsData) {
+        _feedbackTitle = 'OBSERVACIÓN PARCIALMENTE CORRECTA';
+        _feedback = 'Mencionaste elementos del gráfico, pero falta una descripción comprobable. Compara apertura, máximo, mínimo y cierre de la vela seleccionada.';
+      } else {
+        _feedbackTitle = 'FALTA EVIDENCIA OBSERVABLE';
+        _feedback = 'No identificaste un dato verificable. Describe un valor OHLC, el cuerpo, una mecha o el rango antes de concluir.';
+      }
+    });
   }
 
-  String _evaluate(String action, double price, double quantity) {
-    final reason = _reasonController.text.trim();
-    final recent = _candles.length >= 12
-        ? _candles.sublist(_candles.length - 12)
-        : _candles;
-    final first = recent.first.open;
-    final delta = price - first;
-    final hasDirection = delta.abs() > 0.00001;
-    final direction = !hasDirection
-        ? 'El tramo reciente tuvo un cambio neto pequeño y no permite describir una dirección clara.'
-        : delta > 0
-            ? 'El tramo reciente terminó por encima de su apertura.'
-            : 'El tramo reciente terminó por debajo de su apertura.';
-    final alignment = !hasDirection
-        ? 'No hay una dirección neta clara con la cual comparar esta acción ficticia.'
-        : 'La acción ficticia se realizó después de un tramo con cambio neto ${delta > 0 ? 'positivo' : 'negativo'}; esa coincidencia temporal no demuestra que sea adecuada ni que el movimiento continúe.';
-    final highs = recent.map((c) => c.high).reduce((a, b) => a > b ? a : b);
-    final lows = recent.map((c) => c.low).reduce((a, b) => a < b ? a : b);
-    final range = highs - lows;
-    final relativePosition = range <= 0.0000001
-        ? 0.5
-        : ((price - lows) / range).clamp(0.0, 1.0);
-    final location = relativePosition <= 0.30
-        ? 'La ubicación está en la parte baja del rango de 12 velas.'
-        : relativePosition >= 0.70
-            ? 'La ubicación está en la parte alta del rango de 12 velas.'
-            : 'La ubicación está en la zona intermedia del rango de 12 velas.';
-    final locationCaveat = action == 'Compra' && relativePosition >= 0.70
-        ? 'Pregunta de revisión: ¿qué evidencia evita confundir un precio alto del rango con una continuación garantizada?'
-        : action == 'Venta' && relativePosition <= 0.30
-            ? 'Pregunta de revisión: ¿qué evidencia evita confundir un precio bajo del rango con una caída garantizada?'
-            : 'Comprueba si la ubicación aporta contexto o si solo estás describiendo dónde quedó el último precio.';
-    if (reason.isEmpty) {
-      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $locationCaveat El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar su fundamento. Registra qué observaste, qué contradice tu lectura y qué dato podría invalidarla.';
-    }
-    final normalized = reason.toLowerCase();
-    final evidenceTerms = [
-      'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
-      'soporte', 'resistencia', 'rechazo', 'ruptura', 'volumen'
-    ];
-    final counterEvidenceTerms = [
-      'contrad', 'invalid', 'falsa', 'si rompe',
-      'si pierde', 'si supera', 'no confirma'
-    ];
-    bool containsUnnegated(List<String> terms) {
-      for (final term in terms) {
-        var index = normalized.indexOf(term);
-        while (index >= 0) {
-          final start = math.max(0, index - 28).toInt();
-          var prefix = normalized.substring(start, index);
-          prefix = prefix.split(RegExp(r'\b(pero|aunque|sin embargo|sino)\b')).last;
-          final negated = RegExp(r'\b(no|nunca|tampoco|sin|falta|carece de)\b').hasMatch(prefix);
-          if (!negated) return true;
-          index = normalized.indexOf(term, index + term.length);
-        }
+  void _resetChart() {
+    _timer?.cancel();
+    setState(() {
+      _playing = false;
+      _candles.clear();
+      var previous = 1.0800;
+      for (var i = 0; i < _visibleCount; i++) {
+        final candle = _nextCandle(previous, i);
+        _candles.add(candle);
+        previous = candle.close;
       }
-      return false;
-    }
-    final hasEvidence = containsUnnegated(evidenceTerms);
-    final considersCounterEvidence = containsUnnegated(counterEvidenceTerms);
-    final considersRisk = containsUnnegated([
-      'riesgo', 'pérdida', 'perdida', 'volatilidad', 'incertidumbre',
-    ]);
-    final evidenceReview = !hasEvidence
-        ? 'Tu motivo no identifica una observación concreta: menciona máximos, mínimos, cierres, rango o volumen y el intervalo observado.'
-        : considersCounterEvidence
-            ? 'Incluiste una posible contradicción; comprueba también qué observación invalidaría tu hipótesis.'
-            : 'Identificaste elementos del gráfico, pero falta explicar qué dato podría contradecir o invalidar tu hipótesis.';
-    final riskReview = considersRisk
-        ? 'También reconociste una fuente de riesgo o incertidumbre.'
-        : 'Recuerda identificar una limitación o fuente de incertidumbre.';
-    return '$action ficticia de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $alignment $locationCaveat El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. $evidenceReview $riskReview Ninguna coincidencia con datos pasados demuestra que la decisión sea correcta ni predice el siguiente movimiento.';
+      _candleNumber = _visibleCount;
+      _secondsRemaining = _intervalSeconds;
+      _tutorialStep = 0;
+      _reasonController.clear();
+      _updateAutomaticReading();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _reasonController.dispose();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lesson = _lessons[_tutorialStep];
+    return Scaffold(
+      backgroundColor: navy,
+      body: SafeArea(
+        child: Row(children: [
+          Expanded(flex: 7, child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 6, 8, 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                IconButton(tooltip: 'Salir del simulador', onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.arrow_back, color: Colors.white)),
+                const Expanded(child: Text('EDUTRADING · LABORATORIO DE GRÁFICOS', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 12))),
+                IconButton(tooltip: 'Reiniciar gráfico', onPressed: _resetChart, icon: const Icon(Icons.restart_alt, color: muted)),
+              ]),
+              Row(children: [
+                Text(_price.toStringAsFixed(5), style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
+                const SizedBox(width: 9),
+                Text('Vela #$_candleNumber', style: const TextStyle(color: teal, fontSize: 11)),
+                const Spacer(),
+                Text(_playing ? 'REPRODUCIENDO' : 'EN PAUSA', style: TextStyle(color: _playing ? teal : muted, fontSize: 10)),
+              ]),
+              const SizedBox(height: 3),
+              Text('O ${_latest.open.toStringAsFixed(5)}   H ${_latest.high.toStringAsFixed(5)}   L ${_latest.low.toStringAsFixed(5)}   C ${_latest.close.toStringAsFixed(5)}',
+                style: const TextStyle(color: muted, fontSize: 10, fontFeatures: [FontFeature.tabularFigures()])),
+              const SizedBox(height: 5),
+              Expanded(child: Container(
+                decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(12)),
+                clipBehavior: Clip.antiAlias,
+                child: Stack(children: [
+                  Positioned.fill(child: CustomPaint(painter: _DemoChartPainter(List<_Candle>.unmodifiable(_candles)), child: const SizedBox.expand())),
+                  Positioned(left: 9, top: 9, right: 9, child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: navy.withValues(alpha: 0.95), border: Border.all(color: teal.withValues(alpha: 0.6)), borderRadius: BorderRadius.circular(9)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(lesson[0], style: const TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 10)),
+                      const SizedBox(height: 3),
+                      Text(lesson[1], style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.25)),
+                      Align(alignment: Alignment.centerRight, child: TextButton(
+                        onPressed: () => setState(() => _tutorialStep = (_tutorialStep + 1) % _lessons.length),
+                        child: const Text('SIGUIENTE EXPLICACIÓN', style: TextStyle(fontSize: 9)),
+                      )),
+                    ]),
+                  )),
+                  Positioned(right: 8, bottom: 7, child: Container(
+                    padding: const EdgeInsets.all(5),
+                    decoration: BoxDecoration(color: navy.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(5)),
+                    child: const Text('● Cierre   ▰ Cuerpo   │ Mecha', style: TextStyle(color: Colors.white, fontSize: 9)),
+                  )),
+                ]),
+              )),
+              const SizedBox(height: 5),
+              Row(children: [
+                Expanded(child: OutlinedButton.icon(onPressed: _togglePlayback, icon: Icon(_playing ? Icons.pause : Icons.play_arrow), label: Text(_playing ? 'PAUSAR' : 'REPRODUCIR'))),
+                const SizedBox(width: 6),
+                OutlinedButton.icon(onPressed: _appendCandle, icon: const Icon(Icons.skip_next), label: const Text('AVANZAR')),
+                const SizedBox(width: 5),
+                DropdownButton<int>(
+                  value: _intervalSeconds,
+                  dropdownColor: panel,
+                  style: const TextStyle(color: Colors.white, fontSize: 10),
+                  items: const [2, 5, 10, 15].map((v) => DropdownMenuItem(value: v, child: Text('${v}s'))).toList(),
+                  onChanged: (v) => _changeInterval(v ?? 5),
+                ),
+                Text('${_secondsRemaining}s', style: const TextStyle(color: Color(0xFFE4BD72), fontSize: 10, fontWeight: FontWeight.bold)),
+              ]),
+            ]),
+          )),
+          Container(width: 1, color: const Color(0xFF334155)),
+          Expanded(flex: 4, child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('PROFESOR DEL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 0.7)),
+              const SizedBox(height: 4),
+              const Text('El sistema comprueba tu descripción contra los datos visibles. No pregunta por qué elegiste una operación.', style: TextStyle(color: muted, fontSize: 10, height: 1.3)),
+              const SizedBox(height: 7),
+              const Text('¿QUÉ OBSERVAS?', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 10)),
+              const SizedBox(height: 4),
+              TextField(
+                controller: _reasonController,
+                maxLines: 2,
+                minLines: 2,
+                style: const TextStyle(fontSize: 11, color: Colors.white),
+                decoration: InputDecoration(hintText: 'Ej.: el cierre está por encima de la apertura...', hintStyle: const TextStyle(color: muted, fontSize: 10), filled: true, fillColor: panel, border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)), contentPadding: const EdgeInsets.all(8)),
+              ),
+              const SizedBox(height: 5),
+              SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: _evaluateReading, icon: const Icon(Icons.fact_check_outlined, size: 16), label: const Text('EVALUAR MI LECTURA'))),
+              const SizedBox(height: 6),
+              Expanded(child: ListView(padding: EdgeInsets.zero, children: [
+                Text(_feedbackTitle, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 11)),
+                const SizedBox(height: 4),
+                Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.35)),
+                _buildZoneAnalysis(),
+                _buildChartConsistency(),
+                _buildReasoningRubric(),
+                const SizedBox(height: 7),
+                const Text('Datos sintéticos para aprender lectura de gráficos. No incluye órdenes, señales ni conexión a mercados.', style: TextStyle(color: muted, fontSize: 8)),
+              ])),
+            ]),
+          )),
+        ]),
+      ),
+    );
   }
 
   Widget _buildZoneAnalysis() {
@@ -2713,251 +2812,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     );
   }
 
-  void _buy() {
-    final cost = _quantity * _price;
-    if (cost > _cash) {
-      setState(() {
-        _feedbackTitle = 'Operación no realizada';
-        _feedback = 'El importe ficticio supera el saldo disponible de la cuenta demo. Reduce la cantidad para que el ejercicio respete el límite del balance.';
-      });
-      return;
-    }
-    final oldUnits = _openUnits;
-    final totalUnits = oldUnits + _quantity;
-    final entry = oldUnits == 0
-        ? _price
-        : ((_averageEntry * oldUnits) + (_price * _quantity)) / totalUnits;
-    final explanation = _evaluate('Compra', _price, _quantity.toDouble());
-    setState(() {
-      _cash -= cost;
-      _averageEntry = entry;
-      _openUnits = totalUnits;
-      _lastAction = 'Compra simulada · $_quantity unidades';
-      _history.add(_lastAction + ' · ' + _price.toStringAsFixed(5));
-      _feedbackTitle = 'Evaluación de la compra';
-      _feedback = explanation;
-    });
-  }
-
-  void _sell() {
-    if (_openUnits <= 0) return;
-    final quantity = math.min(_quantity.toDouble(), _openUnits).toDouble();
-    final proceeds = quantity * _price;
-    final explanation = _evaluate('Venta', _price, quantity);
-    setState(() {
-      _cash += proceeds;
-      _openUnits -= quantity;
-      if (_openUnits <= 0.0000001) {
-        _openUnits = 0;
-        _averageEntry = 0;
-      }
-      _lastAction = 'Venta simulada · ${quantity.toStringAsFixed(0)} unidades';
-      _history.add(_lastAction + ' · ' + _price.toStringAsFixed(5));
-      _feedbackTitle = 'Evaluación de la venta';
-      _feedback = explanation;
-    });
-  }
-
-  void _resetAccount() {
-    setState(() {
-      _cash = _initialBalance;
-      _openUnits = 0;
-      _averageEntry = 0;
-      _quantity = 1000;
-      _lastAction = 'Cuenta demo reiniciada';
-      _history.clear();
-      _feedbackTitle = 'Cuenta restablecida';
-      _feedback = 'El saldo ficticio volvió a 1,000,000 USD y se cerró la posición de práctica. El historial de esta sesión se reinició.';
-      _reasonController.clear();
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _reasonController.dispose();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final current = _price;
-    return Scaffold(
-      backgroundColor: navy,
-      body: SafeArea(
-        child: Row(
-          children: [
-            Expanded(
-              flex: 7,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 8, 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      IconButton(
-                        tooltip: 'Salir del simulador',
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.arrow_back, color: Colors.white),
-                      ),
-                      const Expanded(child: Text('EDUTRADING · SIMULADOR DEMO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1.0))),
-                      TextButton.icon(
-                        onPressed: () => showDialog<void>(
-                          context: context,
-                          builder: (_) => _SimulatorGuideDialog(
-                            topics: widget.topics,
-                            scenarios: widget.scenarios,
-                          ),
-                        ),
-                        icon: const Icon(Icons.school_outlined, size: 16),
-                        label: const Text('TUTORIAL COMPLETO', style: TextStyle(fontSize: 10)),
-                      ),
-                    ]),
-                    Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Text(current.toStringAsFixed(5), style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
-                      const SizedBox(width: 10),
-                      Text('Vela #$_candleNumber', style: const TextStyle(color: teal, fontSize: 11)),
-                      const Spacer(),
-                      Text(_playing ? 'EN MOVIMIENTO' : 'EN PAUSA', style: TextStyle(color: _playing ? teal : muted, fontSize: 10, fontWeight: FontWeight.bold)),
-                    ]),
-                    const SizedBox(height: 4),
-                    const Text('OHLC sintético · cada vela representa un intervalo ficticio', style: TextStyle(color: muted, fontSize: 10)),
-                    const SizedBox(height: 6),
-                    Expanded(
-                      child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(12)),
-                        padding: const EdgeInsets.all(6),
-                        child: CustomPaint(
-                          painter: _DemoChartPainter(List<_Candle>.unmodifiable(_candles)),
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(children: [
-                      Expanded(child: OutlinedButton.icon(
-                        onPressed: _togglePlayback,
-                        icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
-                        label: Text(_playing ? 'Pausar' : 'Iniciar movimiento'),
-                      )),
-                      const SizedBox(width: 8),
-                      OutlinedButton.icon(onPressed: _appendCandle, icon: const Icon(Icons.skip_next), label: const Text('Siguiente vela')),
-                    ]),
-                  ],
-                ),
-              ),
-            ),
-            Container(width: 1, color: const Color(0xFF334155)),
-            Expanded(
-              flex: 4,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 12, 12, 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      const Expanded(child: Text('CUENTA DEMO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1))),
-                      IconButton(
-                        tooltip: 'Reiniciar cuenta demo',
-                        onPressed: _resetAccount,
-                        icon: const Icon(Icons.restart_alt, color: muted, size: 20),
-                      ),
-                    ]),
-                    Text(_formatMoney(_cash), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
-                    const Text('Saldo disponible', style: TextStyle(color: muted, fontSize: 10)),
-                    const SizedBox(height: 8),
-                    Row(children: [
-                      Expanded(child: _accountMetric('Patrimonio', _formatMoney(_equity))),
-                      const SizedBox(width: 8),
-                      Expanded(child: _accountMetric('P/L total', _formatMoney(_equity - _initialBalance))),
-                    ]),
-                    const SizedBox(height: 8),
-                    Row(children: [
-                      const Text('Cantidad', style: TextStyle(color: muted, fontSize: 11)),
-                      const Spacer(),
-                      DropdownButton<int>(
-                        value: _quantity,
-                        dropdownColor: panel,
-                        style: const TextStyle(color: Colors.white, fontSize: 12),
-                        items: const [1000, 2500, 5000, 10000].map((v) => DropdownMenuItem(value: v, child: Text('$v'))).toList(),
-                        onChanged: (v) => setState(() => _quantity = v ?? 1000),
-                      ),
-                    ]),
-                    Row(children: [
-                      Expanded(child: FilledButton(
-                        onPressed: _buy,
-                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFF168C69), padding: const EdgeInsets.symmetric(vertical: 12)),
-                        child: const Text('COMPRAR'),
-                      )),
-                      const SizedBox(width: 8),
-                      Expanded(child: FilledButton(
-                        onPressed: _openUnits > 0 ? _sell : null,
-                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFFB84C59), padding: const EdgeInsets.symmetric(vertical: 12)),
-                        child: const Text('VENDER'),
-                      )),
-                    ]),
-                    Expanded(
-                      child: ListView(
-                        padding: EdgeInsets.zero,
-                        children: [
-                          Text('Posición abierta: ${_openUnits.toStringAsFixed(0)} unidades', style: const TextStyle(color: muted, fontSize: 10)),
-                          const SizedBox(height: 4),
-                          Text(_lastAction, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10)),
-                          if (_history.isNotEmpty) Text('HISTORIAL · ${_history.reversed.take(2).join(' | ')}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: muted, fontSize: 8)),
-                          const SizedBox(height: 5),
-                          const Text('¿POR QUÉ REALIZAS ESTA OPERACIÓN?', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
-                          const SizedBox(height: 4),
-                          TextField(
-                            controller: _reasonController,
-                            maxLines: 2,
-                            minLines: 2,
-                            style: const TextStyle(fontSize: 11, color: Colors.white),
-                            decoration: InputDecoration(
-                              hintText: 'Describe qué dato del gráfico observaste...',
-                              hintStyle: const TextStyle(color: muted, fontSize: 10),
-                              filled: true,
-                              fillColor: panel,
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                              contentPadding: const EdgeInsets.all(7),
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(_feedbackTitle, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 10)),
-                          const SizedBox(height: 3),
-                          Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
-                          _buildZoneAnalysis(),
-                          _buildChartConsistency(),
-                          _buildReasoningRubric(),
-                          const SizedBox(height: 6),
-                          const Text('Datos ficticios. Modelo simplificado: sin volumen, diferencial, comisiones ni deslizamiento. Sin conexión a mercados o brokers.', style: TextStyle(color: muted, fontSize: 8)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _accountMetric(String label, String value) => Container(
-    padding: const EdgeInsets.all(7),
-    decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(8)),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(color: muted, fontSize: 9)),
-      const SizedBox(height: 3),
-      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
-    ]),
-  );
 }
-
-
 
 class _SimulatorGuideDialog extends StatelessWidget {
   const _SimulatorGuideDialog({
@@ -3148,37 +3003,45 @@ class _GuideCard extends StatelessWidget {
 class _DemoChartPainter extends CustomPainter {
   const _DemoChartPainter(this.candles);
   final List<_Candle> candles;
-
   @override
   void paint(Canvas canvas, Size size) {
     if (candles.isEmpty || size.width < 20 || size.height < 20) return;
-    const pad = 8.0;
+    const left = 39.0, right = 9.0, top = 9.0, bottom = 22.0;
     final minValue = candles.map((c) => c.low).reduce(math.min).toDouble();
     final maxValue = candles.map((c) => c.high).reduce(math.max).toDouble();
     final range = math.max(maxValue - minValue, 0.00001).toDouble();
-    final scalePad = range * 0.12;
-    final minY = minValue - scalePad;
-    final maxY = maxValue + scalePad;
-    final chart = Rect.fromLTWH(pad, pad, size.width - pad * 2, size.height - pad * 2);
+    final minY = minValue - range * 0.12, maxY = maxValue + range * 0.12;
+    final chart = Rect.fromLTRB(left, top, size.width - right, size.height - bottom);
     final grid = Paint()..color = const Color(0xFF304055)..strokeWidth = 0.7;
+    const style = TextStyle(color: Color(0xFF9AA8BA), fontSize: 8);
     for (var i = 0; i <= 4; i++) {
       final y = chart.top + chart.height * i / 4;
       canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), grid);
+      final value = maxY - (maxY - minY) * i / 4;
+      final label = TextPainter(text: TextSpan(text: value.toStringAsFixed(5), style: style), textDirection: TextDirection.ltr)..layout(maxWidth: left - 3);
+      label.paint(canvas, Offset(1, y - label.height / 2));
     }
     double yFor(double value) => chart.bottom - ((value - minY) / (maxY - minY)) * chart.height;
     final step = chart.width / candles.length;
+    final closePaint = Paint()..color = const Color(0xFFFFD166);
     for (var i = 0; i < candles.length; i++) {
-      final c = candles[i];
-      final x = chart.left + step * (i + 0.5);
+      final c = candles[i], x = chart.left + step * (i + 0.5);
       final color = c.close >= c.open ? const Color(0xFF35C99A) : const Color(0xFFE46F78);
       final paint = Paint()..color = color..strokeWidth = 1.1;
       canvas.drawLine(Offset(x, yFor(c.high)), Offset(x, yFor(c.low)), paint);
-      final top = math.min(yFor(c.open), yFor(c.close)).toDouble();
-      final bottom = math.max(yFor(c.open), yFor(c.close)).toDouble();
-      canvas.drawRect(Rect.fromLTRB(x - step * 0.3, top, x + step * 0.3, math.max(bottom, top + 1.2).toDouble()), paint);
+      final bodyTop = math.min(yFor(c.open), yFor(c.close)).toDouble();
+      final bodyBottom = math.max(yFor(c.open), yFor(c.close)).toDouble();
+      canvas.drawRect(Rect.fromLTRB(x - step * 0.3, bodyTop, x + step * 0.3, math.max(bodyBottom, bodyTop + 1.2).toDouble()), paint);
+      canvas.drawCircle(Offset(x, yFor(c.close)), 1.8, closePaint);
     }
+    final closeY = yFor(candles.last.close);
+    final dash = Paint()..color = const Color(0xFFFFD166)..strokeWidth = 1;
+    for (double x = chart.left; x < chart.right; x += 7) {
+      canvas.drawLine(Offset(x, closeY), Offset(math.min(x + 3.5, chart.right), closeY), dash);
+    }
+    final label = TextPainter(text: const TextSpan(text: 'HISTÓRICO · CIERRE MARCADO', style: style), textDirection: TextDirection.ltr)..layout(maxWidth: chart.width);
+    label.paint(canvas, Offset(chart.left, chart.bottom + 5));
   }
-
   @override
   bool shouldRepaint(covariant _DemoChartPainter oldDelegate) => oldDelegate.candles != candles;
 }
