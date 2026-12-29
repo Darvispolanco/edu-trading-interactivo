@@ -113,7 +113,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Posición abierta: 1000 unidades'), findsOneWidget);
     expect(find.text('Evaluación de la compra'), findsOneWidget);
-    await tester.ensureVisible(find.text('LECTURA DEL CONTEXTO'));
+    final accountFeedbackScroll = find.descendant(
+      of: find.byType(DemoTradingSimulatorPage),
+      matching: find.byType(Scrollable),
+    ).last;
+    await tester.scrollUntilVisible(
+      find.text('LECTURA DEL CONTEXTO'),
+      120,
+      scrollable: accountFeedbackScroll,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
     expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
     expect(find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty || find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty, isTrue);
