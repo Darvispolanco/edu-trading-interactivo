@@ -2465,6 +2465,55 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     );
   }
 
+  Widget _buildChartConsistency() {
+    final reason = _reasonController.text.trim().toLowerCase();
+    final recent = _candles.length > 5 ? _candles.sublist(_candles.length - 5) : _candles;
+    final first = recent.first.open;
+    final last = recent.last.close;
+    final delta = last - first;
+    final bullish = ['alcista', 'al alza', 'sube', 'subiendo', 'aumenta'];
+    final bearish = ['bajista', 'a la baja', 'cae', 'baja', 'bajando', 'disminuye'];
+    final saysBullish = bullish.any(reason.contains) && !reason.contains('no es alcista') && !reason.contains('no sube');
+    final saysBearish = bearish.any(reason.contains) && !reason.contains('no es bajista') && !reason.contains('no baja');
+    String status;
+    String detail;
+    Color statusColor;
+    if (reason.isEmpty || (!saysBullish && !saysBearish)) {
+      status = 'SIN AFIRMACIÓN DIRECCIONAL COMPROBABLE';
+      detail = 'No se detectó una afirmación direccional concreta. Esto no resta puntos: también es válido describir datos sin concluir.';
+      statusColor = muted;
+    } else if (saysBullish && saysBearish) {
+      status = 'AFIRMACIÓN AMBIGUA';
+      detail = 'El texto contiene afirmaciones alcistas y bajistas. Aclara qué tramo estás describiendo.';
+      statusColor = const Color(0xFFE4BD72);
+    } else if (delta.abs() <= 0.00001) {
+      status = 'NO SE PUEDE COMPROBAR';
+      detail = 'El cambio neto de las últimas cinco velas es demasiado pequeño para clasificarlo.';
+      statusColor = const Color(0xFFE4BD72);
+    } else {
+      final chartIsBullish = delta > 0;
+      final agrees = chartIsBullish == saysBullish;
+      status = agrees ? 'COINCIDE CON EL TRAMO OBSERVADO' : 'CONTRADICE EL TRAMO OBSERVADO';
+      detail = 'Cinco velas: apertura inicial ' + first.toStringAsFixed(5) + ', cierre final ' + last.toStringAsFixed(5) + ', cambio neto ' + delta.toStringAsFixed(5) + '. Tu texto describe el tramo como ' + (saysBullish ? 'alcista.' : 'bajista.');
+      statusColor = agrees ? teal : const Color(0xFFE46F78);
+    }
+    return Card(
+      color: panel,
+      margin: const EdgeInsets.only(top: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(9),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('COHERENCIA CON EL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
+          const SizedBox(height: 4),
+          Text(status, style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 10)),
+          const SizedBox(height: 4),
+          Text(detail, style: const TextStyle(color: muted, fontSize: 10, height: 1.35)),
+          const SizedBox(height: 4),
+          const Text('Comprobación educativa con datos ficticios; no es una señal ni una predicción.', style: TextStyle(color: muted, fontSize: 8)),
+        ]),
+      ),
+    );
+  }
   Widget _buildReasoningRubric() {
     final reason = _reasonController.text.trim().toLowerCase();
     bool containsAny(List<String> terms) => terms.any(reason.contains);
@@ -2848,6 +2897,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                           const SizedBox(height: 3),
                           Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
                           _buildZoneAnalysis(),
+                          _buildChartConsistency(),
                           _buildReasoningRubric(),
                           const SizedBox(height: 6),
                           const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
