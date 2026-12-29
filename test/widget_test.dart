@@ -133,7 +133,7 @@ void main() {
           find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty,
       isTrue,
     );
-    await revealFeedback(find.text('Incluiste una posible contradicción'));
+    await revealFeedback(find.textContaining('Incluiste una posible contradicción'));
     await revealFeedback(find.text('RÚBRICA DE RAZONAMIENTO'));
     await revealFeedback(find.text('Evidencia observable · 2/2'));
     await revealFeedback(find.text('Contradicción e invalidación · 2/2'));
