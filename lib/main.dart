@@ -2471,7 +2471,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
 
     final hasObservation = containsAny([
       'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
-      'soporte', 'resistencia', 'volatilidad', 'volumen', 'precio',
+      'soporte', 'resistencia', 'volumen', 'máximo previo', 'mínimo anterior',
     ]);
     final hasInterpretation = containsAny([
       'porque', 'por qué', 'debido', 'indica', 'sugiere',
@@ -2620,6 +2620,11 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                 fontSize: 8,
                 fontStyle: FontStyle.italic,
               ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'La detección usa palabras clave como pistas: comprueba siempre que tu explicación realmente justifique cada criterio.',
+              style: TextStyle(color: muted, fontSize: 8),
             ),
           ],
         ),
