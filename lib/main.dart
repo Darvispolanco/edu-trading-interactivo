@@ -2371,7 +2371,9 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
 
   String _evaluate(String action, double price, double quantity) {
     final reason = _reasonController.text.trim();
-    final recent = _candles.length >= 12 ? _candles.sublist(_candles.length - 12) : _candles;
+    final recent = _candles.length >= 12
+        ? _candles.sublist(_candles.length - 12)
+        : _candles;
     final first = recent.first.open;
     final delta = price - first;
     final direction = delta > 0.00001
@@ -2381,21 +2383,45 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
             : 'El tramo reciente tuvo un cambio neto pequeño.';
     final alignsWithRecentMove = action == 'Compra' ? delta >= 0 : delta <= 0;
     final alignment = alignsWithRecentMove
-        ? 'La acción coincide con la dirección neta reciente, aunque eso no confirma que continúe.'
-        : 'La acción va contra la dirección neta reciente y necesita una justificación especialmente clara.';
+        ? 'La acción coincide con la dirección neta reciente, pero eso no demuestra que continúe.'
+        : 'La acción va contra la dirección neta reciente; explica qué evidencia respalda esa hipótesis alternativa.';
     final highs = recent.map((c) => c.high).reduce((a, b) => a > b ? a : b);
     final lows = recent.map((c) => c.low).reduce((a, b) => a < b ? a : b);
     final range = highs - lows;
+    final relativePosition = range <= 0.0000001
+        ? 0.5
+        : ((price - lows) / range).clamp(0.0, 1.0);
+    final location = relativePosition <= 0.30
+        ? 'La ubicación está en la parte baja del rango de 12 velas.'
+        : relativePosition >= 0.70
+            ? 'La ubicación está en la parte alta del rango de 12 velas.'
+            : 'La ubicación está en la zona intermedia del rango de 12 velas.';
+    final locationCaveat = action == 'Compra' && relativePosition >= 0.70
+        ? 'Pregunta de revisión: ¿qué evidencia evita confundir un precio alto del rango con una continuación garantizada?'
+        : action == 'Venta' && relativePosition <= 0.30
+            ? 'Pregunta de revisión: ¿qué evidencia evita confundir un precio bajo del rango con una caída garantizada?'
+            : 'Comprueba si la ubicación aporta contexto o si solo estás describiendo dónde quedó el último precio.';
     if (reason.isEmpty) {
-      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction El rango observado fue ${range.toStringAsFixed(5)}. $alignment No escribiste una hipótesis: sin una razón verificable no se puede evaluar si la operación estuvo bien fundamentada. Registra qué dato observaste y qué podría invalidar tu interpretación.';
+      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $locationCaveat El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar su fundamento. Registra qué observaste, qué contradice tu lectura y qué dato podría invalidarla.';
     }
     final normalized = reason.toLowerCase();
-    final hasEvidence = ['máximo', 'mínimo', 'rango', 'volatilidad', 'tendencia', 'vela', 'apertura', 'cierre']
-        .any(normalized.contains);
-    if (hasEvidence) {
-      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu explicación menciona elementos observables del gráfico. $direction $alignment El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. Buen inicio: contrasta tu hipótesis con varios intervalos, considera escenarios contrarios y recuerda que un patrón pasado no garantiza el siguiente movimiento.';
-    }
-    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu motivo quedó registrado, pero es general y no identifica una medición concreta. $direction $alignment Para fundamentarlo mejor, indica qué máximos, mínimos, cierres o cambios de volatilidad observaste y qué evidencia podría contradecir tu idea.';
+    final evidenceTerms = [
+      'máximo', 'mínimo', 'rango', 'volatilidad', 'tendencia',
+      'vela', 'apertura', 'cierre', 'soporte', 'resistencia',
+      'rechazo', 'ruptura', 'volumen'
+    ];
+    final counterEvidenceTerms = [
+      'riesgo', 'contrad', 'invalid', 'falsa', 'si rompe',
+      'si pierde', 'si supera', 'no confirma', 'incertidumbre'
+    ];
+    final hasEvidence = evidenceTerms.any(normalized.contains);
+    final considersCounterEvidence = counterEvidenceTerms.any(normalized.contains);
+    final evidenceReview = !hasEvidence
+        ? 'Tu motivo no identifica una medición concreta: menciona máximos, mínimos, cierres, rango o volatilidad y el intervalo observado.'
+        : considersCounterEvidence
+            ? 'Incluiste una posible contradicción o riesgo; comprueba también qué observación invalidaría tu hipótesis.'
+            : 'Identificaste elementos del gráfico, pero falta explicar qué dato podría contradecir o invalidar tu hipótesis.';
+    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $alignment $locationCaveat El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. $evidenceReview Ninguna coincidencia con datos pasados demuestra que la decisión sea correcta ni predice el siguiente movimiento.';
   }
 
   Widget _buildZoneAnalysis() {
