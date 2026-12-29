@@ -107,11 +107,20 @@ void main() {
     await tester.ensureVisible(find.text('LECTURA DEL CONTEXTO'));
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
     expect(find.textContaining('Incluiste una posible contradicción o riesgo'), findsOneWidget);
+    expect(find.text('RÚBRICA DE RAZONAMIENTO'), findsOneWidget);
+    expect(find.text('Evidencia observable · 2/2'), findsOneWidget);
+    expect(find.text('Contradicción e invalidación · 2/2'), findsOneWidget);
+    expect(find.textContaining('La puntuación mide la calidad de tu explicación'), findsOneWidget);
 
     await tester.tap(find.text('VENDER'));
     await tester.pumpAndSettle();
     expect(find.text('Posición abierta: 0 unidades'), findsOneWidget);
     expect(find.text('Evaluación de la venta'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, '');
+    await tester.tap(find.text('COMPRAR'));
+    await tester.pumpAndSettle();
+    expect(find.text('0/10 puntos'), findsOneWidget);
+    expect(find.textContaining('sin una razón verificable'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
   });
