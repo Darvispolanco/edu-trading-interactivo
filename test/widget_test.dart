@@ -96,7 +96,7 @@ void main() {
     await tester.tap(zonesTab);
     await tester.pumpAndSettle();
     expect(find.text('No existen puntos universales de compra o venta'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Cerrar tutorial'));
     await tester.pumpAndSettle();
     expect(find.text('Vela #72'), findsOneWidget);
     await tester.tap(find.text('Siguiente vela'));
@@ -117,7 +117,7 @@ void main() {
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
     expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
     expect(find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty || find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty, isTrue);
-    expect(find.textContaining('Incluiste una posible contradicción o riesgo'), findsOneWidget);
+    expect(find.textContaining('Incluiste una posible contradicción'), findsOneWidget);
     expect(find.text('RÚBRICA DE RAZONAMIENTO'), findsOneWidget);
     expect(find.text('Evidencia observable · 2/2'), findsOneWidget);
     expect(find.text('Contradicción e invalidación · 2/2'), findsOneWidget);
@@ -139,6 +139,13 @@ void main() {
     expect(find.text('Evidencia observable · 0/2'), findsOneWidget);
     expect(find.text('Riesgo e incertidumbre · 2/2'), findsOneWidget);
     expect(find.textContaining('La detección usa palabras clave como pistas'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, 'No hay riesgo ni soporte y no contradice la hipótesis.');
+    await tester.tap(find.text('COMPRAR'));
+    await tester.pumpAndSettle();
+    expect(find.text('Evidencia observable · 0/2'), findsOneWidget);
+    expect(find.text('Contradicción e invalidación · 0/2'), findsOneWidget);
+    expect(find.text('Riesgo e incertidumbre · 0/2'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
   });
