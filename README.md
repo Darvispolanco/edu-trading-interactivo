@@ -105,3 +105,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Ampliación estadística del laboratorio:** se añadieron cinco temas y cinco prácticas guiadas originales sobre agregación y composición de grupos, denominadores y tasas comparables, estimadores robustos, versiones históricas de datos y ventanas de eventos. Cada escenario exige revisar método, contexto y límites de atribución. Total actualizado: 67 temas y 65 escenarios guiados; todos utilizan datos ficticios y no generan señales ni instrucciones operativas.
+
+
+**Ampliación y corrección del laboratorio:** se corrigieron dos separadores Dart que impedían el análisis estático. Se añadieron cinco temas y cinco escenarios inéditos sobre fuga de información, sesgo de anticipación, frecuencia y agregación, valores nominales y reales, y consistencia de unidades. Total: 72 temas y 70 escenarios guiados. El material mantiene un enfoque de análisis de datos ficticios, sin operaciones reales ni señales.
