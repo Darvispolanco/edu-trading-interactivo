@@ -1896,8 +1896,8 @@ List<_Candle> _marketCandles(int offset) {
     final close = (open + movement).clamp(0.5, 2.0).toDouble();
     final upperWick = random.nextDouble() * volatility * 0.9;
     final lowerWick = random.nextDouble() * volatility * 0.9;
-    final high = math.max(open, close) + upperWick;
-    final low = math.min(open, close) - lowerWick;
+    final high = (open > close ? open : close) + upperWick;
+    final low = (open < close ? open : close) - lowerWick;
     all.add(_Candle(open, high, low, close));
     previousClose = close;
   }
@@ -1917,9 +1917,9 @@ class _MarketChartPainter extends CustomPainter {
     if (chart.width <= 0 || chart.height <= 0) return;
 
     final candles = _marketCandles(offset);
-    final dataMin = candles.map((c) => c.low).reduce(math.min);
-    final dataMax = candles.map((c) => c.high).reduce(math.max);
-    final padding = math.max((dataMax - dataMin) * 0.12, 0.00008);
+    final dataMin = candles.map((c) => c.low).reduce((a, b) => a < b ? a : b);
+    final dataMax = candles.map((c) => c.high).reduce((a, b) => a > b ? a : b);
+    final padding = math.max((dataMax - dataMin) * 0.12, 0.00008).toDouble();
     final minV = dataMin - padding;
     final maxV = dataMax + padding;
     final range = maxV - minV;
@@ -1977,8 +1977,8 @@ class _MarketChartPainter extends CustomPainter {
       );
       final openY = yFor(candle.open);
       final closeY = yFor(candle.close);
-      final bodyTop = math.min(openY, closeY);
-      final bodyBottom = math.max(openY, closeY);
+      final bodyTop = math.min(openY, closeY).toDouble();
+      final bodyBottom = math.max(openY, closeY).toDouble();
       canvas.drawRect(
         Rect.fromLTRB(
           x - step * 0.28,
