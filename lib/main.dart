@@ -2294,9 +2294,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
   final List<String> _history = [];
 
   double get _price => _candles.isEmpty ? 1.0800 : _candles.last.close;
-  double get _unrealized => _openUnits * (_price - _averageEntry);
   double get _equity => _cash + _openUnits * _price;
-  double get _available => _cash;
 
   @override
   void initState() {
@@ -2562,37 +2560,40 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                         child: const Text('VENDER'),
                       )),
                     ]),
-                    Text('Posición abierta: ${_openUnits.toStringAsFixed(0)} unidades', style: const TextStyle(color: muted, fontSize: 10)),
-                    const SizedBox(height: 5),
-                    Text(_lastAction, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10)),
-                    if (_history.isNotEmpty) Text('HISTORIAL · ${_history.reversed.take(2).join(' | ')}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: muted, fontSize: 8)),
-                    const SizedBox(height: 6),
-                    const Text('¿POR QUÉ REALIZAS ESTA OPERACIÓN?', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
-                    const SizedBox(height: 4),
                     Expanded(
-                      child: TextField(
-                        controller: _reasonController,
-                        maxLines: 3,
-                        minLines: 2,
-                        style: const TextStyle(fontSize: 11, color: Colors.white),
-                        decoration: InputDecoration(
-                          hintText: 'Describe qué dato del gráfico observaste...',
-                          hintStyle: const TextStyle(color: muted, fontSize: 10),
-                          filled: true,
-                          fillColor: panel,
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                          contentPadding: const EdgeInsets.all(8),
-                        ),
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        children: [
+                          Text('Posición abierta: ${_openUnits.toStringAsFixed(0)} unidades', style: const TextStyle(color: muted, fontSize: 10)),
+                          const SizedBox(height: 4),
+                          Text(_lastAction, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10)),
+                          if (_history.isNotEmpty) Text('HISTORIAL · ${_history.reversed.take(2).join(' | ')}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: muted, fontSize: 8)),
+                          const SizedBox(height: 5),
+                          const Text('¿POR QUÉ REALIZAS ESTA OPERACIÓN?', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
+                          const SizedBox(height: 4),
+                          TextField(
+                            controller: _reasonController,
+                            maxLines: 2,
+                            minLines: 2,
+                            style: const TextStyle(fontSize: 11, color: Colors.white),
+                            decoration: InputDecoration(
+                              hintText: 'Describe qué dato del gráfico observaste...',
+                              hintStyle: const TextStyle(color: muted, fontSize: 10),
+                              filled: true,
+                              fillColor: panel,
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                              contentPadding: const EdgeInsets.all(7),
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(_feedbackTitle, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 10)),
+                          const SizedBox(height: 3),
+                          Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
+                          const SizedBox(height: 6),
+                          const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(_feedbackTitle, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 10)),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
-                      ),
-                    ),
-                    const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
                   ],
                 ),
               ),
@@ -2644,7 +2645,7 @@ class _DemoChartPainter extends CustomPainter {
       canvas.drawLine(Offset(x, yFor(c.high)), Offset(x, yFor(c.low)), paint);
       final top = math.min(yFor(c.open), yFor(c.close)).toDouble();
       final bottom = math.max(yFor(c.open), yFor(c.close)).toDouble();
-      canvas.drawRect(Rect.fromLTRB(x - step * 0.3, top, x + step * 0.3, math.max(bottom, top + 1.2)), paint);
+      canvas.drawRect(Rect.fromLTRB(x - step * 0.3, top, x + step * 0.3, math.max(bottom, top + 1.2).toDouble()), paint);
     }
   }
 
