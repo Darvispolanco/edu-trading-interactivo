@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install EduTrading Interactivo launcher icon into a generated Flutter Android project."""
+"""Install EduTrading launcher icon into a generated Flutter Android project."""
 from pathlib import Path
 import shutil
 import re
@@ -26,11 +26,11 @@ manifest = ANDROID / "AndroidManifest.xml"
 manifest_text = manifest.read_text(encoding="utf-8")
 manifest_text, replacements = re.subn(
     r'android:label="[^"]*"',
-    'android:label="EduTrading Interactivo"',
+    'android:label="EduTrading"',
     manifest_text,
     count=1,
 )
 if replacements:
     manifest.write_text(manifest_text, encoding="utf-8")
 
-print("EduTrading Interactivo launcher icon and app label installed.")
+print("EduTrading launcher icon and app label installed.")
