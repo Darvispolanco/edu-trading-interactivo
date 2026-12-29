@@ -801,9 +801,9 @@ class _MainShellState extends State<MainShell> {
       const ConceptsPage(),
       const SafetyPage(),
       ProgressPage(completed: completed, onReset: () async {
+        if (mounted) setState(() => completed.clear());
         final prefs = await SharedPreferences.getInstance();
         await prefs.remove('lesson_progress_v1');
-        if (mounted) setState(() => completed.clear());
       }),
     ];
     return Scaffold(
