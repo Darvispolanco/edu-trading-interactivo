@@ -951,4 +951,25 @@ void main() {
     }
   });
 
+  testWidgets('lab adds five unique classification evaluation topics and guided scenarios', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Matriz de confusión',
+      'Precisión positiva y exhaustividad',
+      'Falsos positivos y falsos negativos',
+      'Calibración de probabilidades',
+      'Deriva de etiquetas y criterios de clasificación',
+      'Interpreta una matriz de confusión',
+      'Distingue precisión y exhaustividad',
+      'Clasifica los dos tipos de error',
+      'Evalúa la calibración',
+      'Detecta un cambio en las etiquetas'
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
