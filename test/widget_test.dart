@@ -64,69 +64,37 @@ void main() {
     expect(find.text('Reproducir'), findsOneWidget);
   });
 
-  testWidgets('landscape demo simulator supports continuous candles and paper trades', (tester) async {
+  testWidgets('landscape chart lab includes embedded tutorial, timer and automatic feedback', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
-
     final launch = find.text('ABRIR SIMULADOR HORIZONTAL');
     final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(launch, 250, scrollable: labScroll);
     await tester.tap(launch);
     await tester.pumpAndSettle();
-
-    expect(find.text('CUENTA DEMO'), findsOneWidget);
-    expect(find.text('1,000,000.00 USD'), findsNWidgets(2));
-    await tester.tap(find.text('TUTORIAL COMPLETO'));
+    expect(find.text('PROFESOR DEL GRÁFICO'), findsOneWidget);
+    expect(find.text('1 · APERTURA Y CIERRE'), findsOneWidget);
+    expect(find.text('EVALUAR MI LECTURA'), findsOneWidget);
+    expect(find.textContaining('s'), findsWidgets);
+    expect(find.text('CUENTA DEMO'), findsNothing);
+    expect(find.text('COMPRAR'), findsNothing);
+    expect(find.text('VENDER'), findsNothing);
+    await tester.tap(find.text('SIGUIENTE EXPLICACIÓN'));
     await tester.pumpAndSettle();
-    expect(find.text('CENTRO DE APRENDIZAJE DEL SIMULADOR'), findsOneWidget);
-    await tester.tap(find.textContaining('Temas del laboratorio'));
+    expect(find.text('2 · MÁXIMO Y MÍNIMO'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'El cierre está por encima de la apertura y observo el máximo y mínimo de la vela.');
+    await tester.tap(find.text('EVALUAR MI LECTURA'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Velas japonesas'), findsOneWidget);
-    final scenariosTab = find.textContaining('Escenarios prácticos');
-    await tester.ensureVisible(scenariosTab);
+    expect(find.textContaining('LECTURA'), findsWidgets);
+    await tester.tap(find.text('AVANZAR'));
     await tester.pumpAndSettle();
-    await tester.tap(scenariosTab);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Lee el rango de una vela'), findsOneWidget);
-    final zonesTab = find.text('Zonas y razonamiento');
-    await tester.ensureVisible(zonesTab);
-    await tester.pumpAndSettle();
-    await tester.tap(zonesTab);
-    await tester.pumpAndSettle();
-    expect(find.text('No existen puntos universales de compra o venta'), findsOneWidget);
-    await tester.tap(find.byTooltip('Cerrar tutorial'));
-    await tester.pumpAndSettle();
-    expect(find.text('Vela #72'), findsOneWidget);
-    await tester.tap(find.text('Siguiente vela'));
-    await tester.pumpAndSettle();
-    expect(find.text('Vela #73'), findsOneWidget);
-    await tester.tap(find.text('Iniciar movimiento'));
-    await tester.pump(const Duration(milliseconds: 800));
-    expect(find.text('Vela #74'), findsOneWidget);
-    await tester.tap(find.text('Pausar'));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField).last, 'Observo soporte y mínimos previos; las últimas velas son alcistas; existe riesgo si rompe el mínimo y mi hipótesis podría invalidarse.');
-    await tester.tap(find.text('COMPRAR'));
-    await tester.pumpAndSettle();
-    expect(find.text('Posición abierta: 1000 unidades'), findsOneWidget);
-    expect(find.text('Evaluación de la compra'), findsOneWidget);
-    await tester.tap(find.text('VENDER'));
-    await tester.pumpAndSettle();
-    expect(find.text('Posición abierta: 0 unidades'), findsOneWidget);
-    expect(find.text('Evaluación de la venta'), findsOneWidget);
-    await tester.enterText(find.byType(TextField).last, '');
-    await tester.tap(find.text('COMPRAR'));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField).last, 'Hay volatilidad.');
-    await tester.tap(find.text('COMPRAR'));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField).last, 'No hay riesgo ni soporte y no contradice la hipótesis.');
-    await tester.tap(find.text('COMPRAR'));
+    expect(find.textContaining('Vela #'), findsOneWidget);
+    await tester.tap(find.text('REPRODUCIR'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('PAUSAR'), findsOneWidget);
+    await tester.tap(find.text('PAUSAR'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Salir del simulador'));
     await tester.pumpAndSettle();
