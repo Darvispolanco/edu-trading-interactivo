@@ -2376,15 +2376,17 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
         : _candles;
     final first = recent.first.open;
     final delta = price - first;
-    final direction = delta > 0.00001
-        ? 'El tramo reciente terminó por encima de su apertura.'
-        : delta < -0.00001
-            ? 'El tramo reciente terminó por debajo de su apertura.'
-            : 'El tramo reciente tuvo un cambio neto pequeño.';
-    final alignsWithRecentMove = action == 'Compra' ? delta >= 0 : delta <= 0;
-    final alignment = alignsWithRecentMove
-        ? 'La acción coincide con la dirección neta reciente, pero eso no demuestra que continúe.'
-        : 'La acción va contra la dirección neta reciente; explica qué evidencia respalda esa hipótesis alternativa.';
+    final hasDirection = delta.abs() > 0.00001;
+    final direction = !hasDirection
+        ? 'El tramo reciente no presenta un cambio neto suficiente para describir una dirección.'
+        : delta > 0
+            ? 'El tramo reciente terminó por encima de su apertura.'
+            : 'El tramo reciente terminó por debajo de su apertura.';
+    final alignment = !hasDirection
+        ? 'No hay una dirección neta clara con la cual comparar esta acción ficticia.'
+        : action == 'Compra'
+            ? 'La acción ficticia se realizó después de un tramo con cambio neto positivo; esa coincidencia no demuestra que sea adecuada ni que el movimiento continúe.'
+            : 'La acción ficticia se realizó después de un tramo con cambio neto negativo; esa coincidencia no demuestra que sea adecuada ni que el movimiento continúe.';
     final highs = recent.map((c) => c.high).reduce((a, b) => a > b ? a : b);
     final lows = recent.map((c) => c.low).reduce((a, b) => a < b ? a : b);
     final range = highs - lows;
@@ -2397,31 +2399,38 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
             ? 'La ubicación está en la parte alta del rango de 12 velas.'
             : 'La ubicación está en la zona intermedia del rango de 12 velas.';
     final locationCaveat = action == 'Compra' && relativePosition >= 0.70
-        ? 'Pregunta de revisión: ¿qué evidencia evita confundir un precio alto del rango con una continuación garantizada?'
+        ? 'Pregunta de revisión: ¿qué evidencia evita confundir una ubicación alta con una continuación garantizada?'
         : action == 'Venta' && relativePosition <= 0.30
-            ? 'Pregunta de revisión: ¿qué evidencia evita confundir un precio bajo del rango con una caída garantizada?'
-            : 'Comprueba si la ubicación aporta contexto o si solo estás describiendo dónde quedó el último precio.';
+            ? 'Pregunta de revisión: ¿qué evidencia evita confundir una ubicación baja con una caída garantizada?'
+            : 'Comprueba si la ubicación aporta contexto o si solo describes dónde quedó el último precio.';
     if (reason.isEmpty) {
-      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $locationCaveat El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar su fundamento. Registra qué observaste, qué contradice tu lectura y qué dato podría invalidarla.';
+      return '$action ficticia de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $locationCaveat El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar su fundamento. Registra qué observaste, qué contradice tu lectura y qué dato podría invalidarla.';
     }
     final normalized = reason.toLowerCase();
     final evidenceTerms = [
-      'máximo', 'mínimo', 'rango', 'volatilidad', 'tendencia',
-      'vela', 'apertura', 'cierre', 'soporte', 'resistencia',
-      'rechazo', 'ruptura', 'volumen'
+      'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
+      'soporte', 'resistencia', 'rechazo', 'ruptura', 'volumen'
     ];
     final counterEvidenceTerms = [
-      'riesgo', 'contrad', 'invalid', 'falsa', 'si rompe',
-      'si pierde', 'si supera', 'no confirma', 'incertidumbre'
+      'contrad', 'invalid', 'falsa', 'si rompe',
+      'si pierde', 'si supera', 'no confirma', 'en contra'
+    ];
+    final riskTerms = [
+      'riesgo', 'pérdida', 'perdida', 'volatilidad',
+      'incertidumbre', 'limitación', 'limitacion'
     ];
     final hasEvidence = evidenceTerms.any(normalized.contains);
     final considersCounterEvidence = counterEvidenceTerms.any(normalized.contains);
+    final considersRisk = riskTerms.any(normalized.contains);
     final evidenceReview = !hasEvidence
-        ? 'Tu motivo no identifica una medición concreta: menciona máximos, mínimos, cierres, rango o volatilidad y el intervalo observado.'
+        ? 'Tu motivo no identifica una observación concreta: menciona máximos, mínimos, cierres, rango o volumen y el intervalo observado.'
         : considersCounterEvidence
-            ? 'Incluiste una posible contradicción o riesgo; comprueba también qué observación invalidaría tu hipótesis.'
+            ? 'Incluiste una posible contradicción; comprueba qué observación invalidaría tu hipótesis.'
             : 'Identificaste elementos del gráfico, pero falta explicar qué dato podría contradecir o invalidar tu hipótesis.';
-    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $alignment $locationCaveat El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. $evidenceReview Ninguna coincidencia con datos pasados demuestra que la decisión sea correcta ni predice el siguiente movimiento.';
+    final riskReview = considersRisk
+        ? 'También reconociste una fuente de riesgo o incertidumbre.'
+        : 'Añade una limitación o fuente de incertidumbre; reconocerla forma parte del análisis.';
+    return '$action ficticia de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $alignment $locationCaveat El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. $evidenceReview $riskReview Ninguna coincidencia con datos pasados demuestra que la decisión sea correcta ni predice el siguiente movimiento.';
   }
 
   Widget _buildZoneAnalysis() {
@@ -2467,14 +2476,20 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
 
   Widget _buildChartConsistency() {
     final reason = _reasonController.text.trim().toLowerCase();
-    final recent = _candles.length > 5 ? _candles.sublist(_candles.length - 5) : _candles;
+    final recent = _candles.length > 5
+        ? _candles.sublist(_candles.length - 5)
+        : _candles;
     final first = recent.first.open;
     final last = recent.last.close;
     final delta = last - first;
     final bullish = ['alcista', 'al alza', 'sube', 'subiendo', 'aumenta'];
     final bearish = ['bajista', 'a la baja', 'cae', 'baja', 'bajando', 'disminuye'];
-    final saysBullish = bullish.any(reason.contains) && !reason.contains('no es alcista') && !reason.contains('no sube');
-    final saysBearish = bearish.any(reason.contains) && !reason.contains('no es bajista') && !reason.contains('no baja');
+    final saysBullish = bullish.any(reason.contains) &&
+        !reason.contains('no es alcista') &&
+        !reason.contains('no sube');
+    final saysBearish = bearish.any(reason.contains) &&
+        !reason.contains('no es bajista') &&
+        !reason.contains('no baja');
     String status;
     String detail;
     Color statusColor;
@@ -2493,8 +2508,14 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     } else {
       final chartIsBullish = delta > 0;
       final agrees = chartIsBullish == saysBullish;
-      status = agrees ? 'COINCIDE CON EL TRAMO OBSERVADO' : 'CONTRADICE EL TRAMO OBSERVADO';
-      detail = 'Cinco velas: apertura inicial ' + first.toStringAsFixed(5) + ', cierre final ' + last.toStringAsFixed(5) + ', cambio neto ' + delta.toStringAsFixed(5) + '. Tu texto describe el tramo como ' + (saysBullish ? 'alcista.' : 'bajista.');
+      status = agrees
+          ? 'COINCIDE CON EL TRAMO OBSERVADO'
+          : 'CONTRADICE EL TRAMO OBSERVADO';
+      detail = 'Comparación de cambio neto: apertura inicial '
+          '${first.toStringAsFixed(5)}, cierre final '
+          '${last.toStringAsFixed(5)}, diferencia '
+          '${delta.toStringAsFixed(5)}. Tu texto describe el tramo como '
+          '${saysBullish ? 'alcista.' : 'bajista.'} Esta comprobación no verifica el color de cada vela individual.';
       statusColor = agrees ? teal : const Color(0xFFE46F78);
     }
     return Card(
@@ -2502,42 +2523,67 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       margin: const EdgeInsets.only(top: 8),
       child: Padding(
         padding: const EdgeInsets.all(9),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('COHERENCIA CON EL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
-          const SizedBox(height: 4),
-          Text(status, style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 10)),
-          const SizedBox(height: 4),
-          Text(detail, style: const TextStyle(color: muted, fontSize: 10, height: 1.35)),
-          const SizedBox(height: 4),
-          const Text('Comprobación educativa con datos ficticios; no es una señal ni una predicción.', style: TextStyle(color: muted, fontSize: 8)),
-        ]),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('COHERENCIA CON EL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
+            const SizedBox(height: 4),
+            Text(status, style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 10)),
+            const SizedBox(height: 4),
+            Text(detail, style: const TextStyle(color: muted, fontSize: 10, height: 1.35)),
+            const SizedBox(height: 4),
+            const Text('Comprobación educativa con datos ficticios; no es una señal ni una predicción.', style: TextStyle(color: muted, fontSize: 8)),
+          ],
+        ),
       ),
     );
   }
+
   Widget _buildReasoningRubric() {
     final reason = _reasonController.text.trim().toLowerCase();
-    bool containsAny(List<String> terms) => terms.any(reason.contains);
 
-    final hasObservation = containsAny([
+    bool hasUnnegatedTerm(List<String> terms) {
+      for (final term in terms) {
+        var index = reason.indexOf(term);
+        while (index >= 0) {
+          final start = math.max(0, index - 28).toInt();
+          final prefix = reason.substring(start, index);
+          final negated = RegExp(
+            r'\\b(no|nunca|tampoco|sin|falta|carece de)\\s+(?:hay|existe|es|se observa|se aprecia|presenta|demuestra|indica|sugiere)?\\s*$',
+          ).hasMatch(prefix);
+          if (!negated) return true;
+          index = reason.indexOf(term, index + term.length);
+        }
+      }
+      return false;
+    }
+
+    bool containsAny(List<String> terms) => terms.any(reason.contains);
+    final hasObservation = hasUnnegatedTerm([
       'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
-      'soporte', 'resistencia', 'volumen', 'máximo previo', 'mínimo anterior',
+      'soporte', 'resistencia', 'volumen',
     ]);
-    final hasInterpretation = containsAny([
+    final hasInterpretation = hasUnnegatedTerm([
       'porque', 'por qué', 'debido', 'indica', 'sugiere',
       'muestra que', 'compar', 'contexto', 'dirección', 'direccional',
     ]);
-    final hasCounterEvidence = containsAny([
+    final hasCounterEvidence = hasUnnegatedTerm([
       'contrad', 'invalid', 'si rompe', 'si pierde', 'si supera',
-      'falsa', 'no confirma', 'en contra',
+      'falsa', 'en contra',
+    ]) || containsAny([
+      'no confirma', 'no se sostiene', 'no hay evidencia',
+      'no se puede confirmar',
     ]);
-    final hasRisk = containsAny([
+    final hasRisk = hasUnnegatedTerm([
       'riesgo', 'pérdida', 'perdida', 'volatilidad', 'incertidumbre',
       'limitación', 'limitacion', 'puede fallar',
     ]);
-    final hasPrudence = containsAny([
-      'esperar', 'no actuar', 'no hay datos', 'datos suficientes',
-      'confirmación', 'confirmacion', 'si no', 'podría invalidarse',
-      'podria invalidarse',
+    final hasPrudence = hasUnnegatedTerm([
+      'esperar', 'no actuar', 'confirmación', 'confirmacion',
+      'podría invalidarse', 'podria invalidarse',
+    ]) || containsAny([
+      'no hay datos', 'falta evidencia', 'no se puede concluir',
+      'no se puede comprobar', 'datos insuficientes',
     ]);
 
     final criteria = <Map<String, Object>>[
@@ -2900,7 +2946,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                           _buildChartConsistency(),
                           _buildReasoningRubric(),
                           const SizedBox(height: 6),
-                          const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
+                          const Text('Datos ficticios. Modelo simplificado: no incluye volumen, diferencial, comisiones ni deslizamiento. Sin conexión a mercados o brokers.', style: TextStyle(color: muted, fontSize: 8)),
                         ],
                       ),
                     ),
@@ -3002,7 +3048,7 @@ class _SimulatorGuideDialog extends StatelessWidget {
       _GuideCard(title: '7. Posición e historial', body: 'La posición abierta indica las unidades que continúan en el ejercicio. El historial registra las últimas acciones y el precio simulado asociado. Reiniciar cuenta restablece el capital y elimina la posición e historial de esta sesión.'),
       _GuideCard(title: '8. Evaluador pedagógico', body: 'Antes de actuar, escribe qué observaste y por qué. El evaluador contrasta tu explicación con el tramo reciente, identifica si coincide con la dirección observada y señala cuando faltan evidencias. Coincidir con el movimiento reciente no significa que una decisión sea correcta ni garantiza continuidad.'),
       _GuideCard(title: '9. Práctica y revisión', body: 'Usa los temas y escenarios de las otras pestañas para aprender conceptos, responder preguntas y revisar explicaciones. Describe datos, periodo, límites de la muestra y qué evidencia podría contradecir tu interpretación.'),
-      _GuideCard(title: '10. Límites del entorno', body: 'No hay conexión con brokers, cuentas bancarias, órdenes reales, apalancamiento ni cotizaciones en vivo. Los resultados no predicen rendimientos y no deben trasladarse como instrucciones para operar con dinero real.'),
+      _GuideCard(title: '10. Límites del entorno', body: 'No hay conexión con brokers, cuentas bancarias, órdenes reales, apalancamiento ni cotizaciones en vivo. El modelo tampoco calcula volumen, diferencial entre cotizaciones, comisiones, deslizamiento ni profundidad. El patrimonio y el P/L son resultados de un ejercicio simplificado, no una representación completa de ejecución o rendimientos reales.'),
     ],
   );
 
