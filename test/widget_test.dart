@@ -84,10 +84,24 @@ void main() {
     await tester.tap(find.text('SIGUIENTE EXPLICACIÓN'));
     await tester.pumpAndSettle();
     expect(find.text('2 · MÁXIMO Y MÍNIMO'), findsOneWidget);
-    await tester.enterText(find.byType(TextField).last, 'El cierre está por encima de la apertura y observo el máximo y mínimo de la vela.');
+    final ohlcFinder = find.byWidgetPredicate(
+      (widget) => widget is Text && (widget.data?.startsWith('O ') ?? false),
+    );
+    final ohlcText = tester.widget<Text>(ohlcFinder).data!;
+    final values = RegExp(r'O ([0-9.]+).*C ([0-9.]+)').firstMatch(ohlcText)!;
+    final open = double.parse(values.group(1)!);
+    final close = double.parse(values.group(2)!);
+    final claim = close > open
+        ? 'El cierre está por encima de la apertura y observo el máximo y mínimo de la vela.'
+        : close < open
+            ? 'El cierre está por debajo de la apertura y observo el máximo y mínimo de la vela.'
+            : 'El cierre y la apertura coinciden.';
+    await tester.enterText(find.byType(TextField).last, claim);
     await tester.tap(find.text('EVALUAR MI LECTURA'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('LECTURA'), findsWidgets);
+    expect(find.text(close > open || close < open
+        ? 'DESCRIPCIÓN CORRECTA PARA LA VELA'
+        : 'DESCRIPCIÓN CORRECTA PARA LA VELA'), findsOneWidget);
     await tester.tap(find.text('AVANZAR'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Vela #'), findsOneWidget);
