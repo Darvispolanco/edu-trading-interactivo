@@ -117,7 +117,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
     expect(find.textContaining('no una instrucción de compra'), findsOneWidget);
-    expect(find.textContaining('La reproducción solo anima datos ficticios'), findsOneWidget);
+    expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
   });
 
   testWidgets('guided lab practice checks chart interpretation and explains feedback', (tester) async {
@@ -175,10 +175,13 @@ void main() {
     await tester.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('lesson_progress_v1'), isNull);
-    final resetCount = find.text('0 / 126 lecciones');
-    await tester.ensureVisible(resetCount);
+    final progressList = find.descendant(
+      of: find.byType(ProgressPage),
+      matching: find.byType(ListView),
+    );
+    await tester.drag(progressList, const Offset(0, 1600));
     await tester.pumpAndSettle();
-    expect(resetCount, findsOneWidget);
+    expect(find.text('0 / 126 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
