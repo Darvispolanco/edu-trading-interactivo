@@ -89,4 +89,7 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 **Ampliación de series temporales y regresión descriptiva:** se incorporaron cinco temas y cinco ejercicios originales sobre autocorrelación, estacionalidad, límites de extrapolación, variables omitidas y diagnóstico de residuos. Los casos trabajan con series ficticias y se centran en supuestos, calidad de datos y límites de interpretación; no generan pronósticos operativos ni instrucciones de compra o venta. Total actualizado del laboratorio: 37 temas y 35 escenarios guiados.
 
 
-**Ampliación de estabilidad temporal y calidad de datos:** se agregaron cinco temas y cinco escenarios sobre estacionariedad, cambios estructurales, mecanismos de datos ausentes, interpolación e imputación documentada y bootstrap. Los ejercicios enseñan a reconocer supuestos, sesgos y límites de los métodos estadísticos. Total actualizado del laboratorio: 42 temas y 40 escenarios guiados.
+**Ampliación de estabilidad temporal y calidad de datos:** se agregaron cinco temas y cinco escenarios sobre estacionariedad, cambios estructurales, mecanismos de datos ausentes, interpolación e imputación documentada y bootstrap. Los ejercicios enseñan a reconocer supuestos, sesgos y límites de los métodos estadísticos. Total actualizado del laboratorio: 47 temas y 45 escenarios guiados.
+
+
+**Laboratorio: 47 temas y 45 escenarios guiados.** Se añadieron estandarización de variables, error de medición y calibración, validación cruzada, sobreajuste y generalización, y métricas de error descriptivo. Los ejercicios trabajan con interpretación estadística, sin ejecución de operaciones.
