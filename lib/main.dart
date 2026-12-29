@@ -2413,14 +2413,34 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       'contrad', 'invalid', 'falsa', 'si rompe',
       'si pierde', 'si supera', 'no confirma'
     ];
-    final hasEvidence = evidenceTerms.any(normalized.contains);
-    final considersCounterEvidence = counterEvidenceTerms.any(normalized.contains);
+    bool containsUnnegated(List<String> terms) {
+      for (final term in terms) {
+        var index = normalized.indexOf(term);
+        while (index >= 0) {
+          final start = math.max(0, index - 28).toInt();
+          var prefix = normalized.substring(start, index);
+          prefix = prefix.split(RegExp(r'\b(pero|aunque|sin embargo|sino)\b')).last;
+          final negated = RegExp(r'\b(no|nunca|tampoco|sin|falta|carece de)\b').hasMatch(prefix);
+          if (!negated) return true;
+          index = normalized.indexOf(term, index + term.length);
+        }
+      }
+      return false;
+    }
+    final hasEvidence = containsUnnegated(evidenceTerms);
+    final considersCounterEvidence = containsUnnegated(counterEvidenceTerms);
+    final considersRisk = containsUnnegated([
+      'riesgo', 'pérdida', 'perdida', 'volatilidad', 'incertidumbre',
+    ]);
     final evidenceReview = !hasEvidence
-        ? 'Tu motivo no identifica una medición concreta: menciona máximos, mínimos, cierres, rango o volumen y el intervalo observado.'
+        ? 'Tu motivo no identifica una observación concreta: menciona máximos, mínimos, cierres, rango o volumen y el intervalo observado.'
         : considersCounterEvidence
-            ? 'Incluiste una posible contradicción o riesgo; comprueba también qué observación invalidaría tu hipótesis.'
+            ? 'Incluiste una posible contradicción; comprueba también qué observación invalidaría tu hipótesis.'
             : 'Identificaste elementos del gráfico, pero falta explicar qué dato podría contradecir o invalidar tu hipótesis.';
-    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $alignment $locationCaveat El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. $evidenceReview Ninguna coincidencia con datos pasados demuestra que la decisión sea correcta ni predice el siguiente movimiento.';
+    final riskReview = considersRisk
+        ? 'También reconociste una fuente de riesgo o incertidumbre.'
+        : 'Recuerda identificar una limitación o fuente de incertidumbre.';
+    return '$action ficticia de $quantity unidades a ${price.toStringAsFixed(5)}. $direction $location $alignment $locationCaveat El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. $evidenceReview $riskReview Ninguna coincidencia con datos pasados demuestra que la decisión sea correcta ni predice el siguiente movimiento.';
   }
 
   Widget _buildZoneAnalysis() {
