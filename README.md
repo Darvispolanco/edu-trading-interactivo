@@ -108,3 +108,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Ampliación y corrección del laboratorio:** se corrigieron dos separadores Dart que impedían el análisis estático. Se añadieron cinco temas y cinco escenarios inéditos sobre fuga de información, sesgo de anticipación, frecuencia y agregación, valores nominales y reales, y consistencia de unidades. Total: 72 temas y 70 escenarios guiados. El material mantiene un enfoque de análisis de datos ficticios, sin operaciones reales ni señales.
+
+
+**Ampliación de medición y calidad estadística:** se incorporaron cinco temas y cinco escenarios inéditos sobre sesgo de medición diferencial, redondeo y precisión numérica, propagación de incertidumbre, falacia ecológica y privacidad estadística. Se añadió ayuda contextual para cada tema y una prueba de widgets que verifica la presencia del contenido. Total del laboratorio: **77 temas y 76 escenarios guiados**. Se corrigieron separadores Dart defectuosos detectados por CI; todos los ejercicios siguen siendo simulaciones educativas con datos ficticios, sin operaciones reales ni señales de compra o venta.
