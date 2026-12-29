@@ -2554,7 +2554,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                   ),
                 ),
                 Text(
-                  '\${total}/10 puntos',
+                  '${total}/10 puntos',
                   style: const TextStyle(
                     color: Color(0xFFE4BD72),
                     fontWeight: FontWeight.bold,
@@ -2591,7 +2591,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '\${item['title']} · \${item['score']}/2',
+                          '${item['title']} · ${item['score']}/2',
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
