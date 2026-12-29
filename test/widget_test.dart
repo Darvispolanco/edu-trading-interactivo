@@ -115,21 +115,29 @@ void main() {
     expect(find.text('Evaluación de la compra'), findsOneWidget);
     final simulatorLists = find.byType(ListView);
     expect(simulatorLists, findsWidgets);
-    await tester.dragUntilVisible(
-      find.text('COHERENCIA CON EL GRÁFICO'),
-      simulatorLists.last,
-      const Offset(0, -180),
-      maxIteration: 20,
+    Future<void> revealFeedback(Finder target) async {
+      await tester.dragUntilVisible(
+        target,
+        simulatorLists.last,
+        const Offset(0, -180),
+        maxIteration: 20,
+      );
+      await tester.pumpAndSettle();
+      expect(target, findsOneWidget);
+    }
+
+    await revealFeedback(find.text('LECTURA DEL CONTEXTO'));
+    await revealFeedback(find.text('COHERENCIA CON EL GRÁFICO'));
+    expect(
+      find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty ||
+          find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty,
+      isTrue,
     );
-    await tester.pumpAndSettle();
-    expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
-    expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
-    expect(find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty || find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty, isTrue);
-    expect(find.textContaining('Incluiste una posible contradicción'), findsOneWidget);
-    expect(find.text('RÚBRICA DE RAZONAMIENTO'), findsOneWidget);
-    expect(find.text('Evidencia observable · 2/2'), findsOneWidget);
-    expect(find.text('Contradicción e invalidación · 2/2'), findsOneWidget);
-    expect(find.textContaining('La puntuación mide la calidad de tu explicación'), findsOneWidget);
+    await revealFeedback(find.text('Incluiste una posible contradicción'));
+    await revealFeedback(find.text('RÚBRICA DE RAZONAMIENTO'));
+    await revealFeedback(find.text('Evidencia observable · 2/2'));
+    await revealFeedback(find.text('Contradicción e invalidación · 2/2'));
+    await revealFeedback(find.textContaining('La puntuación mide la calidad de tu explicación'));
 
     await tester.tap(find.text('VENDER'));
     await tester.pumpAndSettle();
