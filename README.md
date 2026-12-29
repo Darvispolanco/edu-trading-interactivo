@@ -123,3 +123,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Ampliación de evaluación de clasificación:** se añadieron cinco temas y cinco escenarios originales sobre cambio de prevalencia, desplazamiento de variables, promedios macro y micro, métricas dependientes del umbral y líneas base. Se incorporó ayuda contextual y una prueba de widgets. Total actualizado: **97 temas y 95 escenarios guiados**. Todos los ejemplos son ficticios y de evaluación estadística; no producen señales ni instrucciones de operación.
+
+
+**Ampliación de validación y calidad de etiquetas:** se incorporaron cinco temas y cinco escenarios originales sobre validación cruzada agrupada y anidada, acuerdo entre evaluadores, ruido en etiquetas y evaluación desglosada por subgrupos sintéticos. Se añadió ayuda contextual y cobertura de widgets. Total actualizado: **102 temas y 100 escenarios guiados**. Los ejemplos usan datos ficticios, categorías no sensibles y evaluación metodológica; no generan señales ni instrucciones de operación.
