@@ -2291,6 +2291,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
   String _feedback = 'Observa el gráfico y registra tu hipótesis antes de realizar una operación ficticia.';
   String _feedbackTitle = 'Evaluador pedagógico';
   String _lastAction = 'Sin operaciones todavía';
+  final List<String> _history = [];
 
   double get _price => _candles.isEmpty ? 1.0800 : _candles.last.close;
   double get _unrealized => _openUnits * (_price - _averageEntry);
@@ -2324,8 +2325,8 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
         : 0.0;
     final movement = cycle + (random.nextDouble() - 0.5) * volatility * 2.6 + impulse;
     final close = (open + movement).clamp(0.5, 2.0).toDouble();
-    final high = math.max(open, close) + random.nextDouble() * volatility;
-    final low = math.min(open, close) - random.nextDouble() * volatility;
+    final high = (math.max(open, close) + random.nextDouble() * volatility).toDouble();
+    final low = (math.min(open, close) - random.nextDouble() * volatility).toDouble();
     return _Candle(open, high, low, close);
   }
 
@@ -2370,8 +2371,8 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
         : delta < -0.00001
             ? 'El tramo reciente terminó por debajo de su apertura.'
             : 'El tramo reciente tuvo un cambio neto pequeño.';
-    final highs = recent.map((c) => c.high).reduce(math.max);
-    final lows = recent.map((c) => c.low).reduce(math.min);
+    final highs = recent.map((c) => c.high).reduce(math.max).toDouble();
+    final lows = recent.map((c) => c.low).reduce(math.min).toDouble();
     final range = highs - lows;
     if (reason.isEmpty) {
       return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar si la operación estuvo bien fundamentada. Registra qué dato observaste y qué podría invalidar tu interpretación.';
@@ -2405,6 +2406,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       _averageEntry = entry;
       _openUnits = totalUnits;
       _lastAction = 'Compra simulada · $_quantity unidades';
+      _history.add(_lastAction + ' · ' + _price.toStringAsFixed(5));
       _feedbackTitle = 'Evaluación de la compra';
       _feedback = explanation;
     });
@@ -2412,7 +2414,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
 
   void _sell() {
     if (_openUnits <= 0) return;
-    final quantity = math.min(_quantity.toDouble(), _openUnits);
+    final quantity = math.min(_quantity.toDouble(), _openUnits).toDouble();
     final proceeds = quantity * _price;
     final explanation = _evaluate('Venta', _price, quantity);
     setState(() {
@@ -2423,6 +2425,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
         _averageEntry = 0;
       }
       _lastAction = 'Venta simulada · ${quantity.toStringAsFixed(0)} unidades';
+      _history.add(_lastAction + ' · ' + _price.toStringAsFixed(5));
       _feedbackTitle = 'Evaluación de la venta';
       _feedback = explanation;
     });
@@ -2435,6 +2438,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       _averageEntry = 0;
       _quantity = 1000;
       _lastAction = 'Cuenta demo reiniciada';
+      _history.clear();
       _feedbackTitle = 'Cuenta restablecida';
       _feedback = 'El saldo ficticio volvió a 1,000,000 USD y se cerró la posición de práctica. El historial de esta sesión se reinició.';
       _reasonController.clear();
@@ -2531,7 +2535,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                     Row(children: [
                       Expanded(child: _accountMetric('Patrimonio', _formatMoney(_equity))),
                       const SizedBox(width: 8),
-                      Expanded(child: _accountMetric('P/L flotante', _formatMoney(_unrealized))),
+                      Expanded(child: _accountMetric('P/L total', _formatMoney(_equity - _initialBalance))),
                     ]),
                     const SizedBox(height: 8),
                     Row(children: [
@@ -2561,6 +2565,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                     Text('Posición abierta: ${_openUnits.toStringAsFixed(0)} unidades', style: const TextStyle(color: muted, fontSize: 10)),
                     const SizedBox(height: 5),
                     Text(_lastAction, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10)),
+                    if (_history.isNotEmpty) Text('HISTORIAL · ${_history.reversed.take(2).join(' | ')}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: muted, fontSize: 8)),
                     const SizedBox(height: 6),
                     const Text('¿POR QUÉ REALIZAS ESTA OPERACIÓN?', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
                     const SizedBox(height: 4),
@@ -2617,9 +2622,9 @@ class _DemoChartPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (candles.isEmpty || size.width < 20 || size.height < 20) return;
     const pad = 8.0;
-    final minValue = candles.map((c) => c.low).reduce(math.min);
-    final maxValue = candles.map((c) => c.high).reduce(math.max);
-    final range = math.max(maxValue - minValue, 0.00001);
+    final minValue = candles.map((c) => c.low).reduce(math.min).toDouble();
+    final maxValue = candles.map((c) => c.high).reduce(math.max).toDouble();
+    final range = math.max(maxValue - minValue, 0.00001).toDouble();
     final scalePad = range * 0.12;
     final minY = minValue - scalePad;
     final maxY = maxValue + scalePad;
@@ -2637,8 +2642,8 @@ class _DemoChartPainter extends CustomPainter {
       final color = c.close >= c.open ? const Color(0xFF35C99A) : const Color(0xFFE46F78);
       final paint = Paint()..color = color..strokeWidth = 1.1;
       canvas.drawLine(Offset(x, yFor(c.high)), Offset(x, yFor(c.low)), paint);
-      final top = math.min(yFor(c.open), yFor(c.close));
-      final bottom = math.max(yFor(c.open), yFor(c.close));
+      final top = math.min(yFor(c.open), yFor(c.close)).toDouble();
+      final bottom = math.max(yFor(c.open), yFor(c.close)).toDouble();
       canvas.drawRect(Rect.fromLTRB(x - step * 0.3, top, x + step * 0.3, math.max(bottom, top + 1.2)), paint);
     }
   }
