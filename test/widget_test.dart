@@ -30,6 +30,26 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
   await tester.pumpAndSettle();
   final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
   await _tapLessonDetail(tester, row);
+  testWidgets('synthetic market chart advances to a new candle', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vela 1'), findsOneWidget);
+    await tester.tap(find.text('Avanzar vela'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vela 2'), findsOneWidget);
+
+    await tester.tap(find.text('Reproducir'));
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pumpAndSettle();
+    expect(find.text('Pausar'), findsOneWidget);
+    await tester.tap(find.text('Pausar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reproducir'), findsOneWidget);
+  });
+
 }
 
 void main() {
