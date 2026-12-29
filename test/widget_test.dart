@@ -195,8 +195,8 @@ void main() {
 
     expect(find.text('Evaluación de conocimientos'), findsOneWidget);
     expect(find.text('Pregunta 1 de 70'), findsOneWidget);
-    expect(find.textContaining('¿Qué describe mejor una blockchain?'), findsOneWidget);
-    await tester.tap(find.text('Una base de datos distribuida con registros enlazados'));
+    expect(find.textContaining('¿Qué diferencia mejor liquidez y solvencia?'), findsOneWidget);
+    await tester.tap(find.text('Liquidez atiende pagos próximos; solvencia considera obligaciones y recursos en conjunto'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Respuesta correcta.'), findsOneWidget);
   });
