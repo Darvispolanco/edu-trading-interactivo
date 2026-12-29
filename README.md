@@ -1,4 +1,4 @@
-# EduTrading Interactivo
+# EduTrading
 
 Aplicación Flutter de educación financiera y alfabetización sobre criptomonedas, blockchain, volatilidad, lectura descriptiva de datos, seguridad digital y prevención de estafas.
 
@@ -131,4 +131,4 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 ## Identidad visual e icono Android
-El icono de EduTrading Interactivo combina un birrete, un libro abierto y barras de datos sintéticos en azul marino, azul y dorado. GitHub Actions lo instala en los recursos Android después de generar el proyecto nativo, de modo que aparece como icono de la aplicación en el APK y en la pantalla previa a la instalación. Para una compilación local, ejecuta primero `flutter create --platforms=android .` y después `python3 tool/install_android_icon.py`.
+El icono de EduTrading combina un birrete, un libro abierto y barras de datos sintéticos en azul marino, azul y dorado. GitHub Actions lo instala en los recursos Android después de generar el proyecto nativo, de modo que aparece como icono de la aplicación en el APK y en la pantalla previa a la instalación. Para una compilación local, ejecuta primero `flutter create --platforms=android .` y después `python3 tool/install_android_icon.py`.
