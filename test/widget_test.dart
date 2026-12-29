@@ -90,7 +90,10 @@ void main() {
     await tester.tap(scenariosTab);
     await tester.pumpAndSettle();
     expect(find.textContaining('Lee el rango de una vela'), findsOneWidget);
-    await tester.tap(find.text('Zonas y razonamiento'));
+    final zonesTab = find.text('Zonas y razonamiento');
+    await tester.ensureVisible(zonesTab);
+    await tester.pumpAndSettle();
+    await tester.tap(zonesTab);
     await tester.pumpAndSettle();
     expect(find.text('No existen puntos universales de compra o venta'), findsOneWidget);
     await tester.pageBack();
@@ -105,13 +108,15 @@ void main() {
     await tester.tap(find.text('Pausar'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextField).last, 'Observo soporte y mínimos previos; existe riesgo si rompe el mínimo y mi hipótesis podría invalidarse.');
+    await tester.enterText(find.byType(TextField).last, 'Observo soporte y mínimos previos; las últimas velas son alcistas; existe riesgo si rompe el mínimo y mi hipótesis podría invalidarse.');
     await tester.tap(find.text('COMPRAR'));
     await tester.pumpAndSettle();
     expect(find.text('Posición abierta: 1000 unidades'), findsOneWidget);
     expect(find.text('Evaluación de la compra'), findsOneWidget);
     await tester.ensureVisible(find.text('LECTURA DEL CONTEXTO'));
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
+    expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
+    expect(find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty || find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty, isTrue);
     expect(find.textContaining('Incluiste una posible contradicción o riesgo'), findsOneWidget);
     expect(find.text('RÚBRICA DE RAZONAMIENTO'), findsOneWidget);
     expect(find.text('Evidencia observable · 2/2'), findsOneWidget);
