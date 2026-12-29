@@ -117,6 +117,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
     expect(find.textContaining('no una instrucción de compra'), findsOneWidget);
+    await tester.ensureVisible(find.text('DEMO'));
+    await tester.pumpAndSettle();
     expect(find.text('DEMO'), findsOneWidget);
     expect(find.text('Reproducir'), findsOneWidget);
     expect(find.text('Avanzar vela'), findsOneWidget);
@@ -170,7 +172,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Reiniciar progreso'));
+    final resetButton = find.ancestor(
+      of: find.text('Reiniciar progreso'),
+      matching: find.byType(TextButton),
+    );
+    await tester.ensureVisible(resetButton);
+    await tester.tap(resetButton);
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('0 / 126 lecciones'), findsOneWidget);
