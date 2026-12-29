@@ -93,3 +93,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Laboratorio: 47 temas y 45 escenarios guiados.** Se añadieron estandarización de variables, error de medición y calibración, validación cruzada, sobreajuste y generalización, y métricas de error descriptivo. Los ejercicios trabajan con interpretación estadística, sin ejecución de operaciones.
+
+
+**Laboratorio: 52 temas y 50 escenarios guiados.** Se añadieron sesgo de selección, paradoja de Simpson, correlación parcial, potencia estadística y tamaño del efecto. Los ejercicios se centran en interpretación de muestras e inferencia, sin señales ni operaciones reales.
