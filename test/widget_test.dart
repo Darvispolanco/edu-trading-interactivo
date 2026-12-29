@@ -841,4 +841,26 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('lab adds five unique aggregation and data provenance topics with guided scenarios', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Agregación y composición de grupos',
+      'Denominadores y tasas comparables',
+      'Estimadores robustos y sensibilidad a valores extremos',
+      'Versiones históricas y datos revisados',
+      'Ventanas de eventos y atribución',
+      'Analiza una agregación engañosa',
+      'Comprueba el denominador',
+      'Evalúa un estimador robusto',
+      'Compara versiones de un conjunto de datos',
+      'Delimita una ventana de evento',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
