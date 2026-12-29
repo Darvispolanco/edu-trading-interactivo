@@ -2676,12 +2676,12 @@ class _SimulatorGuideDialog extends StatelessWidget {
                   ),
                 ]),
               ),
-              const TabBar(
+              TabBar(
                 isScrollable: true,
                 tabs: [
-                  Tab(text: 'Cómo funciona'),
-                  Tab(text: 'Temas del laboratorio'),
-                  Tab(text: 'Escenarios prácticos'),
+                  const Tab(text: 'Cómo funciona'),
+                  Tab(text: 'Temas del laboratorio · ${topics.length}'),
+                  Tab(text: 'Escenarios prácticos · ${scenarios.length}'),
                 ],
               ),
               Expanded(
