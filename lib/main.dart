@@ -2402,8 +2402,8 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     final sample = _candles.length > 20
         ? _candles.sublist(_candles.length - 20)
         : _candles;
-    final highest = sample.map((c) => c.high).reduce(math.max);
-    final lowest = sample.map((c) => c.low).reduce(math.min);
+    final highest = sample.map((c) => c.high).reduce((a, b) => a > b ? a : b);
+    final lowest = sample.map((c) => c.low).reduce((a, b) => a < b ? a : b);
     final span = math.max(highest - lowest, 0.0000001);
     final relativePosition = ((_price - lowest) / span).clamp(0.0, 1.0);
     final String zone;
