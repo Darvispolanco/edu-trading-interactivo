@@ -2390,10 +2390,29 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     final up = ['alcista', 'sube', 'subiendo', 'al alza', 'aumenta'].any(reason.contains);
     final down = ['bajista', 'baja', 'bajando', 'a la baja', 'disminuye'].any(reason.contains);
     final mentionsData = ['apertura', 'máximo', 'minimo', 'mínimo', 'cierre', 'mecha', 'cuerpo', 'rango', 'vela'].any(reason.contains);
+    final claimsCloseAbove = reason.contains('cierre') && reason.contains('apertura') &&
+        RegExp(r'(por encima|mayor|superior)').hasMatch(reason);
+    final claimsCloseBelow = reason.contains('cierre') && reason.contains('apertura') &&
+        RegExp(r'(por debajo|menor|inferior)').hasMatch(reason);
+    final claimsCloseEqual = reason.contains('cierre') && reason.contains('apertura') &&
+        RegExp(r'(iguales|coinciden|mismo valor)').hasMatch(reason);
+    final actualCloseAbove = _latest.close > _latest.open;
+    final actualCloseBelow = _latest.close < _latest.open;
+    final actualCloseEqual = _latest.close == _latest.open;
     final matches = (delta > 0 && up) || (delta < 0 && down);
     final contradicts = (delta > 0 && down) || (delta < 0 && up);
     setState(() {
-      if ((up || down) && matches) {
+      if (claimsCloseAbove || claimsCloseBelow || claimsCloseEqual) {
+        final correct = (claimsCloseAbove && actualCloseAbove) ||
+            (claimsCloseBelow && actualCloseBelow) ||
+            (claimsCloseEqual && actualCloseEqual);
+        _feedbackTitle = correct
+            ? 'DESCRIPCIÓN CORRECTA PARA LA VELA'
+            : 'DESCRIPCIÓN INCORRECTA PARA LA VELA';
+        _feedback = correct
+            ? 'Tu afirmación coincide con los datos OHLC de la última vela: apertura ${_latest.open.toStringAsFixed(5)} y cierre ${_latest.close.toStringAsFixed(5)}.'
+            : 'La afirmación no coincide con esta vela. Su apertura es ${_latest.open.toStringAsFixed(5)} y su cierre es ${_latest.close.toStringAsFixed(5)}. Compara ambos valores y corrige la descripción.';
+      } else if ((up || down) && matches) {
         _feedbackTitle = 'DESCRIPCIÓN CORRECTA PARA EL TRAMO';
         _feedback = 'Coincide con el cambio neto de las últimas cinco velas. Apertura inicial: ${first.toStringAsFixed(5)}; cierre final: ${last.toStringAsFixed(5)}. Describe el tramo observado, no predice el siguiente.';
       } else if (contradicts) {
