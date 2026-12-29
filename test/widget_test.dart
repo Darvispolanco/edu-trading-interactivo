@@ -778,4 +778,25 @@ void main() {
     }
   });
 
+
+  testWidgets('lab includes five distinct sampling and inference topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Sesgo de selección',
+      'Paradoja de Simpson',
+      'Correlación parcial',
+      'Potencia estadística',
+      'Tamaño del efecto',
+      'Detecta sesgo de selección',
+      'Reconoce la paradoja de Simpson',
+      'Interpreta correlación parcial',
+      'Evalúa la potencia',
+      'Distingue magnitud y significación',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
 }
