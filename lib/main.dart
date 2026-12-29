@@ -2486,8 +2486,8 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                 decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(12)),
                 clipBehavior: Clip.antiAlias,
                 child: Stack(children: [
-                  Positioned.fill(child: CustomPaint(painter: _DemoChartPainter(List<_Candle>.unmodifiable(_candles)), child: const SizedBox.expand())),
-                  Positioned(left: 9, top: 9, right: 9, child: Container(
+                  Positioned.fill(child: CustomPaint(painter: _DemoChartPainter(List<_Candle>.unmodifiable(_candles), tutorialStep: _tutorialStep), child: const SizedBox.expand())),
+                  Positioned(left: 9, top: 9, width: 185, child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(color: navy.withValues(alpha: 0.95), border: Border.all(color: teal.withValues(alpha: 0.6)), borderRadius: BorderRadius.circular(9)),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -2495,7 +2495,10 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                       const SizedBox(height: 3),
                       Text(lesson[1], style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.25)),
                       Align(alignment: Alignment.centerRight, child: TextButton(
-                        onPressed: () => setState(() => _tutorialStep = (_tutorialStep + 1) % _lessons.length),
+                        onPressed: () {
+                          _timer?.cancel();
+                          setState(() { _playing = false; _tutorialStep = (_tutorialStep + 1) % _lessons.length; });
+                        },
                         child: const Text('SIGUIENTE EXPLICACIÓN', style: TextStyle(fontSize: 9)),
                       )),
                     ]),
@@ -2834,8 +2837,9 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
 }
 
 class _DemoChartPainter extends CustomPainter {
-  const _DemoChartPainter(this.candles);
+  const _DemoChartPainter(this.candles, {this.tutorialStep = 0});
   final List<_Candle> candles;
+  final int tutorialStep;
   @override
   void paint(Canvas canvas, Size size) {
     if (candles.isEmpty || size.width < 20 || size.height < 20) return;
@@ -2873,11 +2877,36 @@ class _DemoChartPainter extends CustomPainter {
     for (double x = chart.left; x < chart.right; x += 7) {
       canvas.drawLine(Offset(x, closeY), Offset(math.min(x + 3.5, chart.right), closeY), dash);
     }
+    // Highlight the exact chart region described by the current lesson.
+    final last = candles.last;
+    final x = chart.left + step * (candles.length - 0.5);
+    final double a = yFor(last.open), b = yFor(last.close);
+    Rect target;
+    if (tutorialStep == 1) {
+      target = Rect.fromLTRB(x - 7, yFor(last.high) - 4, x + 7, yFor(last.low) + 4);
+    } else if (tutorialStep == 2) {
+      target = Rect.fromLTRB(x - 7, math.min(a, b) - 4, x + 7, math.max(a, b) + 4);
+    } else if (tutorialStep == 3) {
+      target = chart;
+    } else if (tutorialStep == 4) {
+      target = Rect.fromLTRB(chart.right - step * 5, chart.top, chart.right, chart.bottom);
+    } else {
+      target = Rect.fromLTRB(x - 7, math.min(a, b) - 4, x + 7, math.max(a, b) + 4);
+    }
+    target = target.intersect(chart);
+    if (!target.isEmpty) {
+      final mask = Path()..fillType = PathFillType.evenOdd
+        ..addRect(chart)..addRRect(RRect.fromRectAndRadius(target, const Radius.circular(3)));
+      canvas.drawPath(mask, Paint()..color = const Color(0x55000000));
+      canvas.drawRRect(RRect.fromRectAndRadius(target, const Radius.circular(3)),
+        Paint()..color = const Color(0xFFFFD166)..style = PaintingStyle.stroke..strokeWidth = 2);
+      canvas.drawCircle(Offset(x, b), 3, Paint()..color = const Color(0xFFFFD166));
+    }
     final label = TextPainter(text: const TextSpan(text: 'HISTÓRICO · CIERRE MARCADO', style: style), textDirection: TextDirection.ltr)..layout(maxWidth: chart.width);
     label.paint(canvas, Offset(chart.left, chart.bottom + 5));
   }
   @override
-  bool shouldRepaint(covariant _DemoChartPainter oldDelegate) => oldDelegate.candles != candles;
+  bool shouldRepaint(covariant _DemoChartPainter oldDelegate) => oldDelegate.candles != candles || oldDelegate.tutorialStep != tutorialStep;
 }
 
 class _Notice extends StatelessWidget {
