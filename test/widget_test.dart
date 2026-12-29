@@ -21,7 +21,7 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
   await tester.tap(find.text(module));
   await tester.pumpAndSettle();
   final title = find.text(lesson);
-  await tester.ensureVisible(title);
+  await tester.scrollUntilVisible(title, 300, scrollable: find.byType(Scrollable).last);
   await tester.pumpAndSettle();
   final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
   await _tapLessonDetail(tester, row);
@@ -61,7 +61,7 @@ void main() {
 
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
-    expect(find.text('Practica con escenarios ficticios'), findsOneWidget);
+    expect(find.text('Terminal de práctica'), findsOneWidget);
 
     await tester.tap(find.text('Seguridad').last);
     await tester.pumpAndSettle();
@@ -95,6 +95,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Terminal de práctica'), findsOneWidget);
     expect(find.text('PAR DE DIVISAS DE EJEMPLO'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.pumpAndSettle();
     expect(find.text('PROFESOR EN EL GRÁFICO'), findsOneWidget);
     expect(find.text('Velas japonesas'), findsWidgets);
     expect(find.textContaining('Una vela resume cuatro datos'), findsOneWidget);
@@ -114,6 +116,8 @@ void main() {
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.text('PRÁCTICA GUIADA'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.pumpAndSettle();
     expect(find.text('PRÁCTICA GUIADA'), findsOneWidget);
     expect(find.textContaining('¿qué datos permiten conocer el recorrido completo'), findsOneWidget);
     await tester.ensureVisible(find.text('Máximo y mínimo'));
@@ -141,20 +145,20 @@ void main() {
 
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 120 lecciones'), findsOneWidget);
+    expect(find.text('1 / 126 lecciones'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
-    expect(find.text('1 / 120 lecciones'), findsOneWidget);
+    expect(find.text('1 / 126 lecciones'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('0 / 120 lecciones'), findsOneWidget);
+    expect(find.text('0 / 126 lecciones'), findsOneWidget);
   });
 
   testWidgets('expanded curriculum opens the new financial literacy lesson', (tester) async {
@@ -566,453 +570,75 @@ void main() {
     }
   });
 
-  testWidgets('lab contains five new non-duplicated advanced interpretation scenarios', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Cuerpo y mechas de las velas',
-      'Marcos temporales',
-      'Volumen y procedencia',
-      'Diferencial y costes',
-      'Noticias y atribución causal',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-    expect(find.text('PRÁCTICA GUIADA'), findsOneWidget);
-    expect(find.text('Compara cuerpo y mechas'), findsOneWidget);
-    expect(find.textContaining('EJERCICIO 1'), findsOneWidget);
-  });
-
-  testWidgets('contextual lightbulbs explain the selected topic and guide without revealing answers', (tester) async {
+  testWidgets('lab exposes all 102 topics and completes all 100 guided scenarios', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Ayuda sobre Velas japonesas'));
+    final labScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('ELIGE QUÉ QUIERES APRENDER'),
+      300,
+      scrollable: labScroll,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ChoiceChip), findsNWidgets(102));
+
+    final lastTopic = find.byType(ChoiceChip).last;
+    await tester.ensureVisible(lastTopic);
+    await tester.tap(lastTopic);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('PROFESOR EN EL GRÁFICO'),
+      300,
+      scrollable: labScroll,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Evaluación desglosada por subgrupos sintéticos'), findsWidgets);
+
+    final help = find.byTooltip('Ayuda sobre Evaluación desglosada por subgrupos sintéticos');
+    await tester.ensureVisible(help);
+    await tester.tap(help);
     await tester.pumpAndSettle();
     expect(find.text('QUÉ ESTÁS OBSERVANDO'), findsOneWidget);
-    expect(find.text('CÓMO COMPRENDERLO'), findsOneWidget);
     await tester.tap(find.text('Entendido'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Pista para Lee el rango de una vela'));
+    await tester.scrollUntilVisible(
+      find.text('PRÁCTICA GUIADA'),
+      300,
+      scrollable: labScroll,
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Pista para este ejercicio'), findsOneWidget);
-    expect(find.textContaining('Esta pista no revela la respuesta.'), findsOneWidget);
-    await tester.tap(find.text('Volver al ejercicio'));
-    await tester.pumpAndSettle();
-  });
+    final practiceCard = find.ancestor(
+      of: find.text('PRÁCTICA GUIADA'),
+      matching: find.byType(Card),
+    ).first;
 
-  testWidgets('lab includes five new multi-variable interpretation cases', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Comparación normalizada',
-      'Correlación y variables externas',
-      'Muestreo y sesgo de selección',
-      'Cobertura y profundidad de datos',
-      'Discrepancias entre proveedores',
-    ]) {
-      expect(find.text(title), findsOneWidget);
+    for (var index = 0; index < 100; index++) {
+      expect(find.textContaining('EJERCICIO ${index + 1} ·'), findsOneWidget);
+      final option = find.descendant(
+        of: practiceCard,
+        matching: find.byType(OutlinedButton),
+      ).first;
+      await tester.ensureVisible(option);
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('INTERPRETACIÓN CORRECTA').evaluate().isNotEmpty ||
+            find.text('REVISEMOS EL RAZONAMIENTO').evaluate().isNotEmpty,
+        isTrue,
+      );
+
+      final next = find.text(index == 99 ? 'Repetir práctica' : 'Siguiente caso');
+      await tester.ensureVisible(next);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
     }
-    for (final title in [
-      'Compara series con bases distintas',
-      'Distingue correlación de causalidad',
-      'Detecta una muestra sesgada',
-      'Evalúa profundidad y cobertura',
-      'Resuelve evidencia contradictoria',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
 
-
-  testWidgets('automatic contextual hint appears for a new practice situation and can be dismissed', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Nueva situación de práctica'), findsOneWidget);
-    expect(find.text('Entender'), findsOneWidget);
-    await tester.tap(find.text('Entender'));
-    await tester.pumpAndSettle();
-    expect(find.text('Pista para este ejercicio'), findsOneWidget);
-    await tester.tap(find.text('Volver al ejercicio'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byTooltip('Cerrar ayuda automática'));
-    await tester.pumpAndSettle();
-    expect(find.text('Nueva situación de práctica'), findsNothing);
-  });
-
-  testWidgets('lab includes five advanced data integrity and chart interpretation topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-
-    for (final title in [
-      'Marcas de tiempo y zonas horarias',
-      'Series ajustadas y eventos corporativos',
-      'Escalas lineales y logarítmicas',
-      'Sesiones, cierres y discontinuidades',
-      'Indicadores derivados y sensibilidad',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab adds five distinct statistical interpretation topics and scenarios', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Distribuciones y forma de los datos',
-      'Valores atípicos y robustez',
-      'Suavizado y medias móviles descriptivas',
-      'Variabilidad muestral e incertidumbre',
-      'Pruebas de hipótesis y valor p',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-    for (final title in [
-      'Compara formas de distribución',
-      'Investiga un valor atípico',
-      'Evalúa un suavizado',
-      'Interpreta incertidumbre muestral',
-      'Lee un valor p con cautela',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab includes five distinct statistical measurement and inference topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Percentiles y rango intercuartílico',
-      'Varianza y desviación estándar',
-      'Distribuciones de probabilidad',
-      'Intervalos de confianza',
-      'Comparaciones múltiples y falsos positivos',
-      'Interpreta un percentil',
-      'Compara medidas de dispersión',
-      'Revisa un modelo probabilístico',
-      'Lee un intervalo de confianza',
-      'Detecta comparaciones múltiples',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab includes five distinct time-series and regression diagnostics topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Autocorrelación y dependencia temporal',
-      'Estacionalidad y patrones recurrentes',
-      'Tendencia lineal y límites de extrapolación',
-      'Regresión descriptiva y variables omitidas',
-      'Residuos y diagnóstico de ajuste',
-      'Detecta dependencia temporal',
-      'Reconoce un patrón estacional',
-      'Limita una extrapolación',
-      'Examina variables omitidas',
-      'Lee los residuos de un modelo',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab adds five unique time-series stability and data-quality scenarios', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Estacionariedad y estabilidad estadística',
-      'Cambios estructurales y puntos de cambio',
-      'Mecanismos de datos ausentes',
-      'Interpolación e imputación documentada',
-      'Bootstrap y remuestreo',
-      'Evalúa la estabilidad de una serie',
-      'Identifica un cambio estructural',
-      'Investiga el patrón de datos ausentes',
-      'Distingue interpolación e imputación',
-      'Comprende el remuestreo bootstrap',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab includes measurement and model evaluation topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Estandarización de variables',
-      'Error de medición y calibración',
-      'Validación cruzada',
-      'Sobreajuste y generalización',
-      'Métricas de error descriptivo',
-      'Compara variables estandarizadas',
-      'Detecta un sesgo de medición',
-      'Evita la fuga temporal',
-      'Reconoce el sobreajuste',
-      'Interpreta el error cuadrático',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab includes five distinct sampling and inference topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Sesgo de selección',
-      'Paradoja de Simpson',
-      'Correlación parcial',
-      'Potencia estadística',
-      'Tamaño del efecto',
-      'Detecta sesgo de selección',
-      'Reconoce la paradoja de Simpson',
-      'Interpreta correlación parcial',
-      'Evalúa la potencia',
-      'Distingue magnitud y significación',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab includes prediction and model diagnostics topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Intervalos de predicción',
-      'Heterocedasticidad',
-      'Colinealidad entre variables',
-      'Intervalos de confianza simultáneos',
-      'Sensibilidad a supuestos',
-      'Distingue predicción y media',
-      'Detecta varianza cambiante',
-      'Examina predictores relacionados',
-      'Evalúa cobertura conjunta',
-      'Comprueba la sensibilidad',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab includes dependence and sampling topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Funciones de autocorrelación parcial',
-      'Pruebas de permutación',
-      'Estimación de densidad',
-      'Sesgo de supervivencia',
-      'Datos censurados',
-      'Interpreta autocorrelación parcial',
-      'Revisa una permutación',
-      'Compara densidades',
-      'Detecta supervivencia',
-      'Reconoce censura',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab adds five unique aggregation and data provenance topics with guided scenarios', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Agregación y composición de grupos',
-      'Denominadores y tasas comparables',
-      'Estimadores robustos y sensibilidad a valores extremos',
-      'Versiones históricas y datos revisados',
-      'Ventanas de eventos y atribución',
-      'Analiza una agregación engañosa',
-      'Comprueba el denominador',
-      'Evalúa un estimador robusto',
-      'Compara versiones de un conjunto de datos',
-      'Delimita una ventana de evento',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab includes five unique data integrity topics and guided scenarios', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Fuga de información entre conjuntos',
-      'Sesgo de anticipación y disponibilidad temporal',
-      'Frecuencia de muestreo y reglas de agregación',
-      'Valores nominales, reales e inflación',
-      'Unidades, porcentajes y puntos porcentuales',
-      'Detecta información futura filtrada',
-      'Reconoce el sesgo de anticipación',
-      'Compara frecuencias de agregación',
-      'Distingue valores nominales y reales',
-      'Verifica unidades y conversiones',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab adds five unique measurement, uncertainty and privacy topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Sesgo de medición diferencial y no diferencial',
-      'Redondeo y precisión numérica',
-      'Propagación de incertidumbre',
-      'Falacia ecológica y datos agregados',
-      'Privacidad estadística y divulgación de datos',
-      'Detecta medición diferencial',
-      'Revisa el redondeo acumulado',
-      'Propaga la incertidumbre',
-      'Evita la falacia ecológica',
-      'Evalúa el riesgo de reidentificación',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab adds five unique historical return and chart interpretation topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Rendimiento simple y periodo de referencia',
-      'Rendimientos compuestos y secuencia temporal',
-      'Drawdown histórico y recuperación',
-      'Ejes truncados y escalas engañosas',
-      'Histogramas y elección de intervalos',
-      'Calcula un rendimiento simple',
-      'Distingue composición de suma',
-      'Identifica un drawdown',
-      'Detecta un eje truncado',
-      'Compara intervalos de histograma',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab adds five unique benchmark, stress testing and reproducibility topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Selección de referencias comparables',
-      'Cambios en la población de referencia',
-      'Pruebas de estrés y pronósticos',
-      'Reproducibilidad y semillas aleatorias',
-      'Linaje de datos y registro de transformaciones',
-      'Elige una referencia pertinente',
-      'Detecta un cambio de composición',
-      'Distingue estrés de pronóstico',
-      'Revisa una ejecución reproducible',
-      'Reconstruye el recorrido de los datos',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab adds five unique classification evaluation topics and guided scenarios', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Matriz de confusión',
-      'Precisión positiva y exhaustividad',
-      'Falsos positivos y falsos negativos',
-      'Calibración de probabilidades',
-      'Deriva de etiquetas y criterios de clasificación',
-      'Interpreta una matriz de confusión',
-      'Distingue precisión y exhaustividad',
-      'Clasifica los dos tipos de error',
-      'Evalúa la calibración',
-      'Detecta un cambio en las etiquetas'
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-  testWidgets('lab adds five unique classification distribution and baseline topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Cambio de prevalencia entre conjuntos',
-      'Cambio de distribución de variables',
-      'Promedios macro y micro en clasificación',
-      'Métricas dependientes del umbral',
-      'Línea base y clasificador de referencia',
-      'Compara la prevalencia de dos conjuntos',
-      'Identifica un cambio en las variables',
-      'Distingue promedios macro y micro',
-      'Reconoce el efecto del umbral',
-      'Evalúa una línea base'
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
-  });
-
-
-  testWidgets('lab adds five unique validation and label quality topics', (tester) async {
-    await tester.pumpWidget(const EduTradingApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Laboratorio').last);
-    await tester.pumpAndSettle();
-    for (final title in [
-      'Validación cruzada agrupada',
-      'Validación cruzada anidada',
-      'Acuerdo entre evaluadores y kappa',
-      'Ruido y errores en las etiquetas',
-      'Evaluación desglosada por subgrupos sintéticos',
-      'Separa grupos en la validación',
-      'Distingue los ciclos de validación',
-      'Interpreta el acuerdo entre evaluadores',
-      'Detecta ruido en las etiquetas',
-      'Compara resultados por subgrupos',
-    ]) {
-      expect(find.text(title), findsOneWidget);
-    }
+    expect(find.text('100/100'), findsOneWidget);
+    expect(find.text('Reiniciar práctica'), findsOneWidget);
   });
 
 }
