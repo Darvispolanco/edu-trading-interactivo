@@ -2814,6 +2814,53 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
 
 }
 
+class _DemoChartPainter extends CustomPainter {
+  const _DemoChartPainter(this.candles);
+  final List<_Candle> candles;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (candles.isEmpty || size.width < 20 || size.height < 20) return;
+    const left = 39.0, right = 9.0, top = 9.0, bottom = 22.0;
+    final minValue = candles.map((c) => c.low).reduce(math.min).toDouble();
+    final maxValue = candles.map((c) => c.high).reduce(math.max).toDouble();
+    final range = math.max(maxValue - minValue, 0.00001).toDouble();
+    final minY = minValue - range * 0.12, maxY = maxValue + range * 0.12;
+    final chart = Rect.fromLTRB(left, top, size.width - right, size.height - bottom);
+    final grid = Paint()..color = const Color(0xFF304055)..strokeWidth = 0.7;
+    const style = TextStyle(color: Color(0xFF9AA8BA), fontSize: 8);
+    for (var i = 0; i <= 4; i++) {
+      final y = chart.top + chart.height * i / 4;
+      canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), grid);
+      final value = maxY - (maxY - minY) * i / 4;
+      final label = TextPainter(text: TextSpan(text: value.toStringAsFixed(5), style: style), textDirection: TextDirection.ltr)..layout(maxWidth: left - 3);
+      label.paint(canvas, Offset(1, y - label.height / 2));
+    }
+    double yFor(double value) => chart.bottom - ((value - minY) / (maxY - minY)) * chart.height;
+    final step = chart.width / candles.length;
+    final closePaint = Paint()..color = const Color(0xFFFFD166);
+    for (var i = 0; i < candles.length; i++) {
+      final c = candles[i];
+      final x = chart.left + step * (i + 0.5);
+      final color = c.close >= c.open ? const Color(0xFF35C99A) : const Color(0xFFE46F78);
+      final paint = Paint()..color = color..strokeWidth = 1.1;
+      canvas.drawLine(Offset(x, yFor(c.high)), Offset(x, yFor(c.low)), paint);
+      final bodyTop = math.min(yFor(c.open), yFor(c.close)).toDouble();
+      final bodyBottom = math.max(yFor(c.open), yFor(c.close)).toDouble();
+      canvas.drawRect(Rect.fromLTRB(x - step * 0.3, bodyTop, x + step * 0.3, math.max(bodyBottom, bodyTop + 1.2).toDouble()), paint);
+      canvas.drawCircle(Offset(x, yFor(c.close)), 1.8, closePaint);
+    }
+    final closeY = yFor(candles.last.close);
+    final dash = Paint()..color = const Color(0xFFFFD166)..strokeWidth = 1;
+    for (double x = chart.left; x < chart.right; x += 7) {
+      canvas.drawLine(Offset(x, closeY), Offset(math.min(x + 3.5, chart.right), closeY), dash);
+    }
+    final label = TextPainter(text: const TextSpan(text: 'HISTÓRICO · CIERRE MARCADO', style: style), textDirection: TextDirection.ltr)..layout(maxWidth: chart.width);
+    label.paint(canvas, Offset(chart.left, chart.bottom + 5));
+  }
+  @override
+  bool shouldRepaint(covariant _DemoChartPainter oldDelegate) => oldDelegate.candles != candles;
+}
+
 class _Notice extends StatelessWidget {
   const _Notice({required this.text});
   final String text;
