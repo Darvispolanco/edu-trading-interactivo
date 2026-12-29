@@ -146,7 +146,9 @@ void main() {
     expect(find.text('Evidencia observable · 0/2'), findsOneWidget);
     expect(find.text('Contradicción e invalidación · 0/2'), findsOneWidget);
     expect(find.text('Riesgo e incertidumbre · 0/2'), findsOneWidget);
-    await tester.pageBack();
+    expect(find.textContaining('Incluiste una posible contradicción'), findsNothing);
+    expect(find.textContaining('Tu motivo no identifica una observación concreta'), findsOneWidget);
+    await tester.tap(find.byTooltip('Salir del simulador'));
     await tester.pumpAndSettle();
   });
 
