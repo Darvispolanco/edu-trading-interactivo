@@ -929,4 +929,26 @@ void main() {
     }
   });
 
+
+  testWidgets('lab adds five unique benchmark, stress testing and reproducibility topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Selección de referencias comparables',
+      'Cambios en la población de referencia',
+      'Pruebas de estrés y pronósticos',
+      'Reproducibilidad y semillas aleatorias',
+      'Linaje de datos y registro de transformaciones',
+      'Elige una referencia pertinente',
+      'Detecta un cambio de composición',
+      'Distingue estrés de pronóstico',
+      'Revisa una ejecución reproducible',
+      'Reconstruye el recorrido de los datos',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
