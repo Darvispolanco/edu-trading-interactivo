@@ -111,3 +111,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Ampliación de medición y calidad estadística:** se incorporaron cinco temas y cinco escenarios inéditos sobre sesgo de medición diferencial, redondeo y precisión numérica, propagación de incertidumbre, falacia ecológica y privacidad estadística. Se añadió ayuda contextual para cada tema y una prueba de widgets que verifica la presencia del contenido. Total del laboratorio: **77 temas y 76 escenarios guiados**. Se corrigieron separadores Dart defectuosos detectados por CI; todos los ejercicios siguen siendo simulaciones educativas con datos ficticios, sin operaciones reales ni señales de compra o venta.
+
+
+**Ampliación del laboratorio sobre series históricas y lectura de gráficos:** se agregaron cinco temas y cinco escenarios originales: rendimiento simple y periodo de referencia, rendimientos compuestos, drawdown histórico, ejes truncados y elección de intervalos en histogramas. Cada tema incorpora explicación y ayuda contextual; los escenarios usan datos ficticios y evalúan interpretación, no decisiones operativas. Total actualizado: **82 temas y 81 escenarios guiados**.
