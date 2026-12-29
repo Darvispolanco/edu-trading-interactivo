@@ -12,7 +12,7 @@
     <path android:fillColor="#17345C" android:strokeColor="#F2C96D" android:strokeWidth="1.4"
         android:pathData="M29,34 L29,44 C42,54 66,54 79,44 L79,34 L54,43 Z" />
     <path android:fillColor="#F2C96D" android:pathData="M92,28 L96,48 L92,50 L88,48 Z" />
-    <circle android:fillColor="#F2C96D" android:centerX="92" android:centerY="52" android:radius="3" />
+    <path android:fillColor="#F2C96D" android:pathData="M92,49 C93.66,49 95,50.34 95,52 C95,53.66 93.66,55 92,55 C90.34,55 89,53.66 89,52 C89,50.34 90.34,49 92,49 Z" />
     <path android:fillColor="#176BB5" android:pathData="M23,61 H35 V77 H23 Z" />
     <path android:fillColor="#1686D9" android:pathData="M39,53 H51 V77 H39 Z" />
     <path android:fillColor="#23A2F2" android:pathData="M55,46 H67 V77 H55 Z" />
