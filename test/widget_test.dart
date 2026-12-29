@@ -115,9 +115,12 @@ void main() {
     expect(find.text('Evaluación de la compra'), findsOneWidget);
     final simulatorLists = find.byType(ListView);
     expect(simulatorLists, findsWidgets);
-    await tester.drag(simulatorLists.last, const Offset(0, -900));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('COHERENCIA CON EL GRÁFICO'));
+    await tester.dragUntilVisible(
+      find.text('COHERENCIA CON EL GRÁFICO'),
+      simulatorLists.last,
+      const Offset(0, -180),
+      maxIteration: 20,
+    );
     await tester.pumpAndSettle();
     expect(find.text('LECTURA DEL CONTEXTO'), findsOneWidget);
     expect(find.text('COHERENCIA CON EL GRÁFICO'), findsOneWidget);
