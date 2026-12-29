@@ -2465,6 +2465,168 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     );
   }
 
+  Widget _buildReasoningRubric() {
+    final reason = _reasonController.text.trim().toLowerCase();
+    bool containsAny(List<String> terms) => terms.any(reason.contains);
+
+    final hasObservation = containsAny([
+      'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
+      'soporte', 'resistencia', 'volatilidad', 'volumen', 'precio',
+    ]);
+    final hasInterpretation = containsAny([
+      'porque', 'por qué', 'debido', 'indica', 'sugiere',
+      'muestra que', 'compar', 'contexto', 'dirección', 'direccional',
+    ]);
+    final hasCounterEvidence = containsAny([
+      'contrad', 'invalid', 'si rompe', 'si pierde', 'si supera',
+      'falsa', 'no confirma', 'en contra',
+    ]);
+    final hasRisk = containsAny([
+      'riesgo', 'pérdida', 'perdida', 'volatilidad', 'incertidumbre',
+      'limitación', 'limitacion', 'puede fallar',
+    ]);
+    final hasPrudence = containsAny([
+      'esperar', 'no actuar', 'no hay datos', 'datos suficientes',
+      'confirmación', 'confirmacion', 'si no', 'podría invalidarse',
+      'podria invalidarse',
+    ]);
+
+    final criteria = <Map<String, Object>>[
+      {
+        'title': 'Evidencia observable',
+        'score': hasObservation ? 2 : 0,
+        'detail': hasObservation
+            ? 'Mencionaste elementos que pueden comprobarse en el gráfico.'
+            : 'Describe un dato concreto: máximo, mínimo, cierre, rango o volumen.',
+      },
+      {
+        'title': 'Interpretación razonada',
+        'score': hasInterpretation ? 2 : 0,
+        'detail': hasInterpretation
+            ? 'Relacionaste la observación con una explicación.'
+            : 'Explica qué significa el dato y por qué importa; no basta con decir que sube o baja.',
+      },
+      {
+        'title': 'Contradicción e invalidación',
+        'score': hasCounterEvidence ? 2 : 0,
+        'detail': hasCounterEvidence
+            ? 'Incluiste una condición que podría contradecir tu hipótesis.'
+            : 'Añade qué observación demostraría que tu hipótesis no se sostiene.',
+      },
+      {
+        'title': 'Riesgo e incertidumbre',
+        'score': hasRisk ? 2 : 0,
+        'detail': hasRisk
+            ? 'Reconociste que el escenario tiene límites o puede salir distinto.'
+            : 'Identifica al menos un riesgo, una limitación o una fuente de incertidumbre.',
+      },
+      {
+        'title': 'Conclusión prudente',
+        'score': hasPrudence ? 2 : 0,
+        'detail': hasPrudence
+            ? 'Reconociste que esperar o pedir más evidencia también es válido.'
+            : 'Indica qué confirmación falta o cuándo sería mejor no concluir todavía.',
+      },
+    ];
+    final total = criteria.fold<int>(
+      0,
+      (sum, item) => sum + (item['score'] as int),
+    );
+
+    return Card(
+      color: panel,
+      margin: const EdgeInsets.only(top: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(9),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'RÚBRICA DE RAZONAMIENTO',
+                    style: TextStyle(
+                      color: teal,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 9,
+                    ),
+                  ),
+                ),
+                Text(
+                  '\${total}/10 puntos',
+                  style: const TextStyle(
+                    color: Color(0xFFE4BD72),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: LinearProgressIndicator(
+                value: total / 10,
+                minHeight: 5,
+                backgroundColor: navy,
+                valueColor: const AlwaysStoppedAnimation<Color>(teal),
+              ),
+            ),
+            const SizedBox(height: 7),
+            for (final item in criteria) ...[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    (item['score'] as int) > 0
+                        ? Icons.check_circle_outline
+                        : Icons.radio_button_unchecked,
+                    color: (item['score'] as int) > 0 ? teal : muted,
+                    size: 13,
+                  ),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '\${item['title']} · \${item['score']}/2',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 9,
+                          ),
+                        ),
+                        Text(
+                          item['detail'] as String,
+                          style: const TextStyle(
+                            color: muted,
+                            fontSize: 8,
+                            height: 1.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 5),
+            ],
+            const Text(
+              'La puntuación mide la calidad de tu explicación, no si acertaste el movimiento posterior. Todos los datos son ficticios.',
+              style: TextStyle(
+                color: muted,
+                fontSize: 8,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _buy() {
     final cost = _quantity * _price;
     if (cost > _cash) {
@@ -2681,6 +2843,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                           const SizedBox(height: 3),
                           Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
                           _buildZoneAnalysis(),
+                          _buildReasoningRubric(),
                           const SizedBox(height: 6),
                           const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
                         ],
