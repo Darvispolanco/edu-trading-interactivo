@@ -760,7 +760,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int selected = 0;
-  final Set<String> completed = {};
+  Set<String> completed = {};
   bool loading = true;
 
   @override
@@ -801,7 +801,7 @@ class _MainShellState extends State<MainShell> {
       const ConceptsPage(),
       const SafetyPage(),
       ProgressPage(completed: completed, onReset: () async {
-        if (mounted) setState(() => completed.clear());
+        if (mounted) setState(() => completed = {});
         final prefs = await SharedPreferences.getInstance();
         await prefs.remove('lesson_progress_v1');
       }),
