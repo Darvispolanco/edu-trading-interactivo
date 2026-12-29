@@ -820,4 +820,25 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('lab includes dependence and sampling topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Funciones de autocorrelación parcial',
+      'Pruebas de permutación',
+      'Estimación de densidad',
+      'Sesgo de supervivencia',
+      'Datos censurados',
+      'Interpreta autocorrelación parcial',
+      'Revisa una permutación',
+      'Compara densidades',
+      'Detecta supervivencia',
+      'Reconoce censura',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
 }
