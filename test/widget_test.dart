@@ -885,4 +885,26 @@ void main() {
     }
   });
 
+
+  testWidgets('lab adds five unique measurement, uncertainty and privacy topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Sesgo de medición diferencial y no diferencial',
+      'Redondeo y precisión numérica',
+      'Propagación de incertidumbre',
+      'Falacia ecológica y datos agregados',
+      'Privacidad estadística y divulgación de datos',
+      'Detecta medición diferencial',
+      'Revisa el redondeo acumulado',
+      'Propaga la incertidumbre',
+      'Evita la falacia ecológica',
+      'Evalúa el riesgo de reidentificación',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
