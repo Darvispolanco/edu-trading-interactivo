@@ -35,6 +35,10 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('landscape demo simulator supports continuous candles and paper trades', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
@@ -52,6 +56,11 @@ void main() {
     await tester.tap(find.text('Siguiente vela'));
     await tester.pumpAndSettle();
     expect(find.text('Vela #73'), findsOneWidget);
+    await tester.tap(find.text('Iniciar movimiento'));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('Vela #74'), findsOneWidget);
+    await tester.tap(find.text('Pausar'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('COMPRAR'));
     await tester.pumpAndSettle();
