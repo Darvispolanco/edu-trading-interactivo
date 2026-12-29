@@ -16,12 +16,13 @@ Future<void> _tapLessonDetail(WidgetTester tester, Finder row) async {
 }
 
 Future<void> _openLessonInModule(WidgetTester tester, String module, String lesson) async {
-  await tester.ensureVisible(find.text(module));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(module));
+  final academyScroll = find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first;
+  final moduleTitle = find.descendant(of: find.byType(AcademyPage), matching: find.text(module));
+  await tester.scrollUntilVisible(moduleTitle, 300, scrollable: academyScroll);
+  await tester.tap(moduleTitle);
   await tester.pumpAndSettle();
   final title = find.text(lesson);
-  await tester.scrollUntilVisible(title, 300, scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first);
+  await tester.scrollUntilVisible(title, 300, scrollable: academyScroll);
   await tester.pumpAndSettle();
   final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
   await _tapLessonDetail(tester, row);
@@ -95,7 +96,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Terminal de práctica'), findsOneWidget);
     expect(find.text('PAR DE DIVISAS DE EJEMPLO'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first);
+    final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.text('ELIGE QUÉ QUIERES APRENDER'), 300, scrollable: labScroll);
+    await tester.scrollUntilVisible(find.text('Soporte: zona de observación'), 300, scrollable: labScroll);
+    await tester.tap(find.text('Soporte: zona de observación').first);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: labScroll);
     await tester.pumpAndSettle();
     expect(find.text('PROFESOR EN EL GRÁFICO'), findsOneWidget);
     expect(find.text('Velas japonesas'), findsWidgets);
@@ -116,7 +122,7 @@ void main() {
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text('PRÁCTICA GUIADA'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(find.text('PRÁCTICA GUIADA'), 300, scrollable: find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first);
     await tester.pumpAndSettle();
     expect(find.text('PRÁCTICA GUIADA'), findsOneWidget);
     expect(find.textContaining('¿qué datos permiten conocer el recorrido completo'), findsOneWidget);
@@ -154,7 +160,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 / 126 lecciones'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Reiniciar progreso'));
+    await tester.scrollUntilVisible(find.text('Reiniciar progreso'), 300, scrollable: find.descendant(of: find.byType(ProgressPage), matching: find.byType(Scrollable)).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
@@ -585,9 +591,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ChoiceChip), findsNWidgets(102));
 
-    final lastTopic = find.byType(ChoiceChip).last;
-    await tester.ensureVisible(lastTopic);
-    await tester.tap(lastTopic);
+    await tester.scrollUntilVisible(
+      find.text('Evaluación desglosada por subgrupos sintéticos'),
+      300,
+      scrollable: labScroll,
+    );
+    await tester.tap(find.text('Evaluación desglosada por subgrupos sintéticos').first);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('PROFESOR EN EL GRÁFICO'),

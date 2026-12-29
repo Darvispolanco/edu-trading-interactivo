@@ -1687,7 +1687,7 @@ class _ConceptsPageState extends State<ConceptsPage> {
             Row(children: [
               const Icon(Icons.school_outlined, color: teal),
               const SizedBox(width: 8),
-              const Text('PROFESOR EN EL GRÁFICO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: .8)),
+              const Expanded(child: Text('PROFESOR EN EL GRÁFICO', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: .8))),
               IconButton(
                 tooltip: 'Ayuda sobre ${topic.title}',
                 visualDensity: VisualDensity.compact,
