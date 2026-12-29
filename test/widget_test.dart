@@ -30,29 +30,40 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
   await tester.pumpAndSettle();
   final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
   await _tapLessonDetail(tester, row);
-  testWidgets('synthetic market chart advances to a new candle', (tester) async {
+}
+
+void main() {
+  testWidgets('landscape demo simulator supports continuous candles and paper trades', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Vela 1'), findsOneWidget);
-    await tester.tap(find.text('Avanzar vela'));
+    final launch = find.text('ABRIR SIMULADOR HORIZONTAL');
+    await tester.ensureVisible(launch);
+    await tester.tap(launch);
     await tester.pumpAndSettle();
-    expect(find.text('Vela 2'), findsOneWidget);
 
-    await tester.tap(find.text('Reproducir'));
-    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.text('CUENTA DEMO'), findsOneWidget);
+    expect(find.text('1,000,000.00 USD'), findsOneWidget);
+    expect(find.text('Vela #72'), findsOneWidget);
+    await tester.tap(find.text('Siguiente vela'));
     await tester.pumpAndSettle();
-    expect(find.text('Pausar'), findsOneWidget);
-    await tester.tap(find.text('Pausar'));
+    expect(find.text('Vela #73'), findsOneWidget);
+
+    await tester.tap(find.text('COMPRAR'));
     await tester.pumpAndSettle();
-    expect(find.text('Reproducir'), findsOneWidget);
+    expect(find.text('Posición abierta: 1000 unidades'), findsOneWidget);
+    expect(find.text('Evaluación de la compra'), findsOneWidget);
+
+    await tester.tap(find.text('VENDER'));
+    await tester.pumpAndSettle();
+    expect(find.text('Posición abierta: 0 unidades'), findsOneWidget);
+    expect(find.text('Evaluación de la venta'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
   });
 
-}
-
-void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
