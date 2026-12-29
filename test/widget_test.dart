@@ -757,4 +757,25 @@ void main() {
     }
   });
 
+  testWidgets('lab includes measurement and model evaluation topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Estandarización de variables',
+      'Error de medición y calibración',
+      'Validación cruzada',
+      'Sobreajuste y generalización',
+      'Métricas de error descriptivo',
+      'Compara variables estandarizadas',
+      'Detecta un sesgo de medición',
+      'Evita la fuga temporal',
+      'Reconoce el sobreajuste',
+      'Interpreta el error cuadrático',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
