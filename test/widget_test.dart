@@ -95,7 +95,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Terminal de práctica'), findsOneWidget);
     expect(find.text('PAR DE DIVISAS DE EJEMPLO'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first);
     await tester.pumpAndSettle();
     expect(find.text('PROFESOR EN EL GRÁFICO'), findsOneWidget);
     expect(find.text('Velas japonesas'), findsWidgets);
