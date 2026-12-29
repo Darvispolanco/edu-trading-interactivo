@@ -21,7 +21,7 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
   await tester.tap(find.text(module));
   await tester.pumpAndSettle();
   final title = find.text(lesson);
-  await tester.scrollUntilVisible(title, 300, scrollable: find.byType(Scrollable).last);
+  await tester.scrollUntilVisible(title, 300, scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first);
   await tester.pumpAndSettle();
   final row = find.ancestor(of: title, matching: find.byType(CheckboxListTile));
   await _tapLessonDetail(tester, row);
@@ -66,7 +66,7 @@ void main() {
     await tester.tap(find.text('Seguridad').last);
     await tester.pumpAndSettle();
     expect(find.text('Protege tu información'), findsOneWidget);
-    final safetyScroll = find.byType(Scrollable).last;
+    final safetyScroll = find.descendant(of: find.byType(SafetyPage), matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(
       find.text('CÓMO EVALUAR UNA PLATAFORMA'),
       400,
@@ -172,7 +172,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Presupuesto y ahorro'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first,
     );
     final budgetRow = find.ancestor(
       of: find.text('Presupuesto y ahorro'),
@@ -214,7 +214,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Conflictos de interés'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first,
     );
     final lessonRow = find.ancestor(
       of: find.text('Conflictos de interés'),
@@ -237,7 +237,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Prueba de trabajo y participación'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first,
     );
     final lessonRow = find.ancestor(
       of: find.text('Prueba de trabajo y participación'),
@@ -259,7 +259,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Costo de oportunidad'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first,
     );
     final lessonRow = find.ancestor(
       of: find.text('Costo de oportunidad'),
@@ -281,7 +281,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Oráculos y datos externos'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.descendant(of: find.byType(AcademyPage), matching: find.byType(Scrollable)).first,
     );
     final lessonRow = find.ancestor(
       of: find.text('Oráculos y datos externos'),
@@ -540,7 +540,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Seguridad').last);
     await tester.pumpAndSettle();
-    final scroll = find.byType(Scrollable).last;
+    final scroll = find.descendant(of: find.byType(SafetyPage), matching: find.byType(Scrollable)).first;
     for (final term in ['Hash criptográfico', 'Árbol de Merkle', 'Prueba de reservas', 'Patrimonio neto', 'Riesgo sistémico', 'Diversificación']) {
       await tester.scrollUntilVisible(find.text(term), 350, scrollable: scroll);
       expect(find.text(term), findsOneWidget);
@@ -576,7 +576,7 @@ void main() {
     await tester.tap(find.text('Laboratorio').last);
     await tester.pumpAndSettle();
 
-    final labScroll = find.byType(Scrollable).last;
+    final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(
       find.text('ELIGE QUÉ QUIERES APRENDER'),
       300,
