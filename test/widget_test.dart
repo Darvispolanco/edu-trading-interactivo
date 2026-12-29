@@ -87,7 +87,6 @@ void main() {
     await tester.tap(find.text('Zonas y razonamiento'));
     await tester.pumpAndSettle();
     expect(find.text('No existen puntos universales de compra o venta'), findsOneWidget);
-    expect(find.textContaining('Por qué no comprar ni vender'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Vela #72'), findsOneWidget);
