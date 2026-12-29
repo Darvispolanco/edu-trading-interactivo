@@ -1220,6 +1220,47 @@ class _ConceptsPageState extends State<ConceptsPage> {
       topicIndex: 36,
       explanation: 'Los residuos deberían examinarse para detectar patrones, valores extremos y cambios de dispersión. Una estructura visible puede indicar que los supuestos o la forma del modelo no representan adecuadamente los datos.',
     ),
+
+    _PracticeScenario(
+      title: 'Evalúa la estabilidad de una serie',
+      prompt: 'Una serie muestra que su promedio y su dispersión cambian notablemente entre la primera y la segunda mitad. ¿Qué cuestión estadística debe revisarse?',
+      options: ['Si la serie cumple razonablemente la estacionariedad requerida por el análisis', 'Si el color del gráfico es uniforme', 'Si el último dato confirma todos los anteriores', 'Si se puede ignorar el cambio de periodo'],
+      correct: 0,
+      topicIndex: 37,
+      explanation: 'La estacionariedad implica propiedades estadísticas relativamente estables en el tiempo, según la definición usada. Cambios en media o dispersión pueden invalidar ciertos análisis; hay que estudiar el contexto y no asumir estabilidad.',
+    ),
+    _PracticeScenario(
+      title: 'Identifica un cambio estructural',
+      prompt: 'Una serie mantiene un comportamiento durante años y después presenta un cambio persistente en su nivel. ¿Qué hipótesis conviene investigar?',
+      options: ['Un posible cambio estructural en el proceso generador de datos', 'Que todos los registros anteriores son falsos', 'Que el nuevo nivel se mantendrá para siempre', 'Que la diferencia es solo un error visual'],
+      correct: 0,
+      topicIndex: 38,
+      explanation: 'Un cambio estructural puede alterar las relaciones o propiedades de una serie. Deben revisarse eventos, metodología, cobertura y evidencia estadística; detectar un cambio no explica automáticamente su causa.',
+    ),
+    _PracticeScenario(
+      title: 'Investiga el patrón de datos ausentes',
+      prompt: 'En una base, faltan más registros precisamente en periodos de alta variabilidad. ¿Qué precaución corresponde?',
+      options: ['Suponer que la ausencia es completamente aleatoria', 'Investigar si la ausencia depende del valor o del contexto no observado', 'Sustituir todos los datos por cero', 'Eliminar las fechas sin documentarlo'],
+      correct: 1,
+      topicIndex: 39,
+      explanation: 'El mecanismo de ausencia puede estar relacionado con variables observadas o no observadas. Si los faltantes no son aleatorios, los resúmenes pueden quedar sesgados. La causa y el patrón deben investigarse.',
+    ),
+    _PracticeScenario(
+      title: 'Distingue interpolación e imputación',
+      prompt: 'Un analista rellena un punto faltante usando los valores vecinos y después presenta el resultado como si hubiera sido medido. ¿Qué corrección es necesaria?',
+      options: ['Marcar el valor como estimado y documentar el método', 'Afirmar que el dato fue observado', 'Eliminar la serie original', 'Suponer que todos los métodos producen el mismo resultado'],
+      correct: 0,
+      topicIndex: 40,
+      explanation: 'La interpolación estima valores entre observaciones conocidas; la imputación es un término más amplio para completar datos ausentes. Ninguno convierte una estimación en observación real. Deben conservarse indicadores y trazabilidad.',
+    ),
+    _PracticeScenario(
+      title: 'Comprende el remuestreo bootstrap',
+      prompt: 'Un estudio repite muchas muestras con reemplazo a partir de los datos observados para evaluar la variabilidad de una estadística. ¿Qué método está utilizando?',
+      options: ['Bootstrap o remuestreo con reemplazo', 'Una medición directa de toda la población', 'Una garantía de que el modelo es correcto', 'Una eliminación de la incertidumbre'],
+      correct: 0,
+      topicIndex: 41,
+      explanation: 'Bootstrap aproxima la variabilidad de una estadística mediante remuestras de los datos disponibles. Su utilidad depende de que la muestra y el esquema de remuestreo sean adecuados; no corrige automáticamente sesgos ni sustituye un diseño representativo.',
+    ),
   ];
 
   static const topics = <_MarketTopic>[
@@ -1264,6 +1305,12 @@ class _ConceptsPageState extends State<ConceptsPage> {
     _MarketTopic('Tendencia lineal y límites de extrapolación', 'Una tendencia lineal resume una relación promedio entre el tiempo y una variable dentro de un periodo observado. La línea es una simplificación: puede ocultar curvaturas, cambios de régimen y variabilidad.', 'Revisa el periodo, los residuos y la estabilidad de la relación. No prolongues una línea fuera de la muestra como si fuera una predicción segura; declara los supuestos y la incertidumbre.'),
     _MarketTopic('Regresión descriptiva y variables omitidas', 'La regresión cuantifica una relación estadística entre una variable de respuesta y una o más variables explicativas bajo una especificación concreta. Variables relevantes omitidas, mediciones deficientes o selección de muestra pueden distorsionar los coeficientes.', 'Identifica la variable respuesta, los predictores, la muestra y la especificación. Considera factores omitidos y confusión; una asociación estimada no demuestra causalidad por sí sola.'),
     _MarketTopic('Residuos y diagnóstico de ajuste', 'Los residuos son diferencias entre valores observados y valores ajustados por un modelo. Su análisis ayuda a detectar patrones no explicados, valores influyentes, cambios de dispersión y posibles incumplimientos de supuestos.', 'Examina gráficos de residuos frente a valores ajustados y orden temporal. Busca patrones, asimetría y varianza no constante; no evalúes un modelo solo por una métrica resumida.'),
+
+    _MarketTopic('Estacionariedad y estabilidad estadística', 'Una serie es estacionaria, en sentido amplio, cuando propiedades como la media, la varianza y la estructura de autocovarianza se mantienen estables a lo largo del tiempo. Muchas series reales presentan tendencias, estacionalidad o cambios de régimen que rompen esa condición.', 'Examina gráficos, periodos y pruebas apropiadas antes de asumir estacionariedad. Una transformación puede ayudar a ciertos análisis, pero también cambia la pregunta y no garantiza que todos los supuestos se cumplan.'),
+    _MarketTopic('Cambios estructurales y puntos de cambio', 'Un cambio estructural ocurre cuando las propiedades o relaciones de una serie cambian entre periodos. Puede coincidir con modificaciones económicas, institucionales, metodológicas o de cobertura, pero la coincidencia no identifica por sí sola la causa.', 'Compara periodos, revisa metadatos y documenta posibles eventos. Distingue un cambio persistente de un valor atípico aislado y evita ajustar modelos como si toda la historia siguiera una sola regla.'),
+    _MarketTopic('Mecanismos de datos ausentes', 'Los datos ausentes pueden ser completamente aleatorios, depender de variables observadas o relacionarse con valores no observados. El mecanismo de ausencia influye en el sesgo y en qué métodos de análisis o imputación son razonables.', 'Cuantifica faltantes por variable y periodo, busca patrones y explica qué información puede faltar sistemáticamente. No asumas aleatoriedad ni reemplaces ausencias por cero sin justificación.'),
+    _MarketTopic('Interpolación e imputación documentada', 'La interpolación estima valores entre observaciones conocidas, mientras que la imputación engloba métodos para completar datos ausentes. Los valores completados siguen siendo estimaciones y pueden introducir suavidad artificial o reducir la variabilidad aparente.', 'Conserva la serie original, identifica cada valor imputado y documenta el método y sus supuestos. Compara resultados con y sin imputación cuando sea relevante; nunca presentes estimaciones como mediciones observadas.'),
+    _MarketTopic('Bootstrap y remuestreo', 'Bootstrap es una familia de métodos que genera remuestras, normalmente con reemplazo, para estudiar la variabilidad de una estadística. Su validez depende de la representatividad de los datos y de respetar la estructura de la muestra, especialmente en series dependientes.', 'Define la unidad de remuestreo y conserva dependencias cuando existan. Explica qué estadística se estima y qué supuestos se necesitan; bootstrap no elimina sesgos ni convierte una muestra deficiente en representativa.'),
   ];
 
   @override
