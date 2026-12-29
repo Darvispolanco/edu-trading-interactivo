@@ -2373,8 +2373,8 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     final alignment = alignsWithRecentMove
         ? 'La acción coincide con la dirección neta reciente, aunque eso no confirma que continúe.'
         : 'La acción va contra la dirección neta reciente y necesita una justificación especialmente clara.';
-    final highs = recent.map((c) => c.high).reduce(math.max).toDouble();
-    final lows = recent.map((c) => c.low).reduce(math.min).toDouble();
+    final highs = recent.map((c) => c.high).reduce((a, b) => a > b ? a : b);
+    final lows = recent.map((c) => c.low).reduce((a, b) => a < b ? a : b);
     final range = highs - lows;
     if (reason.isEmpty) {
       return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction El rango observado fue ${range.toStringAsFixed(5)}. $alignment No escribiste una hipótesis: sin una razón verificable no se puede evaluar si la operación estuvo bien fundamentada. Registra qué dato observaste y qué podría invalidar tu interpretación.';
