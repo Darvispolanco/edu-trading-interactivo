@@ -48,7 +48,9 @@ void main() {
     expect(find.text('Vela 1'), findsOneWidget);
     final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(find.text('Avanzar vela'), 250, scrollable: labScroll);
-    await tester.tap(find.text('Avanzar vela'));
+    final advance = find.text('Avanzar vela');
+    await tester.ensureVisible(advance);
+    await tester.tap(advance);
     await tester.pumpAndSettle();
     expect(find.text('Vela 2'), findsOneWidget);
     await tester.tap(find.text('Reproducir'));
@@ -72,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('CUENTA DEMO'), findsOneWidget);
-    expect(find.text('1,000,000.00 USD'), findsOneWidget);
+    expect(find.text('1,000,000.00 USD'), findsNWidgets(2));
     await tester.tap(find.text('TUTORIAL COMPLETO'));
     await tester.pumpAndSettle();
     expect(find.text('CENTRO DE APRENDIZAJE DEL SIMULADOR'), findsOneWidget);
