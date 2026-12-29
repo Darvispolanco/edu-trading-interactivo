@@ -110,8 +110,8 @@ void main() {
     await tester.scrollUntilVisible(find.text('PROFESOR EN EL GRÁFICO'), 300, scrollable: labScroll);
     await tester.pumpAndSettle();
     expect(find.text('PROFESOR EN EL GRÁFICO'), findsOneWidget);
-    expect(find.text('Velas japonesas'), findsWidgets);
-    expect(find.textContaining('Una vela resume cuatro datos'), findsOneWidget);
+    expect(find.text('Soporte: zona de observación'), findsWidgets);
+    expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
     await tester.ensureVisible(find.text('Soporte: zona de observación').last);
     await tester.tap(find.text('Soporte: zona de observación').last);
     await tester.pumpAndSettle();
