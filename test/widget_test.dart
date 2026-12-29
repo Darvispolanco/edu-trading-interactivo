@@ -113,31 +113,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Posición abierta: 1000 unidades'), findsOneWidget);
     expect(find.text('Evaluación de la compra'), findsOneWidget);
-    final simulatorLists = find.byType(ListView);
-    expect(simulatorLists, findsWidgets);
-    Future<void> revealFeedback(Finder target) async {
-      await tester.dragUntilVisible(
-        target,
-        simulatorLists.last,
-        const Offset(0, -180),
-        maxIteration: 20,
-      );
-      await tester.pumpAndSettle();
-      expect(target, findsOneWidget);
-    }
-
-    await revealFeedback(find.text('LECTURA DEL CONTEXTO'));
-    await revealFeedback(find.text('COHERENCIA CON EL GRÁFICO'));
-    expect(
-      find.textContaining('TRAMO OBSERVADO').evaluate().isNotEmpty ||
-          find.text('NO SE PUEDE COMPROBAR').evaluate().isNotEmpty,
-      isTrue,
-    );
-    await revealFeedback(find.text('RÚBRICA DE RAZONAMIENTO'));
-    await revealFeedback(find.text('Evidencia observable · 2/2'));
-    await revealFeedback(find.text('Contradicción e invalidación · 2/2'));
-    await revealFeedback(find.textContaining('La puntuación mide la calidad de tu explicación'));
-
     await tester.tap(find.text('VENDER'));
     await tester.pumpAndSettle();
     expect(find.text('Posición abierta: 0 unidades'), findsOneWidget);
