@@ -117,11 +117,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Un soporte es una zona histórica'), findsOneWidget);
     expect(find.textContaining('no una instrucción de compra'), findsOneWidget);
-    await tester.ensureVisible(find.text('DEMO'));
+    expect(find.text('PAR DE DIVISAS DE EJEMPLO'), findsOneWidget);
+    final playControl = find.text('Reproducir');
+    await tester.ensureVisible(playControl);
     await tester.pumpAndSettle();
-    expect(find.text('DEMO'), findsOneWidget);
-    expect(find.text('Reproducir'), findsOneWidget);
-    expect(find.text('Avanzar vela'), findsOneWidget);
+    expect(playControl, findsOneWidget);
+    final advanceControl = find.text('Avanzar vela');
+    await tester.ensureVisible(advanceControl);
+    await tester.pumpAndSettle();
+    expect(advanceControl, findsOneWidget);
   });
 
   testWidgets('guided lab practice checks chart interpretation and explains feedback', (tester) async {
@@ -172,14 +176,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Reiniciar progreso'));
     await tester.pumpAndSettle();
-    final resetButton = find.ancestor(
-      of: find.text('Reiniciar progreso'),
-      matching: find.byType(TextButton),
-    );
-    await tester.ensureVisible(resetButton);
-    await tester.tap(resetButton);
+    final resetControl = find.byIcon(Icons.restart_alt);
+    await tester.ensureVisible(resetControl);
     await tester.pumpAndSettle();
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(resetControl);
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('lesson_progress_v1'), isNull);
     expect(find.text('0 / 126 lecciones'), findsOneWidget);
   });
 
