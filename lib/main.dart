@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'dart:ui' show FontFeature;
 import 'dart:math' as math;
+import 'package:flutter/services.dart';
 
 void main() => runApp(const EduTradingApp());
 
@@ -1672,6 +1673,22 @@ class _ConceptsPageState extends State<ConceptsPage> {
           ]),
         )),
         const SizedBox(height: 13),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => const DemoTradingSimulatorPage(),
+            )),
+            icon: const Icon(Icons.screen_rotation_alt),
+            label: const Text('ABRIR SIMULADOR HORIZONTAL'),
+            style: FilledButton.styleFrom(
+              backgroundColor: teal,
+              foregroundColor: navy,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
         const Text('ELIGE QUÉ QUIERES APRENDER', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1.1)),
         const SizedBox(height: 8),
         Wrap(spacing: 7, runSpacing: 7, children: topics.asMap().entries.map((entry) => ChoiceChip(
@@ -2249,6 +2266,385 @@ class _QuizPageState extends State<QuizPage> {
       ]),
     );
   }
+}
+
+
+class DemoTradingSimulatorPage extends StatefulWidget {
+  const DemoTradingSimulatorPage({super.key});
+
+  @override
+  State<DemoTradingSimulatorPage> createState() => _DemoTradingSimulatorPageState();
+}
+
+class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
+  static const double _initialBalance = 1000000.0;
+  static const int _visibleCount = 72;
+  final List<_Candle> _candles = [];
+  final TextEditingController _reasonController = TextEditingController();
+  Timer? _timer;
+  bool _playing = false;
+  int _candleNumber = 0;
+  int _quantity = 1000;
+  double _cash = _initialBalance;
+  double _openUnits = 0;
+  double _averageEntry = 0;
+  String _feedback = 'Observa el gráfico y registra tu hipótesis antes de realizar una operación ficticia.';
+  String _feedbackTitle = 'Evaluador pedagógico';
+  String _lastAction = 'Sin operaciones todavía';
+
+  double get _price => _candles.isEmpty ? 1.0800 : _candles.last.close;
+  double get _unrealized => _openUnits * (_price - _averageEntry);
+  double get _equity => _cash + _openUnits * _price;
+  double get _available => _cash;
+
+  @override
+  void initState() {
+    super.initState();
+    var previous = 1.0800;
+    for (var i = 0; i < _visibleCount; i++) {
+      final candle = _nextCandle(previous, i);
+      _candles.add(candle);
+      previous = candle.close;
+    }
+    _candleNumber = _visibleCount;
+    SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  _Candle _nextCandle(double previousClose, int index) {
+    final random = math.Random(7411 + index * 7919);
+    final cycle = math.sin(index / 17.0) * 0.00011;
+    final volatility = 0.00016 + 0.00028 * (0.5 + 0.5 * math.sin(index / 8.0));
+    final open = previousClose;
+    final impulse = random.nextDouble() < 0.065
+        ? (random.nextDouble() - 0.5) * volatility * 4.5
+        : 0.0;
+    final movement = cycle + (random.nextDouble() - 0.5) * volatility * 2.6 + impulse;
+    final close = (open + movement).clamp(0.5, 2.0).toDouble();
+    final high = math.max(open, close) + random.nextDouble() * volatility;
+    final low = math.min(open, close) - random.nextDouble() * volatility;
+    return _Candle(open, high, low, close);
+  }
+
+  void _appendCandle() {
+    final next = _nextCandle(_candles.last.close, _candleNumber);
+    setState(() {
+      _candles.add(next);
+      _candleNumber++;
+      if (_candles.length > _visibleCount) _candles.removeAt(0);
+    });
+  }
+
+  void _togglePlayback() {
+    if (_playing) {
+      _timer?.cancel();
+      setState(() => _playing = false);
+      return;
+    }
+    setState(() => _playing = true);
+    _timer = Timer.periodic(const Duration(milliseconds: 700), (_) {
+      if (mounted) _appendCandle();
+    });
+  }
+
+  String _formatMoney(double value) {
+    final negative = value < 0;
+    final parts = value.abs().toStringAsFixed(2).split('.');
+    final whole = parts[0].replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (match) => ',',
+    );
+    return '${negative ? '-' : ''}$whole.${parts[1]} USD';
+  }
+
+  String _evaluate(String action, double price, double quantity) {
+    final reason = _reasonController.text.trim();
+    final recent = _candles.length >= 12 ? _candles.sublist(_candles.length - 12) : _candles;
+    final first = recent.first.open;
+    final delta = price - first;
+    final direction = delta > 0.00001
+        ? 'El tramo reciente terminó por encima de su apertura.'
+        : delta < -0.00001
+            ? 'El tramo reciente terminó por debajo de su apertura.'
+            : 'El tramo reciente tuvo un cambio neto pequeño.';
+    final highs = recent.map((c) => c.high).reduce(math.max);
+    final lows = recent.map((c) => c.low).reduce(math.min);
+    final range = highs - lows;
+    if (reason.isEmpty) {
+      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar si la operación estuvo bien fundamentada. Registra qué dato observaste y qué podría invalidar tu interpretación.';
+    }
+    final normalized = reason.toLowerCase();
+    final hasEvidence = ['máximo', 'mínimo', 'rango', 'volatilidad', 'tendencia', 'vela', 'apertura', 'cierre']
+        .any(normalized.contains);
+    if (hasEvidence) {
+      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu explicación menciona elementos observables del gráfico. $direction El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. Buen inicio: contrasta tu hipótesis con varios intervalos, considera escenarios contrarios y recuerda que un patrón pasado no garantiza el siguiente movimiento.';
+    }
+    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu motivo quedó registrado, pero es general y no identifica una medición concreta. $direction Para fundamentarlo mejor, indica qué máximos, mínimos, cierres o cambios de volatilidad observaste y qué evidencia podría contradecir tu idea.';
+  }
+
+  void _buy() {
+    final cost = _quantity * _price;
+    if (cost > _cash) {
+      setState(() {
+        _feedbackTitle = 'Operación no realizada';
+        _feedback = 'El importe ficticio supera el saldo disponible de la cuenta demo. Reduce la cantidad para que el ejercicio respete el límite del balance.';
+      });
+      return;
+    }
+    final oldUnits = _openUnits;
+    final totalUnits = oldUnits + _quantity;
+    final entry = oldUnits == 0
+        ? _price
+        : ((_averageEntry * oldUnits) + (_price * _quantity)) / totalUnits;
+    final explanation = _evaluate('Compra', _price, _quantity.toDouble());
+    setState(() {
+      _cash -= cost;
+      _averageEntry = entry;
+      _openUnits = totalUnits;
+      _lastAction = 'Compra simulada · $_quantity unidades';
+      _feedbackTitle = 'Evaluación de la compra';
+      _feedback = explanation;
+    });
+  }
+
+  void _sell() {
+    if (_openUnits <= 0) return;
+    final quantity = math.min(_quantity.toDouble(), _openUnits);
+    final proceeds = quantity * _price;
+    final explanation = _evaluate('Venta', _price, quantity);
+    setState(() {
+      _cash += proceeds;
+      _openUnits -= quantity;
+      if (_openUnits <= 0.0000001) {
+        _openUnits = 0;
+        _averageEntry = 0;
+      }
+      _lastAction = 'Venta simulada · ${quantity.toStringAsFixed(0)} unidades';
+      _feedbackTitle = 'Evaluación de la venta';
+      _feedback = explanation;
+    });
+  }
+
+  void _resetAccount() {
+    setState(() {
+      _cash = _initialBalance;
+      _openUnits = 0;
+      _averageEntry = 0;
+      _quantity = 1000;
+      _lastAction = 'Cuenta demo reiniciada';
+      _feedbackTitle = 'Cuenta restablecida';
+      _feedback = 'El saldo ficticio volvió a 1,000,000 USD y se cerró la posición de práctica. El historial de esta sesión se reinició.';
+      _reasonController.clear();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _reasonController.dispose();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final current = _price;
+    return Scaffold(
+      backgroundColor: navy,
+      body: SafeArea(
+        child: Row(
+          children: [
+            Expanded(
+              flex: 7,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 8, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      IconButton(
+                        tooltip: 'Salir del simulador',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      ),
+                      const Expanded(child: Text('EDUTRADING · SIMULADOR DEMO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1.0))),
+                      const Text('MERCADO FICTICIO', style: TextStyle(color: muted, fontSize: 10)),
+                    ]),
+                    Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                      Text(current.toStringAsFixed(5), style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
+                      const SizedBox(width: 10),
+                      Text('Vela #$_candleNumber', style: const TextStyle(color: teal, fontSize: 11)),
+                      const Spacer(),
+                      Text(_playing ? 'EN MOVIMIENTO' : 'EN PAUSA', style: TextStyle(color: _playing ? teal : muted, fontSize: 10, fontWeight: FontWeight.bold)),
+                    ]),
+                    const SizedBox(height: 4),
+                    const Text('OHLC sintético · cada vela representa un intervalo ficticio', style: TextStyle(color: muted, fontSize: 10)),
+                    const SizedBox(height: 6),
+                    Expanded(
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(12)),
+                        padding: const EdgeInsets.all(6),
+                        child: CustomPaint(
+                          painter: _DemoChartPainter(List<_Candle>.unmodifiable(_candles)),
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      Expanded(child: OutlinedButton.icon(
+                        onPressed: _togglePlayback,
+                        icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
+                        label: Text(_playing ? 'Pausar' : 'Iniciar movimiento'),
+                      )),
+                      const SizedBox(width: 8),
+                      OutlinedButton.icon(onPressed: _appendCandle, icon: const Icon(Icons.skip_next), label: const Text('Siguiente vela')),
+                    ]),
+                  ],
+                ),
+              ),
+            ),
+            Container(width: 1, color: const Color(0xFF334155)),
+            Expanded(
+              flex: 4,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 12, 12, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      const Expanded(child: Text('CUENTA DEMO', style: TextStyle(color: teal, fontWeight: FontWeight.bold, letterSpacing: 1))),
+                      IconButton(
+                        tooltip: 'Reiniciar cuenta demo',
+                        onPressed: _resetAccount,
+                        icon: const Icon(Icons.restart_alt, color: muted, size: 20),
+                      ),
+                    ]),
+                    Text(_formatMoney(_cash), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
+                    const Text('Saldo disponible', style: TextStyle(color: muted, fontSize: 10)),
+                    const SizedBox(height: 8),
+                    Row(children: [
+                      Expanded(child: _accountMetric('Patrimonio', _formatMoney(_equity))),
+                      const SizedBox(width: 8),
+                      Expanded(child: _accountMetric('P/L flotante', _formatMoney(_unrealized))),
+                    ]),
+                    const SizedBox(height: 8),
+                    Row(children: [
+                      const Text('Cantidad', style: TextStyle(color: muted, fontSize: 11)),
+                      const Spacer(),
+                      DropdownButton<int>(
+                        value: _quantity,
+                        dropdownColor: panel,
+                        style: const TextStyle(color: Colors.white, fontSize: 12),
+                        items: const [1000, 2500, 5000, 10000].map((v) => DropdownMenuItem(value: v, child: Text('$v unidades'))).toList(),
+                        onChanged: (v) => setState(() => _quantity = v ?? 1000),
+                      ),
+                    ]),
+                    Row(children: [
+                      Expanded(child: FilledButton(
+                        onPressed: _buy,
+                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFF168C69), padding: const EdgeInsets.symmetric(vertical: 12)),
+                        child: const Text('COMPRAR'),
+                      )),
+                      const SizedBox(width: 8),
+                      Expanded(child: FilledButton(
+                        onPressed: _openUnits > 0 ? _sell : null,
+                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFFB84C59), padding: const EdgeInsets.symmetric(vertical: 12)),
+                        child: const Text('VENDER'),
+                      )),
+                    ]),
+                    Text('Posición abierta: ${_openUnits.toStringAsFixed(0)} unidades', style: const TextStyle(color: muted, fontSize: 10)),
+                    const SizedBox(height: 5),
+                    Text(_lastAction, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10)),
+                    const SizedBox(height: 6),
+                    const Text('¿POR QUÉ REALIZAS ESTA OPERACIÓN?', style: TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 9)),
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: TextField(
+                        controller: _reasonController,
+                        maxLines: 3,
+                        minLines: 2,
+                        style: const TextStyle(fontSize: 11, color: Colors.white),
+                        decoration: InputDecoration(
+                          hintText: 'Describe qué dato del gráfico observaste...',
+                          hintStyle: const TextStyle(color: muted, fontSize: 10),
+                          filled: true,
+                          fillColor: panel,
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                          contentPadding: const EdgeInsets.all(8),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(_feedbackTitle, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 10)),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
+                      ),
+                    ),
+                    const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _accountMetric(String label, String value) => Container(
+    padding: const EdgeInsets.all(7),
+    decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(8)),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label, style: const TextStyle(color: muted, fontSize: 9)),
+      const SizedBox(height: 3),
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, fontFeatures: [FontFeature.tabularFigures()])),
+    ]),
+  );
+}
+
+class _DemoChartPainter extends CustomPainter {
+  const _DemoChartPainter(this.candles);
+  final List<_Candle> candles;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (candles.isEmpty || size.width < 20 || size.height < 20) return;
+    const pad = 8.0;
+    final minValue = candles.map((c) => c.low).reduce(math.min);
+    final maxValue = candles.map((c) => c.high).reduce(math.max);
+    final range = math.max(maxValue - minValue, 0.00001);
+    final scalePad = range * 0.12;
+    final minY = minValue - scalePad;
+    final maxY = maxValue + scalePad;
+    final chart = Rect.fromLTWH(pad, pad, size.width - pad * 2, size.height - pad * 2);
+    final grid = Paint()..color = const Color(0xFF304055)..strokeWidth = 0.7;
+    for (var i = 0; i <= 4; i++) {
+      final y = chart.top + chart.height * i / 4;
+      canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), grid);
+    }
+    double yFor(double value) => chart.bottom - ((value - minY) / (maxY - minY)) * chart.height;
+    final step = chart.width / candles.length;
+    for (var i = 0; i < candles.length; i++) {
+      final c = candles[i];
+      final x = chart.left + step * (i + 0.5);
+      final color = c.close >= c.open ? const Color(0xFF35C99A) : const Color(0xFFE46F78);
+      final paint = Paint()..color = color..strokeWidth = 1.1;
+      canvas.drawLine(Offset(x, yFor(c.high)), Offset(x, yFor(c.low)), paint);
+      final top = math.min(yFor(c.open), yFor(c.close));
+      final bottom = math.max(yFor(c.open), yFor(c.close));
+      canvas.drawRect(Rect.fromLTRB(x - step * 0.3, top, x + step * 0.3, math.max(bottom, top + 1.2)), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DemoChartPainter oldDelegate) => oldDelegate.candles != candles;
 }
 
 class _Notice extends StatelessWidget {
