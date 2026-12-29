@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'dart:ui' show FontFeature;
+import 'dart:math' as math;
 
 void main() => runApp(const EduTradingApp());
 
@@ -1643,7 +1644,7 @@ class _ConceptsPageState extends State<ConceptsPage> {
             ]),
             const SizedBox(height: 15),
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text((1.080 + (candleOffset == 0 ? 0 : ((candleOffset % 7) - 3) * .00018) + ((candleOffset % 3) - 1) * .00008).toStringAsFixed(4), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()])),
+              Text(_marketCandles(candleOffset).last.close.toStringAsFixed(4), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()])),
               const SizedBox(width: 9),
               const Padding(padding: EdgeInsets.only(bottom: 5), child: Text('valor ilustrativo', style: TextStyle(color: muted, fontSize: 11))),
               const Spacer(),
@@ -1873,67 +1874,154 @@ class _Candle {
   final double open, high, low, close;
 }
 
+List<_Candle> _marketCandles(int offset) {
+  const visibleCandles = 32;
+  final lastIndex = offset + visibleCandles - 1;
+  final all = <_Candle>[];
+  var previousClose = 1.0800;
+
+  // Cada índice tiene una semilla propia: el historial permanece estable,
+  // pero cada nueva vela incorpora una variación sintética distinta.
+  for (var index = 0; index <= lastIndex; index++) {
+    final random = math.Random(7411 + index * 7919);
+    final regime = math.sin(index / 13.0) * 0.000055;
+    final volatility = 0.00022 + (0.00020 * (0.5 + 0.5 * math.sin(index / 7.0)));
+    final open = previousClose;
+    final shock = random.nextDouble() < 0.045
+        ? (random.nextDouble() - 0.5) * volatility * 3.8
+        : 0.0;
+    final movement = regime +
+        (random.nextDouble() - 0.5) * volatility * 2.8 +
+        shock;
+    final close = (open + movement).clamp(0.5, 2.0).toDouble();
+    final upperWick = random.nextDouble() * volatility * 0.9;
+    final lowerWick = random.nextDouble() * volatility * 0.9;
+    final high = math.max(open, close) + upperWick;
+    final low = math.min(open, close) - lowerWick;
+    all.add(_Candle(open, high, low, close));
+    previousClose = close;
+  }
+
+  return all.sublist(all.length - visibleCandles);
+}
+
 class _MarketChartPainter extends CustomPainter {
   const _MarketChartPainter({required this.offset, required this.topicIndex});
   final int offset;
   final int topicIndex;
 
-  List<_Candle> _candles() {
-    const base = <double>[1.080,1.082,1.081,1.084,1.086,1.083,1.085,1.087,1.084,1.082,1.083,1.080,1.079,1.081,1.083,1.082,1.085,1.087,1.086,1.088,1.085,1.083,1.084,1.086,1.089,1.087,1.085,1.082,1.084,1.086,1.083,1.081];
-    return List<_Candle>.generate(32, (i) {
-      final shift = offset == 0 ? 0 : ((offset % 7) - 3) * .00018;
-      final open = base[i] + shift;
-      final close = base[(i + 1) % base.length] + shift + ((offset % 3) - 1) * .00008;
-      final high = (open > close ? open : close) + .0007 + (i % 3) * .00012;
-      final low = (open < close ? open : close) - .0006 - (i % 2) * .00015;
-      return _Candle(open, high, low, close);
-    });
-  }
-
   @override
   void paint(Canvas canvas, Size size) {
     const left = 8.0, right = 8.0, top = 12.0, bottom = 20.0;
-    final chart = Rect.fromLTWH(left, top, size.width-left-right, size.height-top-bottom);
-    final gridPaint = Paint()..color = const Color(0xFF2B394B)..strokeWidth = 1;
+    final chart = Rect.fromLTWH(left, top, size.width - left - right, size.height - top - bottom);
+    if (chart.width <= 0 || chart.height <= 0) return;
+
+    final candles = _marketCandles(offset);
+    final dataMin = candles.map((c) => c.low).reduce(math.min);
+    final dataMax = candles.map((c) => c.high).reduce(math.max);
+    final padding = math.max((dataMax - dataMin) * 0.12, 0.00008);
+    final minV = dataMin - padding;
+    final maxV = dataMax + padding;
+    final range = maxV - minV;
+
+    final gridPaint = Paint()
+      ..color = const Color(0xFF2B394B)
+      ..strokeWidth = 1;
     const textStyle = TextStyle(color: Color(0xFF8FA0B4), fontSize: 9);
-    for (var i=0;i<5;i++) {
-      final y = chart.top + chart.height*i/4;
-      canvas.drawLine(Offset(chart.left,y), Offset(chart.right,y), gridPaint);
-      final tp = TextPainter(text: TextSpan(text: (1.090-i*.003).toStringAsFixed(3),style:textStyle),textDirection:TextDirection.ltr)..layout();
-      tp.paint(canvas,Offset(chart.right-tp.width-2,y+2));
+
+    for (var i = 0; i < 5; i++) {
+      final fraction = i / 4;
+      final y = chart.top + chart.height * fraction;
+      canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), gridPaint);
+      final value = maxV - range * fraction;
+      final tp = TextPainter(
+        text: TextSpan(text: value.toStringAsFixed(4), style: textStyle),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: chart.width);
+      tp.paint(canvas, Offset(chart.right - tp.width - 2, y + 2));
     }
-    final candles = _candles();
-    final minV = candles.map((c)=>c.low).reduce((a,b)=>a<b?a:b)-.0005;
-    final maxV = candles.map((c)=>c.high).reduce((a,b)=>a>b?a:b)+.0005;
-    double yFor(double value) => chart.bottom-(value-minV)/(maxV-minV)*chart.height;
-    if (topicIndex == 2 || topicIndex == 3 || topicIndex == 4 || topicIndex == 5) {
-      final zoneY = topicIndex == 2 ? yFor(1.0815) : yFor(1.087);
-      final zone = Rect.fromLTWH(chart.left,zoneY-9,chart.width,18);
-      canvas.drawRect(zone,Paint()..color=const Color(0x33DBB86A));
-      canvas.drawLine(Offset(chart.left,zoneY),Offset(chart.right,zoneY),Paint()..color=const Color(0xFFDBB86A)..strokeWidth=1.2);
+
+    double yFor(double value) =>
+        chart.bottom - ((value - minV) / range) * chart.height;
+
+    // La zona de observación se calcula desde el rango realmente visible;
+    // nunca se dibuja una referencia fija fuera de la escala del gráfico.
+    if (topicIndex >= 2 && topicIndex <= 5) {
+      final zoneValue = dataMin + (dataMax - dataMin) * 0.62;
+      final zoneY = yFor(zoneValue);
+      final zone = Rect.fromLTWH(chart.left, zoneY - 8, chart.width, 16);
+      canvas.drawRect(zone, Paint()..color = const Color(0x33DBB86A));
+      canvas.drawLine(
+        Offset(chart.left, zoneY),
+        Offset(chart.right, zoneY),
+        Paint()
+          ..color = const Color(0xFFDBB86A)
+          ..strokeWidth = 1.2,
+      );
     }
-    final step=chart.width/candles.length;
-    for(var i=0;i<candles.length;i++){
-      final c=candles[i];
-      final x=chart.left+step*(i+.5);
-      final up=c.close>=c.open;
-      final color=up?const Color(0xFF35C99A):const Color(0xFFE46F78);
-      final p=Paint()..color=color..strokeWidth=1.3;
-      canvas.drawLine(Offset(x,yFor(c.high)),Offset(x,yFor(c.low)),p);
-      final y1=yFor(c.open), y2=yFor(c.close);
-      final bodyTop=y1<y2?y1:y2;
-      final bodyBottom=y1>y2?y1:y2;
-      canvas.drawRect(Rect.fromLTRB(x-step*.28,bodyTop,x+step*.28,bodyBottom < bodyTop+1 ? bodyTop+1 : bodyBottom),Paint()..color=color);
+
+    final step = chart.width / candles.length;
+    for (var i = 0; i < candles.length; i++) {
+      final candle = candles[i];
+      final x = chart.left + step * (i + 0.5);
+      final up = candle.close >= candle.open;
+      final color = up ? const Color(0xFF35C99A) : const Color(0xFFE46F78);
+      final paint = Paint()
+        ..color = color
+        ..strokeWidth = 1.3;
+
+      canvas.drawLine(
+        Offset(x, yFor(candle.high)),
+        Offset(x, yFor(candle.low)),
+        paint,
+      );
+      final openY = yFor(candle.open);
+      final closeY = yFor(candle.close);
+      final bodyTop = math.min(openY, closeY);
+      final bodyBottom = math.max(openY, closeY);
+      canvas.drawRect(
+        Rect.fromLTRB(
+          x - step * 0.28,
+          bodyTop,
+          x + step * 0.28,
+          bodyBottom < bodyTop + 1 ? bodyTop + 1 : bodyBottom,
+        ),
+        Paint()..color = color,
+      );
     }
-    final last=candles.last;
-    final lastY=yFor(last.close);
-    canvas.drawLine(Offset(chart.left,lastY),Offset(chart.right,lastY),Paint()..color=const Color(0xFF21C7B7)..strokeWidth=1);
-    final label=TextPainter(text:TextSpan(text:last.close.toStringAsFixed(4),style:const TextStyle(color:Color(0xFF21C7B7),fontSize:10,fontWeight:FontWeight.bold)),textDirection:TextDirection.ltr)..layout();
-    label.paint(canvas,Offset(chart.right-label.width-2,(lastY-13).clamp(chart.top,chart.bottom-12).toDouble()));
+
+    final last = candles.last;
+    final lastY = yFor(last.close);
+    canvas.drawLine(
+      Offset(chart.left, lastY),
+      Offset(chart.right, lastY),
+      Paint()
+        ..color = const Color(0xFF21C7B7)
+        ..strokeWidth = 1,
+    );
+    final label = TextPainter(
+      text: TextSpan(
+        text: last.close.toStringAsFixed(4),
+        style: const TextStyle(
+          color: Color(0xFF21C7B7),
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    label.paint(
+      canvas,
+      Offset(
+        chart.right - label.width - 2,
+        (lastY - 13).clamp(chart.top, chart.bottom - 12).toDouble(),
+      ),
+    );
   }
 
   @override
-  bool shouldRepaint(covariant _MarketChartPainter oldDelegate) => oldDelegate.offset!=offset || oldDelegate.topicIndex!=topicIndex;
+  bool shouldRepaint(covariant _MarketChartPainter oldDelegate) =>
+      oldDelegate.offset != offset || oldDelegate.topicIndex != topicIndex;
 }
 
 class SafetyPage extends StatefulWidget {
