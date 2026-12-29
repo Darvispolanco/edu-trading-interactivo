@@ -22,7 +22,7 @@ for source_name, destination in targets.items():
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ASSETS / source_name, destination)
 
-manifest = ANDROID / "AndroidManifest.xml"
+manifest = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 manifest_text = manifest.read_text(encoding="utf-8")
 manifest_text, replacements = re.subn(
     r'android:label="[^"]*"',
