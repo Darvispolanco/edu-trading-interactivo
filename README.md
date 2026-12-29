@@ -96,3 +96,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Laboratorio: 52 temas y 50 escenarios guiados.** Se añadieron sesgo de selección, paradoja de Simpson, correlación parcial, potencia estadística y tamaño del efecto. Los ejercicios se centran en interpretación de muestras e inferencia, sin señales ni operaciones reales.
+
+
+**Laboratorio: 57 temas y 55 escenarios guiados.** Se añadieron intervalos de predicción, heterocedasticidad, colinealidad, cobertura simultánea y sensibilidad a supuestos. Son ejercicios de interpretación estadística, sin señales operativas.
