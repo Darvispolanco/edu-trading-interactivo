@@ -2369,19 +2369,23 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
         : delta < -0.00001
             ? 'El tramo reciente terminó por debajo de su apertura.'
             : 'El tramo reciente tuvo un cambio neto pequeño.';
+    final alignsWithRecentMove = action == 'Compra' ? delta >= 0 : delta <= 0;
+    final alignment = alignsWithRecentMove
+        ? 'La acción coincide con la dirección neta reciente, aunque eso no confirma que continúe.'
+        : 'La acción va contra la dirección neta reciente y necesita una justificación especialmente clara.';
     final highs = recent.map((c) => c.high).reduce(math.max).toDouble();
     final lows = recent.map((c) => c.low).reduce(math.min).toDouble();
     final range = highs - lows;
     if (reason.isEmpty) {
-      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction El rango observado fue ${range.toStringAsFixed(5)}. No escribiste una hipótesis: sin una razón verificable no se puede evaluar si la operación estuvo bien fundamentada. Registra qué dato observaste y qué podría invalidar tu interpretación.';
+      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. $direction El rango observado fue ${range.toStringAsFixed(5)}. $alignment No escribiste una hipótesis: sin una razón verificable no se puede evaluar si la operación estuvo bien fundamentada. Registra qué dato observaste y qué podría invalidar tu interpretación.';
     }
     final normalized = reason.toLowerCase();
     final hasEvidence = ['máximo', 'mínimo', 'rango', 'volatilidad', 'tendencia', 'vela', 'apertura', 'cierre']
         .any(normalized.contains);
     if (hasEvidence) {
-      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu explicación menciona elementos observables del gráfico. $direction El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. Buen inicio: contrasta tu hipótesis con varios intervalos, considera escenarios contrarios y recuerda que un patrón pasado no garantiza el siguiente movimiento.';
+      return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu explicación menciona elementos observables del gráfico. $direction $alignment El rango de las últimas 12 velas fue ${range.toStringAsFixed(5)}. Buen inicio: contrasta tu hipótesis con varios intervalos, considera escenarios contrarios y recuerda que un patrón pasado no garantiza el siguiente movimiento.';
     }
-    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu motivo quedó registrado, pero es general y no identifica una medición concreta. $direction Para fundamentarlo mejor, indica qué máximos, mínimos, cierres o cambios de volatilidad observaste y qué evidencia podría contradecir tu idea.';
+    return '$action simulada de $quantity unidades a ${price.toStringAsFixed(5)}. Tu motivo quedó registrado, pero es general y no identifica una medición concreta. $direction $alignment Para fundamentarlo mejor, indica qué máximos, mínimos, cierres o cambios de volatilidad observaste y qué evidencia podría contradecir tu idea.';
   }
 
   void _buy() {
