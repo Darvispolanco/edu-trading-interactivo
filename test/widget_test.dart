@@ -799,4 +799,25 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('lab includes prediction and model diagnostics topics', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Intervalos de predicción',
+      'Heterocedasticidad',
+      'Colinealidad entre variables',
+      'Intervalos de confianza simultáneos',
+      'Sensibilidad a supuestos',
+      'Distingue predicción y media',
+      'Detecta varianza cambiante',
+      'Examina predictores relacionados',
+      'Evalúa cobertura conjunta',
+      'Comprueba la sensibilidad',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
 }
