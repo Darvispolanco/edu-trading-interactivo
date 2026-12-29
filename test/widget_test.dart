@@ -735,4 +735,26 @@ void main() {
     }
   });
 
+
+  testWidgets('lab adds five unique time-series stability and data-quality scenarios', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Estacionariedad y estabilidad estadística',
+      'Cambios estructurales y puntos de cambio',
+      'Mecanismos de datos ausentes',
+      'Interpolación e imputación documentada',
+      'Bootstrap y remuestreo',
+      'Evalúa la estabilidad de una serie',
+      'Identifica un cambio estructural',
+      'Investiga el patrón de datos ausentes',
+      'Distingue interpolación e imputación',
+      'Comprende el remuestreo bootstrap',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
