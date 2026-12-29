@@ -863,4 +863,26 @@ void main() {
     }
   });
 
+
+  testWidgets('lab includes five unique data integrity topics and guided scenarios', (tester) async {
+    await tester.pumpWidget(const EduTradingApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Laboratorio').last);
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Fuga de información entre conjuntos',
+      'Sesgo de anticipación y disponibilidad temporal',
+      'Frecuencia de muestreo y reglas de agregación',
+      'Valores nominales, reales e inflación',
+      'Unidades, porcentajes y puntos porcentuales',
+      'Detecta información futura filtrada',
+      'Reconoce el sesgo de anticipación',
+      'Compara frecuencias de agregación',
+      'Distingue valores nominales y reales',
+      'Verifica unidades y conversiones',
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
 }
