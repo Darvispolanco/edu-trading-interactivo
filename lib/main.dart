@@ -2654,6 +2654,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                           Text(_feedbackTitle, style: const TextStyle(color: Color(0xFFE4BD72), fontWeight: FontWeight.bold, fontSize: 10)),
                           const SizedBox(height: 3),
                           Text(_feedback, style: const TextStyle(color: muted, fontSize: 10, height: 1.3)),
+                          _buildZoneAnalysis(),
                           const SizedBox(height: 6),
                           const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
                         ],
