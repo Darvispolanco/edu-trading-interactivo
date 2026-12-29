@@ -102,3 +102,6 @@ Se añadió una secuencia interactiva de cinco casos de interpretación visual: 
 
 
 **Laboratorio: 62 temas y 60 escenarios guiados.** Se incorporaron autocorrelación parcial, pruebas de permutación, estimación de densidad, sesgo de supervivencia y datos censurados. Los ejercicios son descriptivos y no generan señales operativas.
+
+
+**Ampliación estadística del laboratorio:** se añadieron cinco temas y cinco prácticas guiadas originales sobre agregación y composición de grupos, denominadores y tasas comparables, estimadores robustos, versiones históricas de datos y ventanas de eventos. Cada escenario exige revisar método, contexto y límites de atribución. Total actualizado: 67 temas y 65 escenarios guiados; todos utilizan datos ficticios y no generan señales ni instrucciones operativas.
