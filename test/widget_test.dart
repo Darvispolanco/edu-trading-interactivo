@@ -33,6 +33,8 @@ Future<void> _openLessonInModule(WidgetTester tester, String module, String less
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   testWidgets('landscape demo simulator supports continuous candles and paper trades', (tester) async {
     await tester.pumpWidget(const EduTradingApp());
     await tester.pumpAndSettle();
@@ -63,8 +65,6 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
   });
-
-  TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
