@@ -46,6 +46,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Vela 1'), findsOneWidget);
+    final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.text('Avanzar vela'), 250, scrollable: labScroll);
     await tester.tap(find.text('Avanzar vela'));
     await tester.pumpAndSettle();
     expect(find.text('Vela 2'), findsOneWidget);
@@ -64,12 +66,24 @@ void main() {
     await tester.pumpAndSettle();
 
     final launch = find.text('ABRIR SIMULADOR HORIZONTAL');
-    await tester.ensureVisible(launch);
+    final labScroll = find.descendant(of: find.byType(ConceptsPage), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(launch, 250, scrollable: labScroll);
     await tester.tap(launch);
     await tester.pumpAndSettle();
 
     expect(find.text('CUENTA DEMO'), findsOneWidget);
     expect(find.text('1,000,000.00 USD'), findsOneWidget);
+    await tester.tap(find.text('TUTORIAL COMPLETO'));
+    await tester.pumpAndSettle();
+    expect(find.text('CENTRO DE APRENDIZAJE DEL SIMULADOR'), findsOneWidget);
+    await tester.tap(find.textContaining('Temas del laboratorio'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Velas japonesas'), findsOneWidget);
+    await tester.tap(find.textContaining('Escenarios prácticos'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Lee el rango de una vela'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.text('Vela #72'), findsOneWidget);
     await tester.tap(find.text('Siguiente vela'));
     await tester.pumpAndSettle();
@@ -91,10 +105,6 @@ void main() {
     expect(find.text('Evaluación de la venta'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-  });
-
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
   });
 
   testWidgets('opens the educational home screen', (tester) async {
