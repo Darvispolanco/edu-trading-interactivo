@@ -2376,15 +2376,15 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
         : _candles;
     final first = recent.first.open;
     final delta = price - first;
-    final direction = delta > 0.00001
-        ? 'El tramo reciente terminó por encima de su apertura.'
-        : delta < -0.00001
-            ? 'El tramo reciente terminó por debajo de su apertura.'
-            : 'El tramo reciente tuvo un cambio neto pequeño.';
-    final alignsWithRecentMove = action == 'Compra' ? delta >= 0 : delta <= 0;
-    final alignment = alignsWithRecentMove
-        ? 'La acción coincide con la dirección neta reciente, pero eso no demuestra que continúe.'
-        : 'La acción va contra la dirección neta reciente; explica qué evidencia respalda esa hipótesis alternativa.';
+    final hasDirection = delta.abs() > 0.00001;
+    final direction = !hasDirection
+        ? 'El tramo reciente tuvo un cambio neto pequeño y no permite describir una dirección clara.'
+        : delta > 0
+            ? 'El tramo reciente terminó por encima de su apertura.'
+            : 'El tramo reciente terminó por debajo de su apertura.';
+    final alignment = !hasDirection
+        ? 'No hay una dirección neta clara con la cual comparar esta acción ficticia.'
+        : 'La acción ficticia se realizó después de un tramo con cambio neto ${delta > 0 ? 'positivo' : 'negativo'}; esa coincidencia temporal no demuestra que sea adecuada ni que el movimiento continúe.';
     final highs = recent.map((c) => c.high).reduce((a, b) => a > b ? a : b);
     final lows = recent.map((c) => c.low).reduce((a, b) => a < b ? a : b);
     final range = highs - lows;
@@ -2406,18 +2406,17 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
     }
     final normalized = reason.toLowerCase();
     final evidenceTerms = [
-      'máximo', 'mínimo', 'rango', 'volatilidad', 'tendencia',
-      'vela', 'apertura', 'cierre', 'soporte', 'resistencia',
-      'rechazo', 'ruptura', 'volumen'
+      'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
+      'soporte', 'resistencia', 'rechazo', 'ruptura', 'volumen'
     ];
     final counterEvidenceTerms = [
-      'riesgo', 'contrad', 'invalid', 'falsa', 'si rompe',
-      'si pierde', 'si supera', 'no confirma', 'incertidumbre'
+      'contrad', 'invalid', 'falsa', 'si rompe',
+      'si pierde', 'si supera', 'no confirma'
     ];
     final hasEvidence = evidenceTerms.any(normalized.contains);
     final considersCounterEvidence = counterEvidenceTerms.any(normalized.contains);
     final evidenceReview = !hasEvidence
-        ? 'Tu motivo no identifica una medición concreta: menciona máximos, mínimos, cierres, rango o volatilidad y el intervalo observado.'
+        ? 'Tu motivo no identifica una medición concreta: menciona máximos, mínimos, cierres, rango o volumen y el intervalo observado.'
         : considersCounterEvidence
             ? 'Incluiste una posible contradicción o riesgo; comprueba también qué observación invalidaría tu hipótesis.'
             : 'Identificaste elementos del gráfico, pero falta explicar qué dato podría contradecir o invalidar tu hipótesis.';
@@ -2494,7 +2493,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
       final chartIsBullish = delta > 0;
       final agrees = chartIsBullish == saysBullish;
       status = agrees ? 'COINCIDE CON EL TRAMO OBSERVADO' : 'CONTRADICE EL TRAMO OBSERVADO';
-      detail = 'Cinco velas: apertura inicial ' + first.toStringAsFixed(5) + ', cierre final ' + last.toStringAsFixed(5) + ', cambio neto ' + delta.toStringAsFixed(5) + '. Tu texto describe el tramo como ' + (saysBullish ? 'alcista.' : 'bajista.');
+      detail = 'Cambio neto de cinco velas: apertura inicial ' + first.toStringAsFixed(5) + ', cierre final ' + last.toStringAsFixed(5) + ', diferencia ' + delta.toStringAsFixed(5) + '. Tu texto describe el tramo como ' + (saysBullish ? 'alcista.' : 'bajista.') + ' Esto no comprueba el color de cada vela individual.';
       statusColor = agrees ? teal : const Color(0xFFE46F78);
     }
     return Card(
@@ -2516,7 +2515,20 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
   }
   Widget _buildReasoningRubric() {
     final reason = _reasonController.text.trim().toLowerCase();
-    bool containsAny(List<String> terms) => terms.any(reason.contains);
+    bool containsAny(List<String> terms) {
+      for (final term in terms) {
+        var index = reason.indexOf(term);
+        while (index >= 0) {
+          final start = math.max(0, index - 28).toInt();
+          var prefix = reason.substring(start, index);
+          prefix = prefix.split(RegExp(r'\b(pero|aunque|sin embargo|sino)\b')).last;
+          final negated = RegExp(r'\b(no|nunca|tampoco|sin|falta|carece de)\b').hasMatch(prefix);
+          if (!negated) return true;
+          index = reason.indexOf(term, index + term.length);
+        }
+      }
+      return false;
+    }
 
     final hasObservation = containsAny([
       'máximo', 'mínimo', 'rango', 'vela', 'apertura', 'cierre',
@@ -2900,7 +2912,7 @@ class _DemoTradingSimulatorPageState extends State<DemoTradingSimulatorPage> {
                           _buildChartConsistency(),
                           _buildReasoningRubric(),
                           const SizedBox(height: 6),
-                          const Text('Solo dinero y datos ficticios. No hay conexión con mercados ni brokers.', style: TextStyle(color: muted, fontSize: 8)),
+                          const Text('Datos ficticios. Modelo simplificado: sin volumen, diferencial, comisiones ni deslizamiento. Sin conexión a mercados o brokers.', style: TextStyle(color: muted, fontSize: 8)),
                         ],
                       ),
                     ),
@@ -3002,7 +3014,7 @@ class _SimulatorGuideDialog extends StatelessWidget {
       _GuideCard(title: '7. Posición e historial', body: 'La posición abierta indica las unidades que continúan en el ejercicio. El historial registra las últimas acciones y el precio simulado asociado. Reiniciar cuenta restablece el capital y elimina la posición e historial de esta sesión.'),
       _GuideCard(title: '8. Evaluador pedagógico', body: 'Antes de actuar, escribe qué observaste y por qué. El evaluador contrasta tu explicación con el tramo reciente, identifica si coincide con la dirección observada y señala cuando faltan evidencias. Coincidir con el movimiento reciente no significa que una decisión sea correcta ni garantiza continuidad.'),
       _GuideCard(title: '9. Práctica y revisión', body: 'Usa los temas y escenarios de las otras pestañas para aprender conceptos, responder preguntas y revisar explicaciones. Describe datos, periodo, límites de la muestra y qué evidencia podría contradecir tu interpretación.'),
-      _GuideCard(title: '10. Límites del entorno', body: 'No hay conexión con brokers, cuentas bancarias, órdenes reales, apalancamiento ni cotizaciones en vivo. Los resultados no predicen rendimientos y no deben trasladarse como instrucciones para operar con dinero real.'),
+      _GuideCard(title: '10. Límites del entorno', body: 'No hay conexión con brokers, cuentas bancarias, órdenes reales, apalancamiento ni cotizaciones en vivo. El modelo tampoco calcula volumen, diferencial, comisiones, deslizamiento ni profundidad. El saldo, patrimonio y P/L son cálculos didácticos simplificados; no representan una ejecución ni predicen resultados reales.'),
     ],
   );
 
